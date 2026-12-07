@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_extra_contact" model="ir.ui.view">
+        <field name="name">res.partner.form.extra.contact</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="after">
+                <field name="phone2" widget="phone"/>
+            </xpath>
+            <xpath expr="//field[@name='email']" position="after">
+                <field name="email2" widget="email"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
