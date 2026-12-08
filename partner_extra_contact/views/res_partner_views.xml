@@ -5,14 +5,14 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
-            <xpath expr="(//div[field[@name='email' and @placeholder='Email']])[1]" position="after">
+            <xpath expr="(//div[field[@name='email']])[1]" position="after">
                 <label for="email2" class="d-md-none"/>
                 <div class="d-flex align-items-baseline w-md-50 gap-2">
                     <i class="oi oi-filled d-none d-md-inline-flex" data-icon="mail" title="Email 2"/>
                     <field name="email2" widget="email" placeholder="Email 2"/>
                 </div>
             </xpath>
-            <xpath expr="(//div[field[@name='phone' and @placeholder='Phone']])[1]" position="after">
+            <xpath expr="(//div[field[@name='phone']])[1]" position="after">
                 <label for="phone2" class="d-md-none"/>
                 <div class="d-flex align-items-baseline w-md-50 gap-2">
                     <i class="oi oi-filled d-none d-md-inline-flex" data-icon="phone" title="Phone 2"/>
