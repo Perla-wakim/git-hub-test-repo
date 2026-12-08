@@ -65,6 +65,9 @@ class ResPartner(models.Model):
     @api.model
     def _normalize_contact_values(self, vals):
         vals = dict(vals)
+        # Odoo demo fixtures may contain international contact details.
+        if self.env.context.get('install_demo'):
+            return vals
         for name in self._contact_phone_fields:
             if name in vals:
                 vals[name] = self._format_contact_phone(vals[name])
@@ -84,6 +87,9 @@ class ResPartner(models.Model):
 
     @api.constrains('phone', 'phone2', 'email', 'email2')
     def _check_contact_values(self):
+        # Do not reject built-in demo records during installation.
+        if self.env.context.get('install_demo'):
+            return
         # Include archived contacts and contacts hidden by record rules.
         partners = self.sudo().with_context(active_test=False)
         for partner in self:
