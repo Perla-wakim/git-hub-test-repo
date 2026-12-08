@@ -1,6 +1,6 @@
 {
     'name': 'Partner Extra Contact Fields',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.2',
     'summary': 'Adds a second email and phone to contacts',
     'author': 'Perla Wakim',
     'category': 'Contacts',
