@@ -9,16 +9,44 @@
         <field name="arch" type="xml">
             <t t-name="remaleen.page_about">
                 <t t-call="website.layout">
-                    <div id="wrap" class="oe_structure">
-                        <section class="container py-5">
-                            <h1>About Remaleen Nigeria</h1>
-                            <p>Your text here.</p>
+                    <div id="wrap" class="oe_structure rm-page">
+                        <section class="rm-hero">
+                            <div class="container">
+                                <h1>About Remaleen Nigeria</h1>
+                                <p>A short sentence about the company.</p>
+                                <a class="rm-btn" href="/contactus">Contact us</a>
+                            </div>
+                        </section>
+                        <section class="rm-cards">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-4 mb-4">
+                                        <div class="rm-card">
+                                            <h3>Who we are</h3>
+                                            <p>Your text here.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-4">
+                                        <div class="rm-card">
+                                            <h3>Our mission</h3>
+                                            <p>Your text here.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-4">
+                                        <div class="rm-card">
+                                            <h3>Our values</h3>
+                                            <p>Your text here.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </section>
                     </div>
                 </t>
             </t>
         </field>
     </record>
+
     <record id="page_services" model="website.page">
         <field name="name">Our Services</field>
         <field name="url">/our-services</field>
@@ -28,10 +56,37 @@
         <field name="arch" type="xml">
             <t t-name="remaleen.page_services">
                 <t t-call="website.layout">
-                    <div id="wrap" class="oe_structure">
-                        <section class="container py-5">
-                            <h1>Our Services</h1>
-                            <p>Your text here.</p>
+                    <div id="wrap" class="oe_structure rm-page">
+                        <section class="rm-hero">
+                            <div class="container">
+                                <h1>Our Services</h1>
+                                <p>A short sentence about what you offer.</p>
+                                <a class="rm-btn" href="/contactus">Contact us</a>
+                            </div>
+                        </section>
+                        <section class="rm-cards">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-4 mb-4">
+                                        <div class="rm-card">
+                                            <h3>Service one</h3>
+                                            <p>Your text here.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-4">
+                                        <div class="rm-card">
+                                            <h3>Service two</h3>
+                                            <p>Your text here.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-4">
+                                        <div class="rm-card">
+                                            <h3>Service three</h3>
+                                            <p>Your text hereee.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </section>
                     </div>
                 </t>
