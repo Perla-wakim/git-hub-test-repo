@@ -5,23 +5,33 @@ $rm-accent: #f28c28;
 $rm-light: #f4f7fb;
 
 // ---------- Top menu (all pages) ----------
+header,
 header .navbar {
-    background-color: rgba(0, 0, 80) !important;
+    background-color: $rm-main !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+header .navbar {
     padding-top: 16px;
     padding-bottom: 16px;
 }
+
+header .navbar a:not(.dropdown-item),
+header .navbar .nav-link {
+    color: #fff !important;
+}
+
 header .navbar .nav-link {
     font-size: 1.15rem;
     font-weight: 500;
-    color: $rm-dark;
     padding-left: 14px;
     padding-right: 14px;
     border-radius: 8px;
 
     &:hover,
     &.active {
-        color: $rm-dark;
-        background-color: rgba($rm-main, 0.18);
+        background-color: rgba(255, 255, 255, 0.18);
     }
 }
 
