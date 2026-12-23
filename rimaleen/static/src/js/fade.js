@@ -7,16 +7,14 @@
             ".rm-page .rm-logo, .rm-page .rm-contact-card"
         );
         const observer = new IntersectionObserver((entries) => {
-            entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
-                const item = entry.target;
-                item.style.transitionDelay = index * 0.15 + "s";
-                item.classList.add("rm-visible");
-                observer.unobserve(item);
-                // clean up afterwards so hover effects work again
-                setTimeout(() => {
-                    item.classList.remove("rm-fade", "rm-visible");
-                    item.style.transitionDelay = "";
-                }, 1000 + index * 150);
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    // scrolling down to it: fade in
+                    entry.target.classList.add("rm-visible");
+                } else if (entry.boundingClientRect.top > 0) {
+                    // scrolling up, it left at the bottom: fade out
+                    entry.target.classList.remove("rm-visible");
+                }
             });
         }, { rootMargin: "0px 0px -10% 0px" });
 

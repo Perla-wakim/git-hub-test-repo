@@ -23,12 +23,12 @@ html,
 // ---------- Fade in on scroll ----------
 .rm-page .rm-fade {
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.9s ease, transform 0.9s ease;
+    translate: 0 40px;
+    transition: opacity 0.9s ease, translate 0.9s ease, transform 0.3s ease;
 }
 .rm-page .rm-fade.rm-visible {
     opacity: 1;
-    transform: none;
+    translate: 0 0;
 }
 
 // ---------- Top menu with waves ----------
@@ -187,8 +187,34 @@ header .navbar .nav-link {
     font-size: clamp(1.8em, 3.5vw, 3em);
     font-weight: 500;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    animation: rm-rise 1.2s ease both;
+
+    // the line under the quote
+    &::after {
+        content: "";
+        display: block;
+        width: 120px;
+        height: 3px;
+        margin: 14px auto 0;
+        background: $rm-accent;
+        animation: rm-line 1s ease 1s both;
+    }
 }
-.rm-carousel-sub { color: #fff; font-size: 1.3em; }
+.rm-carousel-sub {
+    color: #fff;
+    font-size: 1.3em;
+    letter-spacing: 0.12em;
+    animation: rm-rise 1.2s ease 0.5s both;
+}
+
+@keyframes rm-rise {
+    from { opacity: 0; translate: 0 30px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+@keyframes rm-line {
+    from { width: 0; }
+    to   { width: 120px; }
+}
 
 // ---------- Projects ----------
 .rm-project {
