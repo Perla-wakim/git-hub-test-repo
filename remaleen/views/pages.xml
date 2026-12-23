@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="page_about" model="website.page">
+        <field name="name">About Us</field>
+        <field name="url">/about-us</field>
+        <field name="key">remaleen.page_about</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="arch" type="xml">
+            <t t-name="remaleen.page_about">
+                <t t-call="website.layout">
+                    <div id="wrap" class="oe_structure">
+                        <section class="container py-5">
+                            <h1>About Remaleen Nigeria</h1>
+                            <p>Your text here.</p>
+                        </section>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+    <record id="page_services" model="website.page">
+        <field name="name">Our Services</field>
+        <field name="url">/our-services</field>
+        <field name="key">remaleen.page_services</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="arch" type="xml">
+            <t t-name="remaleen.page_services">
+                <t t-call="website.layout">
+                    <div id="wrap" class="oe_structure">
+                        <section class="container py-5">
+                            <h1>Our Services</h1>
+                            <p>Your text here.</p>
+                        </section>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+</odoo>
