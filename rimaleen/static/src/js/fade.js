@@ -1,7 +1,8 @@
 (function () {
     function start() {
         const items = document.querySelectorAll(
-            ".rm-page .rm-section > .container, .rm-page .rm-hero > .container, .rm-page .rm-carousel-text"
+            ".rm-page .rm-section > .container, .rm-page .rm-hero > .container, " +
+            ".rm-page .rm-carousel-text, #wrap:not(.rm-page) > section"
         );
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {

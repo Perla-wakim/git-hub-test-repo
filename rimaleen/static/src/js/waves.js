@@ -28,10 +28,9 @@
             canvas.style.height = height + ROOM + "px";
             ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-            // on your pages, lay the menu over the picture so it can fade into it
+            // on our pages the menu lies over the first section
             if (document.querySelector("#wrap.rm-page")) {
                 header.classList.add("rm-overlay");
-                header.style.marginBottom = -header.offsetHeight + "px";
             }
         }
 
@@ -95,8 +94,18 @@
         resize();
 
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // solid menu without waves once you scroll down
+        const scroller = document.querySelector("#wrapwrap");
+        let scrolled = false;
+        function onScroll() {
+            scrolled = Math.max(window.scrollY, scroller.scrollTop) > 40;
+            header.classList.toggle("rm-scrolled", scrolled);
+        }
+        window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+        onScroll();
+
         function frame(time) {
-            draw(time);
+            if (!scrolled) draw(time);
             if (!still) requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
