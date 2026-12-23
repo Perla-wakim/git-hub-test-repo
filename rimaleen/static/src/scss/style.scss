@@ -27,7 +27,8 @@ header .navbar {
     left: 0;
     width: 100%;
     z-index: 0;
-    pointer-events: none;   // clicks go through the waves
+    pointer-events: none;   
+    opacity: 0.6;
 }
 
 header .navbar a:not(.dropdown-item),
