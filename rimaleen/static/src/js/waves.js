@@ -93,19 +93,18 @@
         new ResizeObserver(resize).observe(header);
         resize();
 
-        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        // solid menu without waves once you scroll down
+        // smaller, fainter menu once you scroll down
         const scroller = document.querySelector("#wrapwrap");
-        let scrolled = false;
         function onScroll() {
-            scrolled = Math.max(window.scrollY, scroller.scrollTop) > 40;
+            const scrolled = Math.max(window.scrollY, scroller.scrollTop) > 40;
             header.classList.toggle("rm-scrolled", scrolled);
         }
         window.addEventListener("scroll", onScroll, { passive: true, capture: true });
         onScroll();
 
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         function frame(time) {
-            if (!scrolled) draw(time);
+            draw(time);
             if (!still) requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);

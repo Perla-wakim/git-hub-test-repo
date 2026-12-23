@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css?family=Josefin+Sans:300,400,600,700&display=swap");
 
-// Everything is styled with classes. Change colours here.
+// ---------- Variables ----------
 $rm-main: #1565b0;
 $rm-dark: #0d3f73;
 $rm-accent: #f28c28;
@@ -21,12 +21,12 @@ html,
 #wrapwrap { scroll-behavior: smooth; }
 
 // ---------- Fade in on scroll ----------
-.rm-fade {
+.rm-page .rm-fade {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(40px);
     transition: opacity 0.9s ease, transform 0.9s ease;
 }
-.rm-fade.rm-visible {
+.rm-page .rm-fade.rm-visible {
     opacity: 1;
     transform: none;
 }
@@ -37,7 +37,6 @@ html,
     border: 0 !important;
     box-shadow: none !important;
 }
-// on our pages the menu stays fixed, so nothing jumps while scrolling
 #wrapwrap > header.rm-overlay {
     position: fixed !important;
     top: 0 !important;
@@ -51,11 +50,9 @@ html,
     transition: background-color 0.4s ease;
 }
 #wrapwrap > header.rm-overlay.rm-scrolled {
-    background: rgba(18, 41, 107, 0.96) !important;
+    background: rgba(18, 41, 107, 0.7) !important;   // menu opacity after scrolling
 }
 header.rm-overlay ~ main { padding-top: 0 !important; }
-.rm-waves { transition: opacity 0.4s ease; }
-.rm-scrolled .rm-waves { opacity: 0; }
 
 header .navbar {
     position: relative;
@@ -66,23 +63,32 @@ header .navbar {
     padding-top: 16px;
     padding-bottom: 16px;
 }
+header.rm-scrolled .navbar {
+    padding-top: 4px;       // smaller menu after scrolling
+    padding-bottom: 4px;
+}
 
 .rm-waves {
-    -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 80%);
-    mask-image: linear-gradient(to bottom, #000 25%, transparent 80%);
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 0;
-    pointer-events: none;   // clicks go through the waves
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 80%);
+    mask-image: linear-gradient(to bottom, #000 25%, transparent 80%);
+    transform-origin: top;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.rm-scrolled .rm-waves {
+    opacity: 0.4;              // wave opacity after scrolling
+    transform: scaleY(0.6);    // wave size after scrolling
 }
 
 header .navbar a:not(.dropdown-item),
 header .navbar .nav-link {
     color: #fff !important;
 }
-
 header .navbar .nav-link {
     font-size: 1.15em;
     font-weight: 500;
@@ -92,9 +98,7 @@ header .navbar .nav-link {
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 
     &:hover,
-    &.active {
-        background-color: rgba(255, 255, 255, 0.18);
-    }
+    &.active { background-color: rgba(255, 255, 255, 0.18); }
 }
 
 // ---------- Shared by all pages ----------
@@ -144,14 +148,11 @@ header .navbar .nav-link {
 
 // ---------- Home carousel ----------
 .rm-carousel { position: relative; }
-
 .rm-slide-img {
     height: 100vh;
     min-height: 560px;
     object-fit: cover;
 }
-
-// slow zoom
 .rm-carousel .carousel-item { overflow: hidden; }
 .rm-carousel .carousel-item.active .rm-slide-img,
 .rm-carousel .carousel-item-next .rm-slide-img {
@@ -161,8 +162,6 @@ header .navbar .nav-link {
     from { transform: scale(1); }
     to   { transform: scale(1.15); }
 }
-
-// inner shadow on top of the pictures
 .rm-carousel::after {
     content: "";
     position: absolute;
@@ -172,7 +171,6 @@ header .navbar .nav-link {
     background: rgba(0, 0, 0, 0.25);
     box-shadow: inset 0 0 140px 40px rgba(0, 0, 0, 0.75);
 }
-
 .rm-carousel .rm-carousel-text {
     position: absolute !important;
     inset: 0;
