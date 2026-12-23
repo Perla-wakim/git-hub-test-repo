@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="services_template" name="Services">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure rm-page rm-services">
+            <section class="rm-hero ">
+                <div class="container">
+                    <h1 class="rm-hero-title">Our Services</h1>
+                    <p class="rm-hero-text">Design, build and deliver</p>
+                </div>
+            </section>
+            <section class="rm-section ">
+                <div class="container">
+            <div class="rm-split row align-items-center">
+            <div class="col-lg-6 mb-3"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/service-building.jpg" alt="High-end building design" loading="lazy"/></div>
+            <div class="col-lg-6 mb-3">
+            <h3 class="rm-subtitle">High-End Building Construction</h3>
+            <p class="rm-text">Our architects and engineers create modern designs to your specifications and build them with quality materials and current technology.</p>
+            </div>
+            </div>
+            <div class="rm-split row align-items-center">
+            <div class="col-lg-6 mb-3">
+            <h3 class="rm-subtitle">Road Construction</h3>
+            <p class="rm-text">Planning with feasibility and environmental impact studies, then precise and timely execution by a skilled workforce with modern equipment.</p>
+            </div>
+            <div class="col-lg-6 mb-3"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/service-road.jpg" alt="Road works seen from above" loading="lazy"/></div>
+            </div>
+            <div class="rm-split row align-items-center">
+            <div class="col-lg-6 mb-3"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/service-turnkey.jpg" alt="Engineers on site" loading="lazy"/></div>
+            <div class="col-lg-6 mb-3">
+            <h3 class="rm-subtitle">Turnkey Solutions</h3>
+            <p class="rm-text">We handle the whole project lifecycle, from initial design to final execution, to international standards.</p>
+            </div>
+            </div>
+                </div>
+            </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="services_page" model="website.page">
+        <field name="url">/services</field>
+        <field name="view_id" ref="services_template"/>
+        <field name="is_published">True</field>
+    </record>
+</odoo>

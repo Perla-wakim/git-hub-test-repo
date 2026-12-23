@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="contact_template" name="Contact">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure rm-page rm-contact">
+            <section class="rm-hero ">
+                <div class="container">
+                    <h1 class="rm-hero-title">Contact Us</h1>
+                    <p class="rm-hero-text">Let us help you realise your vision</p>
+                </div>
+            </section>
+            <section class="rm-section ">
+                <div class="container">
+            <div class="row align-items-center">
+            <div class="col-md-5 mb-3"><img class="rm-logo img-fluid" src="/rimaleen/static/src/img/logo.jpg" alt="Rimaleen logo" loading="lazy"/></div>
+            <div class="col-md-7">
+            <div class="rm-contact-card">
+            <p class="rm-contact-line"><strong>Address:</strong> 1st Floor, Kojo Motors Building, Mabushi, Abuja</p>
+            <p class="rm-contact-line"><strong>Phone:</strong> 09155888601, 07072958270, 07057895946</p>
+            <p class="rm-contact-line"><strong>Email:</strong> <a href="mailto:info@rimaleenng.com">info@rimaleenng.com</a></p>
+            <a class="rm-btn" href="/contactus">Send us a message</a>
+            </div>
+            </div>
+            </div>
+                </div>
+            </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="contact_page" model="website.page">
+        <field name="url">/contact</field>
+        <field name="view_id" ref="contact_template"/>
+        <field name="is_published">True</field>
+    </record>
+</odoo>

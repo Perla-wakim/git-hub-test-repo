@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="projects_template" name="Projects">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure rm-page rm-projects">
+            <section class="rm-hero ">
+                <div class="container">
+                    <h1 class="rm-hero-title">Our Projects</h1>
+                    <p class="rm-hero-text">Residential and commercial developments</p>
+                </div>
+            </section>
+            <section class="rm-section ">
+                <div class="container">
+            <h2 class="rm-title">Residential Projects</h2>
+            <div class="row">
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="rm-project">
+                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-embassy-design.jpg" alt="Lebanese Embassy" loading="lazy"/>
+                    <div class="rm-project-body">
+                        <h3 class="rm-project-title">Lebanese Embassy</h3>
+                        <p class="rm-project-place">Central Area, Abuja</p>
+                        <ul class="rm-project-list">
+                        <li>2,500 m2 land with 500 m2 flat</li>
+                        <li>Gate house and gym house</li>
+                        <li>Swimming pool</li>
+                        </ul>
+                        <span class="rm-status rm-status-progress">In progress</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="rm-project">
+                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-gwarimpa.jpg" alt="Gwarimpa 1088" loading="lazy"/>
+                    <div class="rm-project-body">
+                        <h3 class="rm-project-title">Gwarimpa 1088</h3>
+                        <p class="rm-project-place">Residential building</p>
+                        <ul class="rm-project-list">
+                        <li>7 storeys, 23 apartments</li>
+                        <li>Gym area and common kitchen</li>
+                        <li>Swimming pool</li>
+                        </ul>
+                        <span class="rm-status rm-status-progress">In progress</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="rm-project">
+                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-embassy-interior.jpg" alt="Lebanese Embassy" loading="lazy"/>
+                    <div class="rm-project-body">
+                        <h3 class="rm-project-title">Lebanese Embassy</h3>
+                        <p class="rm-project-place">Maitama, Abuja</p>
+                        <ul class="rm-project-list">
+                        <li>8,500 m2 land</li>
+                        <li>Two-storey embassy building (1,700 m2)</li>
+                        <li>Gate house and greenery</li>
+                        </ul>
+                        <span class="rm-status rm-status-progress">In progress</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="rm-project">
+                    
+                    <div class="rm-project-body">
+                        <h3 class="rm-project-title">Private Residence</h3>
+                        <p class="rm-project-place">Wuye, Abuja</p>
+                        <ul class="rm-project-list">
+                        <li>New composite slab</li>
+                        <li>Full renovation of house and surroundings</li>
+                        </ul>
+                        <span class="rm-status rm-status-done">Completed</span>
+                    </div>
+                </article>
+            </div>
+            </div>
+                </div>
+            </section>
+            <section class="rm-section rm-section-light">
+                <div class="container">
+            <h2 class="rm-title">Commercial Developments</h2>
+            <div class="row">
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="rm-project">
+                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-mgs.jpg" alt="Mehdi Global Services" loading="lazy"/>
+                    <div class="rm-project-body">
+                        <h3 class="rm-project-title">Mehdi Global Services</h3>
+                        <p class="rm-project-place">Aminu Kano Crescent</p>
+                        <ul class="rm-project-list">
+                        <li>5,000 m2 showroom on 4 storeys</li>
+                        <li>One basement</li>
+                        <li>Restaurant</li>
+                        </ul>
+                        <span class="rm-status rm-status-progress">In progress</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="rm-project">
+                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-marine.jpg" alt="Buildwell Handrail" loading="lazy"/>
+                    <div class="rm-project-body">
+                        <h3 class="rm-project-title">Buildwell Handrail</h3>
+                        <p class="rm-project-place">Marine, Lagos</p>
+                        <ul class="rm-project-list">
+                        <li>Over 8,000 lm of concrete handrail</li>
+                        <li>Terminal demolition and rebuild</li>
+                        </ul>
+                        <span class="rm-status rm-status-progress">In progress</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="rm-project">
+                    
+                    <div class="rm-project-body">
+                        <h3 class="rm-project-title">Seven-Up Bottling Company</h3>
+                        <p class="rm-project-place">Idu Industrial Area</p>
+                        <ul class="rm-project-list">
+                        <li>Warehouse extension concrete works</li>
+                        </ul>
+                        <span class="rm-status rm-status-done">Completed</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="rm-project">
+                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-abis.jpg" alt="Abis Slaughter House" loading="lazy"/>
+                    <div class="rm-project-body">
+                        <h3 class="rm-project-title">Abis Slaughter House</h3>
+                        <p class="rm-project-place">Idu Industrial Area</p>
+                        <ul class="rm-project-list">
+                        <li>40,000 m2 land</li>
+                        <li>4,500 m2 slaughter house</li>
+                        <li>Staff houses, fish ponds and biogas</li>
+                        </ul>
+                        <span class="rm-status rm-status-progress">In progress</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="rm-project">
+                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-topclass.jpg" alt="Top Class Power" loading="lazy"/>
+                    <div class="rm-project-body">
+                        <h3 class="rm-project-title">Top Class Power</h3>
+                        <p class="rm-project-place">Lugbe, Airport Road</p>
+                        <ul class="rm-project-list">
+                        <li>Warehouse extension and renovation</li>
+                        </ul>
+                        <span class="rm-status rm-status-done">Completed</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="rm-project">
+                    
+                    <div class="rm-project-body">
+                        <h3 class="rm-project-title">WACUB TGI</h3>
+                        <p class="rm-project-place">Shagamu</p>
+                        <ul class="rm-project-list">
+                        <li>Warehouse extension and offices</li>
+                        <li>1,500 m2 mezzanine</li>
+                        </ul>
+                        <span class="rm-status rm-status-done">Completed</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="rm-project">
+                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-oma.jpg" alt="OMA" loading="lazy"/>
+                    <div class="rm-project-body">
+                        <h3 class="rm-project-title">OMA</h3>
+                        <p class="rm-project-place">Umunya, Anambra</p>
+                        <ul class="rm-project-list">
+                        <li>2,400 m2 warehouse concrete works</li>
+                        </ul>
+                        <span class="rm-status rm-status-done">Completed</span>
+                    </div>
+                </article>
+            </div>
+            </div>
+                </div>
+            </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="projects_page" model="website.page">
+        <field name="url">/projects</field>
+        <field name="view_id" ref="projects_template"/>
+        <field name="is_published">True</field>
+    </record>
+</odoo>

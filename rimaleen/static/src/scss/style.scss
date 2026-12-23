@@ -1,0 +1,85 @@
+// Everything is styled with classes. Change colours here.
+$rm-main: #1565b0;
+$rm-dark: #0d3f73;
+$rm-accent: #f28c28;
+$rm-light: #f4f7fb;
+
+// ---------- Shared by all pages ----------
+.rm-hero {
+    padding: 80px 0;
+    text-align: center;
+    background: linear-gradient(135deg, $rm-main, $rm-dark);
+}
+.rm-hero-title { color: #fff; font-weight: 700; }
+.rm-hero-text { color: #fff; font-size: 1.2rem; }
+
+.rm-section { padding: 60px 0; }
+.rm-section-light { background: $rm-light; }
+
+.rm-title { color: $rm-main; margin-bottom: 30px; }
+.rm-subtitle { color: $rm-dark; }
+.rm-text { font-size: 1.05rem; line-height: 1.7; }
+
+.rm-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    background: $rm-accent;
+    color: #fff;
+
+    &:hover { background: darken($rm-accent, 10%); color: #fff; }
+}
+
+.rm-img { width: 100%; border-radius: 12px; }
+.rm-img-wide { margin-top: 24px; }
+.rm-split { margin-bottom: 40px; }
+
+.rm-card {
+    height: 100%;
+    padding: 30px;
+    border-radius: 14px;
+    background: #fff;
+    border-top: 4px solid $rm-main;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+
+    &:hover { transform: perspective(800px) rotateX(4deg) translateY(-8px); }
+}
+.rm-card-title { color: $rm-main; font-size: 1.3rem; }
+.rm-card-text { margin-bottom: 0; }
+
+// ---------- Home ----------
+.rm-home-hero { padding: 130px 0; }
+
+// ---------- Projects ----------
+.rm-project {
+    height: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+.rm-project-img { width: 100%; height: 230px; object-fit: cover; }
+.rm-project-body { padding: 20px; }
+.rm-project-title { color: $rm-dark; font-size: 1.25rem; }
+.rm-project-place { color: #666; }
+.rm-project-list { padding-left: 18px; }
+
+.rm-status {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #fff;
+}
+.rm-status-done { background: #2e7d32; }
+.rm-status-progress { background: $rm-accent; }
+
+// ---------- Gallery ----------
+.rm-gallery-img { width: 100%; height: 240px; object-fit: cover; border-radius: 10px; }
+
+// ---------- Contact ----------
+.rm-logo { border-radius: 14px; }
+.rm-contact-card { padding: 30px; border-radius: 14px; background: $rm-light; }
+.rm-contact-line { font-size: 1.1rem; }

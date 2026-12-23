@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="home" inherit_id="website.homepage">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="oe_structure rm-page rm-home">
+                <section class="rm-hero rm-home-hero">
+                    <div class="container">
+                        <h1 class="rm-hero-title">Rimaleen Nigeria Limited</h1>
+                        <p class="rm-hero-text">Engineering | Contracting | Logistics</p>
+                        <a class="rm-btn" href="/projects">See our projects</a>
+                    </div>
+                </section>
+                <section class="rm-section ">
+                    <div class="container">
+                <div class="rm-split row align-items-center">
+                <div class="col-lg-6 mb-3">
+                <h3 class="rm-subtitle">Building Nigeria to international standards</h3>
+                <p class="rm-text">We are a construction company specializing in high-end building and road construction. We offer turnkey solutions, managing projects from design to execution.</p>
+                <a class="rm-btn" href="/about-us">About us</a>
+                </div>
+                <div class="col-lg-6 mb-3"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/home-hero.jpg" alt="Building under construction" loading="lazy"/></div>
+                </div>
+                    </div>
+                </section>
+                <section class="rm-section rm-section-light">
+                    <div class="container">
+                <h2 class="rm-title">Core Services</h2>
+                <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="rm-card ">
+                        <h3 class="rm-card-title">High-End Building Construction</h3>
+                        <p class="rm-card-text">Modern designs built with quality materials.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="rm-card ">
+                        <h3 class="rm-card-title">Road Construction</h3>
+                        <p class="rm-card-text">From planning and feasibility studies to execution.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="rm-card ">
+                        <h3 class="rm-card-title">Turnkey Solutions</h3>
+                        <p class="rm-card-text">Every stage, from first concept to final handover.</p>
+                    </div>
+                </div>
+                </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+</odoo>

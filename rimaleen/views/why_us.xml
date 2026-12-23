@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="why_us_template" name="Why Us">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure rm-page rm-why">
+            <section class="rm-hero ">
+                <div class="container">
+                    <h1 class="rm-hero-title">Why Rimaleen</h1>
+                    <p class="rm-hero-text">What we hold ourselves to</p>
+                </div>
+            </section>
+            <section class="rm-section ">
+                <div class="container">
+            <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="rm-card ">
+                    <h3 class="rm-card-title">Quality Assurance</h3>
+                    <p class="rm-card-text">Quality checks at every stage, in line with international construction standards and local regulations.</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="rm-card ">
+                    <h3 class="rm-card-title">Innovation and Sustainability</h3>
+                    <p class="rm-card-text">Eco-friendly building practices and up-to-date project management technology.</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="rm-card ">
+                    <h3 class="rm-card-title">Skilled Workforce</h3>
+                    <p class="rm-card-text">Experienced architects, engineers, project managers and construction workers, with continuous training.</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="rm-card ">
+                    <h3 class="rm-card-title">Safety Measures</h3>
+                    <p class="rm-card-text">Strict safety rules to protect our employees, clients and stakeholders.</p>
+                </div>
+            </div>
+            </div>
+                </div>
+            </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="why_us_page" model="website.page">
+        <field name="url">/why-us</field>
+        <field name="view_id" ref="why_us_template"/>
+        <field name="is_published">True</field>
+    </record>
+</odoo>

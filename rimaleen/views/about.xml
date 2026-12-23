@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="about_template" name="About Us">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure rm-page rm-about">
+            <section class="rm-hero ">
+                <div class="container">
+                    <h1 class="rm-hero-title">About Us</h1>
+                    <p class="rm-hero-text">Construction, engineering and logistics, based in Abuja</p>
+                </div>
+            </section>
+            <section class="rm-section ">
+                <div class="container">
+            <p class="rm-text">Rimaleen Nigeria Ltd, based in Abuja, is a construction, engineering and logistics firm. We provide lead design, engineering, construction, procurement and logistics services, from feasibility studies, concept design and planning applications to tender negotiations, contract administration, project management and on-site certification.</p>
+            <img class="rm-img rm-img-wide img-fluid" src="/rimaleen/static/src/img/about-site.jpg" alt="Workers on a construction site" loading="lazy"/>
+                </div>
+            </section>
+            <section class="rm-section rm-section-light">
+                <div class="container">
+            <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="rm-card ">
+                    <h3 class="rm-card-title">Our Vision</h3>
+                    <p class="rm-card-text">To be the leading construction, engineering and logistics firm in Africa, known for innovation, quality and sustainable development.</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="rm-card ">
+                    <h3 class="rm-card-title">Our Mission</h3>
+                    <p class="rm-card-text">To deliver construction solutions tailored to our clients, with a culture of safety, sustainability and collaboration.</p>
+                </div>
+            </div>
+            </div>
+                </div>
+            </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="about_page" model="website.page">
+        <field name="url">/about-us</field>
+        <field name="view_id" ref="about_template"/>
+        <field name="is_published">True</field>
+    </record>
+</odoo>
