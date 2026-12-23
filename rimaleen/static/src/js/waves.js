@@ -11,8 +11,8 @@
         const HANG = 70; // how far the waves hang below the menu (px)
         // back wave first, front wave last
         const layers = [
-            { depth: 1.00, amp: 18, length: 420, speed: 0.6,  fill: "#1a4f9c", line: "77,163,230" },
-            { depth: 0.84, amp: 15, length: 310, speed: -0.8, fill: "#163f8a", line: "110,190,245" },
+            { depth: 1.00, amp: 28, length: 480, speed: 0.6,  fill: "#1a4f9c", line: "77,163,230" },
+            { depth: 0.84, amp: 21, length: 360, speed: -0.8, fill: "#163f8a", line: "110,190,245" },
             { depth: 0.68, amp: 12, length: 250, speed: 1.1,  fill: "#12296b", line: "255,255,255" },
         ];
         const ROOM = 50;  // spare space so the mouse bulge is not cut off

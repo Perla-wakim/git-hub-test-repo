@@ -100,8 +100,13 @@ header .navbar .nav-link {
     transition: opacity 0.4s ease, transform 0.4s ease;
 }
 .rm-scrolled .rm-waves {
-    opacity: 0.4;
-    transform: scaleY(0.6);
+    opacity: 0.6;              // a bit stronger
+    transform: scaleY(0.85);   // bigger (1 = full size)
+}
+
+// orange shadow on the words after scrolling
+header.rm-scrolled .navbar .nav-link {
+    text-shadow: 0 0 10px rgba($rm-accent, 0.7);
 }
 
 // ---------- Shared by all pages ----------
