@@ -19,6 +19,7 @@
     'assets': {
         'web.assets_frontend': [
             'rimaleen/static/src/scss/style.scss',
+            'rimaleen/static/src/js/waves.js',
         ],
     },
     'installable': True,
