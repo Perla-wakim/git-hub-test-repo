@@ -20,7 +20,7 @@ body {
 html,
 #wrapwrap { scroll-behavior: smooth; }
 
-// ---------- Fade in on scroll ----------
+// ---------- Fade in and out on scroll ----------
 .rm-page .rm-fade {
     opacity: 0;
     translate: 0 40px;
@@ -31,9 +31,12 @@ html,
     translate: 0 0;
 }
 
-// ---------- Top menu with waves ----------
+// ---------- Top menu ----------
 #wrapwrap > header {
-    background-color: #12296b !important;
+    background-color: #12296b !important;   // used on the contact form page
+}
+#wrapwrap > header,
+#wrapwrap > header .navbar {
     border: 0 !important;
     box-shadow: none !important;
 }
@@ -43,14 +46,10 @@ html,
     left: 0;
     right: 0;
     transform: none !important;
-    background: linear-gradient(to bottom,
-        rgba(18, 41, 107, 0.95) 0%,
-        rgba(18, 41, 107, 0.6) 60%,
-        rgba(18, 41, 107, 0) 100%) !important;
-    transition: background-color 0.4s ease;
+    background: transparent !important;
 }
 #wrapwrap > header.rm-overlay.rm-scrolled {
-    background: rgba(18, 42, 107, 0) !important;   // menu opacity after scrolling
+    background: transparent !important;     // menu background after scrolling
 }
 header.rm-overlay ~ main { padding-top: 0 !important; }
 
@@ -58,16 +57,36 @@ header .navbar {
     position: relative;
     z-index: 1;
     background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
     padding-top: 16px;
     padding-bottom: 16px;
 }
 header.rm-scrolled .navbar {
-    padding-top: 4px;       // smaller menu after scrolling
+    padding-top: 4px;
     padding-bottom: 4px;
 }
 
+header .navbar a:not(.dropdown-item),
+header .navbar .nav-link {
+    color: #fff !important;                  // words at the top
+    transition: color 0.5s ease, background-color 0.3s ease;
+}
+header.rm-scrolled .navbar a:not(.dropdown-item),
+header.rm-scrolled .navbar .nav-link {
+    color: $rm-accent !important;            // words after scrolling
+}
+header .navbar .nav-link {
+    font-size: 1.15em;
+    font-weight: 500;
+    padding-left: 14px;
+    padding-right: 14px;
+    border-radius: 8px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+
+    &:hover,
+    &.active { background-color: rgba(255, 255, 255, 0.18); }
+}
+
+// ---------- Waves ----------
 .rm-waves {
     position: absolute;
     top: 0;
@@ -81,24 +100,8 @@ header.rm-scrolled .navbar {
     transition: opacity 0.4s ease, transform 0.4s ease;
 }
 .rm-scrolled .rm-waves {
-    opacity: 0.4;              // wave opacity after scrolling
-    transform: scaleY(0.6);    // wave size after scrolling
-}
-
-header .navbar a:not(.dropdown-item),
-header .navbar .nav-link {
-    color: #fff !important;
-}
-header .navbar .nav-link {
-    font-size: 1.15em;
-    font-weight: 500;
-    padding-left: 14px;
-    padding-right: 14px;
-    border-radius: 8px;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-
-    &:hover,
-    &.active { background-color: rgba(255, 255, 255, 0.18); }
+    opacity: 0.4;
+    transform: scaleY(0.6);
 }
 
 // ---------- Shared by all pages ----------
@@ -158,10 +161,6 @@ header .navbar .nav-link {
 .rm-carousel .carousel-item-next .rm-slide-img {
     animation: rm-zoom 5s linear forwards;
 }
-@keyframes rm-zoom {
-    from { transform: scale(1); }
-    to   { transform: scale(1.15); }
-}
 .rm-carousel::after {
     content: "";
     position: absolute;
@@ -189,7 +188,6 @@ header .navbar .nav-link {
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
     animation: rm-rise 1.2s ease both;
 
-    // the line under the quote
     &::after {
         content: "";
         display: block;
@@ -207,6 +205,10 @@ header .navbar .nav-link {
     animation: rm-rise 1.2s ease 0.5s both;
 }
 
+@keyframes rm-zoom {
+    from { transform: scale(1); }
+    to   { transform: scale(1.15); }
+}
 @keyframes rm-rise {
     from { opacity: 0; translate: 0 30px; }
     to   { opacity: 1; translate: 0 0; }
