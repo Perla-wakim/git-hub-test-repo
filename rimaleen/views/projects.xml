@@ -20,7 +20,7 @@
                         <h3 class="rm-project-title">Lebanese Embassy</h3>
                         <p class="rm-project-place">Central Area, Abuja</p>
                         <ul class="rm-project-list">
-                        <li>2,500 m2 land with 500 m2 flat</li>
+                        <li><span class="rm-count">2,500</span> m2 land with <span class="rm-count">500</span> m2 flat</li>
                         <li>Gate house and gym house</li>
                         <li>Swimming pool</li>
                         </ul>
@@ -35,7 +35,7 @@
                         <h3 class="rm-project-title">Gwarimpa 1088</h3>
                         <p class="rm-project-place">Residential building</p>
                         <ul class="rm-project-list">
-                        <li>7 storeys, 23 apartments</li>
+                        <li><span class="rm-count">7</span> storeys, <span class="rm-count">23</span> apartments</li>
                         <li>Gym area and common kitchen</li>
                         <li>Swimming pool</li>
                         </ul>
@@ -50,8 +50,8 @@
                         <h3 class="rm-project-title">Lebanese Embassy</h3>
                         <p class="rm-project-place">Maitama, Abuja</p>
                         <ul class="rm-project-list">
-                        <li>8,500 m2 land</li>
-                        <li>Two-storey embassy building (1,700 m2)</li>
+                        <li><span class="rm-count">8,500</span> m2 land</li>
+                        <li>Two-storey embassy building (<span class="rm-count">1,700</span> m2)</li>
                         <li>Gate house and greenery</li>
                         </ul>
                         <span class="rm-status rm-status-progress">In progress</span>
@@ -75,7 +75,7 @@
             </div>
                 </div>
             </section>
-            <section class="rm-section rm-section-light">
+            <section class="rm-section">
                 <div class="container">
             <h2 class="rm-title">Commercial Developments</h2>
             <div class="row">
@@ -86,7 +86,7 @@
                         <h3 class="rm-project-title">Mehdi Global Services</h3>
                         <p class="rm-project-place">Aminu Kano Crescent</p>
                         <ul class="rm-project-list">
-                        <li>5,000 m2 showroom on 4 storeys</li>
+                        <li><span class="rm-count">5,000</span> m2 showroom on <span class="rm-count">4</span> storeys</li>
                         <li>One basement</li>
                         <li>Restaurant</li>
                         </ul>
@@ -101,7 +101,7 @@
                         <h3 class="rm-project-title">Buildwell Handrail</h3>
                         <p class="rm-project-place">Marine, Lagos</p>
                         <ul class="rm-project-list">
-                        <li>Over 8,000 lm of concrete handrail</li>
+                        <li>Over <span class="rm-count">8,000</span> lm of concrete handrail</li>
                         <li>Terminal demolition and rebuild</li>
                         </ul>
                         <span class="rm-status rm-status-progress">In progress</span>
@@ -128,8 +128,8 @@
                         <h3 class="rm-project-title">Abis Slaughter House</h3>
                         <p class="rm-project-place">Idu Industrial Area</p>
                         <ul class="rm-project-list">
-                        <li>40,000 m2 land</li>
-                        <li>4,500 m2 slaughter house</li>
+                        <li><span class="rm-count">40,000</span> m2 land</li>
+                        <li><span class="rm-count">4,500</span> m2 slaughter house</li>
                         <li>Staff houses, fish ponds and biogas</li>
                         </ul>
                         <span class="rm-status rm-status-progress">In progress</span>
@@ -157,7 +157,7 @@
                         <p class="rm-project-place">Shagamu</p>
                         <ul class="rm-project-list">
                         <li>Warehouse extension and offices</li>
-                        <li>1,500 m2 mezzanine</li>
+                        <li><span class="rm-count">1,500</span> m2 mezzanine</li>
                         </ul>
                         <span class="rm-status rm-status-done">Completed</span>
                     </div>
@@ -170,7 +170,7 @@
                         <h3 class="rm-project-title">OMA</h3>
                         <p class="rm-project-place">Umunya, Anambra</p>
                         <ul class="rm-project-list">
-                        <li>2,400 m2 warehouse concrete works</li>
+                        <li><span class="rm-count">2,400</span> m2 warehouse concrete works</li>
                         </ul>
                         <span class="rm-status rm-status-done">Completed</span>
                     </div>

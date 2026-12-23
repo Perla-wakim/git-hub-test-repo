@@ -23,6 +23,24 @@
                         <a class="rm-btn" href="/projects">See our projects</a>
                     </div>
                 </section>
+                <section class="rm-section rm-stats">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-4 rm-stat">
+                                <span class="rm-count">11</span>
+                                <p class="rm-stat-label">Projects</p>
+                            </div>
+                            <div class="col-4 rm-stat">
+                                <span class="rm-count">5</span>
+                                <p class="rm-stat-label">Completed</p>
+                            </div>
+                            <div class="col-4 rm-stat">
+                                <span class="rm-count">6</span>
+                                <p class="rm-stat-label">In progress</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
                 <section class="rm-section ">
                     <div class="container">
                         <div class="rm-split row align-items-center">
@@ -34,7 +52,7 @@
                         </div>
                     </div>
                 </section>
-                <section class="rm-section rm-section-light">
+                <section class="rm-section">
                     <div class="container">
                         <h2 class="rm-title">About Us</h2>
                         <p class="rm-text">Rimaleen Nigeria Ltd, based in Abuja, Nigeria, is a premier Construction, Engineering, and Logistics firm. We provide comprehensive lead design, engineering, construction, procurement, and logistics services. Our offerings span from feasibility studies, concept design, and planning applications, to building regulation applications, tender negotiations, contract administration, project management, and ultimately, complete on-site certification.</p>
@@ -60,7 +78,7 @@
                         </div>
                     </div>
                 </section>
-                <section class="rm-section rm-section-light">
+                <section class="rm-section">
                     <div class="container">
                         <h2 class="rm-title">Core Services</h2>
                         <div class="rm-split row align-items-center">
@@ -132,10 +150,10 @@
                         </div>
                     </div>
                 </section>
-                <section class="rm-hero rm-shortcut">
+                <section class="rm-section rm-shortcut">
                     <div class="container">
-                        <h2 class="rm-hero-title">Our Projects</h2>
-                        <p class="rm-hero-text">See what we have built and what we are building.</p>
+                        <h2 class="rm-title">Our Projects</h2>
+                        <p class="rm-text">See what we have built and what we are building.</p>
                         <a class="rm-btn" href="/projects">View our projects</a>
                     </div>
                 </section>
