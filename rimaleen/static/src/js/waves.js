@@ -27,6 +27,12 @@
             canvas.height = (height + ROOM) * ratio;
             canvas.style.height = height + ROOM + "px";
             ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+            // on your pages, lay the menu over the picture so it can fade into it
+            if (document.querySelector("#wrap.rm-page")) {
+                header.classList.add("rm-overlay");
+                header.style.marginBottom = -header.offsetHeight + "px";
+            }
         }
 
         function edge(layer, x, t) {

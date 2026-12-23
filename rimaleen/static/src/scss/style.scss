@@ -11,6 +11,13 @@ $rm-light: #f4f7fb;
     box-shadow: none !important;
 }
 
+#wrapwrap > header.rm-overlay {
+    background: linear-gradient(to bottom,
+        rgba(18, 41, 107, 0.95) 0%,
+        rgba(18, 41, 107, 0.6) 60%,
+        rgba(18, 41, 107, 0) 100%) !important;
+}
+
 header .navbar {
     position: relative;
     z-index: 1;
@@ -27,8 +34,9 @@ header .navbar {
     left: 0;
     width: 100%;
     z-index: 0;
-    pointer-events: none;   
-    opacity: 0.6;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 80%);
+    mask-image: linear-gradient(to bottom, #000 25%, transparent 80%);
 }
 
 header .navbar a:not(.dropdown-item),
@@ -52,7 +60,7 @@ header .navbar .nav-link {
 
 // ---------- Shared by all pages ----------
 .rm-hero {
-    padding: 80px 0;
+    padding: 170px 0 80px;
     text-align: center;
     background: $rm-main;
 }
@@ -95,8 +103,56 @@ header .navbar .nav-link {
 .rm-card-title { color: $rm-main; font-size: 1.3rem; }
 .rm-card-text { margin-bottom: 0; }
 
-// ---------- Home ----------
-.rm-home-hero { padding: 130px 0; }
+// ---------- Home carousel ----------
+.rm-carousel { position: relative; }
+
+.rm-slide-img {
+    height: 80vh;
+    min-height: 420px;
+    object-fit: cover;
+}
+
+.rm-carousel .carousel-item { overflow: hidden; }
+
+.rm-carousel .carousel-item.active .rm-slide-img,
+.rm-carousel .carousel-item-next .rm-slide-img {
+    animation: rm-zoom 5s linear forwards;
+}
+
+@keyframes rm-zoom {
+    from { transform: scale(1); }
+    to   { transform: scale(1.15); }
+}
+
+// inner shadow on top of the pictures
+.rm-carousel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.25);
+    box-shadow: inset 0 0 140px 40px rgba(0, 0, 0, 0.75);
+}
+
+.rm-carousel .rm-carousel-text {
+    position: absolute !important;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    text-align: center;
+}
+.rm-carousel-title {
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.rm-carousel-sub { color: #fff; font-size: 1.3rem; }
 
 // ---------- Projects ----------
 .rm-project {
