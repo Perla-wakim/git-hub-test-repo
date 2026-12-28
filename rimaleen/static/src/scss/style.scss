@@ -3,7 +3,8 @@
 // ---------- Settings you can change ----------
 $rm-main: #1565b0;
 $rm-dark: #0d3f73;
-$rm-accent: #f28c28;
+$rm-accent: #395663;                      // accent: lines, dots, buttons
+$rm-accent-text: #395663;                 // small words on white
 $rm-text-color: #333;
 $rm-font: 'Josefin Sans', Arial, sans-serif;
 $rm-menu-space: 0.6em;      // space on each side of a menu name
@@ -90,7 +91,7 @@ html,
         &:hover::after { transform: scaleX(1); }
     }
 
-    // current page and hovered name are orange
+    // current page and hovered name are baby blue
     .navbar .top_menu .nav-link.active { color: $rm-accent !important; }
 
     // hide the phone number, user name and Contact Us button
@@ -101,10 +102,10 @@ html,
     li:has(a.btn_cta) { display: none !important; }
 }
 
-// past the carousel: names orange, current page blue
+// past the carousel: names blue, current page dark blue
 #wrapwrap > header.rm-past {
     .navbar a:not(.dropdown-item),
-    .navbar .nav-link { color: $rm-accent !important; }
+    .navbar .nav-link { color: $rm-accent-text !important; }
     .navbar .top_menu .nav-link.active { color: $rm-main !important; }
 }
 
@@ -384,7 +385,7 @@ header.rm-past .rm-waves { opacity: 0; }
     color: #fff;
 }
 .rm-status-done { background: #2e7d32; }
-.rm-status-progress { background: $rm-accent; }
+.rm-status-progress { background: $rm-accent; color: #fff; }
 
 // ---------- Gallery ----------
 .rm-gallery-img { width: 100%; height: 10.6em; object-fit: cover; border-radius: 0.6em; }
@@ -698,7 +699,7 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
             cursor: pointer;
             transition: background 0.3s ease, border-color 0.3s ease;
         }
-        input:checked + span { background: $rm-accent; border-color: $rm-accent; }
+        input:checked + span { background: $rm-accent; border-color: $rm-accent; color: #fff; }
         input:focus-visible + span { outline: 0.15em solid #fff; }
     }
     // the filter buttons hide the other projects
@@ -730,7 +731,7 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
             top: 0;
             right: 0;
             font-size: 1.4em;
-            color: $rm-accent;
+            color: $rm-accent-text;
         }
         &[open] summary::after { content: "\2212"; }
 
@@ -844,7 +845,7 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
             margin: 1.4em 0 0;
             text-align: left;
 
-            small { color: $rm-accent; letter-spacing: 0.25em; text-transform: uppercase; }
+            small { color: $rm-accent-text; letter-spacing: 0.25em; text-transform: uppercase; }
             h3 { color: #12296b; font-size: 1.8em; font-weight: 300; margin: 0.4em 0; }
             p { color: #555; font-weight: 300; line-height: 1.8; }
         }
@@ -1020,3 +1021,17 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
         }
     }
 }
+
+// ---------- on dark places: a lighter shade of the accent, so it can be seen ----------
+$rm-accent-light: #a9c9d6;                  // <-- write $rm-accent here to use one color only
+
+#wrapwrap > header:not(.rm-past) .navbar .top_menu .nav-link.active,
+#wrapwrap:has(#wrap:is(.rm-projects, .rm-infra, .rm-gallery)) > header .navbar .top_menu .nav-link.active {
+    color: $rm-accent-light !important;
+}
+.rm-page .rm-hero .rm-totals strong { color: $rm-accent-light !important; }
+.rm-page .rm-hero .rm-hero-title::after,
+.rm-carousel .rm-carousel-title::after { background: $rm-accent-light !important; }
+.rm-projects .rm-item .rm-state-progress::before,
+.rm-projects .rm-tile .rm-state-progress::before { background: $rm-accent-light; }
+.rm-projects .rm-title::after { background: $rm-accent-light !important; }

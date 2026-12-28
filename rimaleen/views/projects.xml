@@ -8,8 +8,8 @@
                     <h1 class="rm-hero-title">Our Projects</h1>
                     <p class="rm-hero-text">Homes, embassies and commercial buildings</p>
                     <div class="rm-totals">
-                        <div><strong><span class="rm-count">14</span></strong><small>Residential</small></div>
-                        <div><strong><span class="rm-count">10</span></strong><small>Commercial</small></div>
+                        <div><strong>14</strong><small>Residential</small></div>
+                        <div><strong>10</strong><small>Commercial</small></div>
                     </div>
                 </div>
             </section>

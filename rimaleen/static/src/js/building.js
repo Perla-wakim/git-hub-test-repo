@@ -137,11 +137,11 @@
             ".rm-home .rm-finale{height:100vh}" +
             ".rm-together{position:fixed;left:0;bottom:3vh;width:100%;z-index:2;text-align:center;" +
             "padding:0 16px;pointer-events:none;opacity:0;visibility:hidden}" +
-            ".rm-together h2{margin:0 0 6px;color:#f28c28;font-weight:400;font-size:clamp(1.8em,6vh,3.4em);" +
+            ".rm-together h2{margin:0 0 6px;color:#395663;font-weight:400;font-size:clamp(1.8em,6vh,3.4em);" +
             "}" +
             ".rm-together a{display:inline-block;pointer-events:auto;color:#0d3f73;font-size:1.2em;" +
             "text-decoration:underline;text-underline-offset:6px}" +
-            ".rm-together a:hover{color:#f28c28}";
+            ".rm-together a:hover{color:#395663}";
         document.head.appendChild(style);
 
         const program = gl.createProgram();

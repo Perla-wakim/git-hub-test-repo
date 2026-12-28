@@ -51,7 +51,7 @@
                     .rm-loader-blocks i{width:14px;height:56px;background:#0d3f73;transform-origin:bottom;
                         animation:rm-build 1.2s ease-in-out infinite}
                     .rm-loader-blocks i:nth-child(2){animation-delay:.15s}
-                    .rm-loader-blocks i:nth-child(3){animation-delay:.3s;background:#f28c28}
+                    .rm-loader-blocks i:nth-child(3){animation-delay:.3s;background:#395663}
                     .rm-loader-blocks i:nth-child(4){animation-delay:.45s}
                     #rm-loader p{margin:22px 0 0;color:#0d3f73;font-size:1.1em;letter-spacing:.35em;font-weight:600}
                     #rm-loader small{margin-top:6px;color:#888;letter-spacing:.15em}
