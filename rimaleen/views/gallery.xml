@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="gallery_template" name="Gallery">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure rm-page rm-gallery">
+            <section class="rm-hero ">
+                <div class="container">
+                    <h1 class="rm-hero-title">Gallery</h1>
+                    <p class="rm-hero-text">Photos from our sites</p>
+                </div>
+            </section>
+            <section class="rm-section ">
+                <div class="container">
+            <h2 class="rm-title">Lebanese Embassy, Abuja</h2>
+            <div class="row">
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-embassy-front.jpg" alt="Embassy front" loading="lazy"/></figure>
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-embassy-side.jpg" alt="Embassy side view" loading="lazy"/></figure>
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-embassy-night.jpg" alt="Embassy at night" loading="lazy"/></figure>
+            </div>
+                </div>
+            </section>
+            <section class="rm-section rm-section-light">
+                <div class="container">
+            <h2 class="rm-title">Sokoto - Badagry Superhighway</h2>
+            <div class="row">
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-highway-trucks.jpg" alt="Tipper trucks" loading="lazy"/></figure>
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-highway-grader.jpg" alt="Motor grader" loading="lazy"/></figure>
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-highway-excavator.jpg" alt="Excavator" loading="lazy"/></figure>
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-highway-road.jpg" alt="Graded road" loading="lazy"/></figure>
+            </div>
+                </div>
+            </section>
+            <section class="rm-section ">
+                <div class="container">
+            <h2 class="rm-title">Cultural Zone Infrastructure, Abuja</h2>
+            <div class="row">
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-culvert-pour.jpg" alt="Concrete casting" loading="lazy"/></figure>
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-culvert-done.jpg" alt="Finished box culvert" loading="lazy"/></figure>
+            </div>
+                </div>
+            </section>
+            <section class="rm-section rm-section-light">
+                <div class="container">
+            <h2 class="rm-title">Handrail Works, Lagos</h2>
+            <div class="row">
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-handrail-wall.jpg" alt="Formwork" loading="lazy"/></figure>
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-handrail-road.jpg" alt="Completed road" loading="lazy"/></figure>
+            </div>
+                </div>
+            </section>
+            <section class="rm-section ">
+                <div class="container">
+            <h2 class="rm-title">Our Equipment</h2>
+            <div class="row">
+            <figure class="rm-gallery-item col-6 col-lg-4 mb-4"><img class="rm-gallery-img img-fluid" src="/rimaleen/static/src/img/gallery-grader.jpg" alt="Motor grader" loading="lazy"/></figure>
+            </div>
+                </div>
+            </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="gallery_page" model="website.page">
+        <field name="url">/gallery</field>
+        <field name="view_id" ref="gallery_template"/>
+        <field name="is_published">True</field>
+    </record>
+</odoo>
