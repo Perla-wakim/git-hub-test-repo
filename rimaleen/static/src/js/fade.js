@@ -29,7 +29,7 @@
     }
 
     function start() {
-                // hide the waves once the menu has passed the carousel (or the page banner)
+        // hide the waves once the menu has passed the carousel (or the page banner)
         const header = document.querySelector("#wrapwrap > header");
         const banner = document.querySelector(".rm-page .rm-carousel, .rm-page .rm-hero");
         if (header && banner) {
@@ -40,6 +40,7 @@
             window.addEventListener("scroll", check, { capture: true, passive: true });
             check();
         }
+
         // photos and text: fade in going down, fade out going up
         watch(
             ".rm-page .rm-hero-title, .rm-page .rm-hero-text, .rm-page .rm-title, " +

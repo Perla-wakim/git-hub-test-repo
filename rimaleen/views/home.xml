@@ -23,7 +23,6 @@
                         <a class="rm-btn" href="/projects">See our projects</a>
                     </div>
                 </section>
-                
                 <section class="rm-section ">
                     <div class="container">
                         <div class="rm-split row align-items-center">
@@ -38,8 +37,7 @@
                 <section class="rm-section">
                     <div class="container">
                         <h2 class="rm-title">About Us</h2>
-                        <p class="rm-text">Rimaleen Nigeria Ltd, based in Abuja, Nigeria, is a premier Construction, Engineering, and Logistics firm. We provide comprehensive lead design, engineering, construction, procurement, and logistics services. Our offerings span from feasibility studies, concept design, and planning applications, to building regulation applications, tender negotiations, contract administration, project management, and ultimately, complete on-site certification.</p>
-                        <p class="rm-text">Today, we are renowned for our expertise in modern construction methods and our innovative, forward-thinking approach to cutting-edge technologies and delivery systems. Our reputation is built on a foundation of strength and reliability, consistently delivering high-quality projects that exceed client expectations. Our creative and fresh perspectives enable us to implement innovative solutions tailored to the unique needs of each project, setting new benchmarks in the industry and solidifying our position as a leader in construction, engineering, and logistics.</p>
+                        <p class="rm-text">Rimaleen Nigeria Ltd is a construction, engineering and logistics firm based in Abuja. We manage projects from feasibility studies and design through to construction and final on-site certification, using modern methods to deliver reliable, high-quality results.</p>
                         <img class="rm-img rm-img-wide img-fluid" src="/rimaleen/static/src/img/about-site.jpg" alt="Workers on a construction site" loading="lazy"/>
                     </div>
                 </section>
@@ -64,72 +62,28 @@
                 <section class="rm-section">
                     <div class="container">
                         <h2 class="rm-title">Core Services</h2>
-                        <div class="rm-split row align-items-center">
-                            <div class="col-lg-6 mb-3"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/service-building.jpg" alt="Building design" loading="lazy"/></div>
-                            <div class="col-lg-6 mb-3">
-                                <h3 class="rm-subtitle">High-End Building Construction</h3>
-                                <p class="rm-text"><strong>Innovative Design:</strong> Our team of experienced architects and engineers create unique and modern designs tailored to your specifications.</p>
-                                <p class="rm-text"><strong>Quality Construction:</strong> Utilizing cutting-edge technology and premium materials, we ensure the highest standards in construction.</p>
-                            </div>
-                        </div>
-                        <div class="rm-split row align-items-center">
-                            <div class="col-lg-6 mb-3">
-                                <h3 class="rm-subtitle">Road Construction</h3>
-                                <p class="rm-text"><strong>Expert Planning:</strong> Comprehensive planning for road construction projects including feasibility studies and environmental impact assessments.</p>
-                                <p class="rm-text"><strong>Precision Execution:</strong> Our skilled workforce and state-of-the-art equipment ensure the timely and precise execution of road construction projects.</p>
-                            </div>
-                            <div class="col-lg-6 mb-3"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/service-road.jpg" alt="Road works seen from above" loading="lazy"/></div>
-                        </div>
-                        <div class="rm-split row align-items-center">
-                            <div class="col-lg-6 mb-3"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/service-turnkey.jpg" alt="Engineers on site" loading="lazy"/></div>
-                            <div class="col-lg-6 mb-3">
-                                <h3 class="rm-subtitle">Turnkey Solutions</h3>
-                                <p class="rm-text"><strong>Design to Execution:</strong> We handle every aspect of the project lifecycle, from initial design concepts to the final execution, ensuring a seamless and efficient process.</p>
-                                <p class="rm-text"><strong>International Standards:</strong> Our commitment to international standards guarantees that your project will meet or exceed industry benchmarks.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="rm-section ">
-                    <div class="container">
-                        <h2 class="rm-title">Key Factors</h2>
                         <div class="row">
-                            <div class="col-md-6 mb-4">
-                                <div class="rm-card">
-                                    <h3 class="rm-card-title">Quality Assurance</h3>
-                                    <ul class="rm-card-text">
-                                        <li><strong>Stringent Quality Control:</strong> Rigorous quality checks at every stage to guarantee the durability and safety of our constructions.</li>
-                                        <li><strong>Compliance with Standards:</strong> Adherence to international construction standards and local regulations.</li>
-                                    </ul>
+                            <div class="col-md-4 mb-4">
+                                <div class="rm-service">
+                                    <img class="rm-service-img" src="/rimaleen/static/src/img/service-building.jpg" alt="Building design" loading="lazy"/>
+                                    <h3 class="rm-subtitle">High-End Building Construction</h3>
+                                    <p class="rm-text">Unique, modern designs made for you.<br/>Premium materials and high standards.</p>
                                 </div>
                             </div>
-                            <div class="col-md-6 mb-4">
-                                <div class="rm-card">
-                                    <h3 class="rm-card-title">Innovation and Sustainability</h3>
-                                    <ul class="rm-card-text">
-                                        <li><strong>Green Building Practices:</strong> Incorporating eco-friendly and sustainable construction practices.</li>
-                                        <li><strong>Technological Advancements:</strong> Utilizing the latest technologies for efficient project management and construction processes.</li>
-                                    </ul>
+                            <div class="col-md-4 mb-4">
+                                <div class="rm-service">
+                                    <img class="rm-service-img" src="/rimaleen/static/src/img/service-road.jpg" alt="Road works seen from above" loading="lazy"/>
+                                    <h3 class="rm-subtitle">Road Construction</h3>
+                                    <p class="rm-text">Planning, feasibility and impact studies.<br/>Skilled teams and modern equipment.</p>
                                 </div>
                             </div>
-                            <div class="col-md-6 mb-4">
-                                <div class="rm-card">
-                                    <h3 class="rm-card-title">Skilled Workforce</h3>
-                                    <ul class="rm-card-text">
-                                        <li><strong>Experienced Professionals:</strong> A highly skilled and experienced team of architects, engineers, project managers, and construction workers.</li>
-                                        <li><strong>Training and Development:</strong> Continuous training to stay updated on the latest industry trends and technologies.</li>
-                                    </ul>
+                            <div class="col-md-4 mb-4">
+                                <div class="rm-service">
+                                    <img class="rm-service-img" src="/rimaleen/static/src/img/service-turnkey.jpg" alt="Engineers on site" loading="lazy"/>
+                                    <h3 class="rm-subtitle">Turnkey Solutions</h3>
+                                    <p class="rm-text">From first design to final execution.<br/>Built to international standards.</p>
                                 </div>
                             </div>
-                            <div class="col-md-6 mb-4">
-                                <div class="rm-card">
-                                    <h3 class="rm-card-title">Safety Measures</h3>
-                                    <p class="rm-card-text">Committed to maintaining the highest safety standards, we adhere strictly to all relevant safety regulations and protocols to ensure a safe and secure environment for our employees, clients and stakeholders.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row justify-content-center">
-                            <div class="col-lg-6"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/why-rimaleen.jpg" alt="Rimaleen team member on site" loading="lazy"/></div>
                         </div>
                     </div>
                 </section>
@@ -137,9 +91,16 @@
                     <div class="container">
                         <h2 class="rm-title">Our Projects</h2>
                         <p class="rm-text">See what we have built and what we are building.</p>
+                        <div class="row mb-3">
+                            <div class="col-md-4 mb-3"><a href="/projects"><img class="rm-service-img" src="/rimaleen/static/src/img/gallery-embassy-front.jpg" alt="Lebanese Embassy" loading="lazy"/></a></div>
+                            <div class="col-md-4 mb-3"><a href="/projects"><img class="rm-service-img" src="/rimaleen/static/src/img/project-gwarimpa.jpg" alt="Gwarimpa 1088" loading="lazy"/></a></div>
+                            <div class="col-md-4 mb-3"><a href="/projects"><img class="rm-service-img" src="/rimaleen/static/src/img/project-mgs.jpg" alt="Mehdi Global Services" loading="lazy"/></a></div>
+                        </div>
                         <a class="rm-btn" href="/projects">View our projects</a>
                     </div>
                 </section>
+                <!-- empty screen where the finished building stands -->
+                <section class="rm-finale"></section>
             </div>
         </xpath>
     </template>

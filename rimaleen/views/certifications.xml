@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="certifications_template" name="Certifications">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure rm-page rm-certifications">
+                <section class="rm-hero">
+                    <div class="container">
+                        <h1 class="rm-hero-title">Certifications</h1>
+                        <p class="rm-hero-text">Registered, compliant and ready to deliver</p>
+                    </div>
+                </section>
+                <section class="rm-section">
+                    <div class="container">
+                        <h2 class="rm-title">Our Registrations</h2>
+                        <div class="row">
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="rm-card rm-cert">
+                                    <h3 class="rm-card-title">Company Registration</h3>
+                                    <p class="rm-card-text">Registered with the Corporate Affairs Commission (RC 1900065), with annual returns filed.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="rm-card rm-cert">
+                                    <h3 class="rm-card-title">Tax</h3>
+                                    <p class="rm-card-text">Tax Clearance Certificate and VAT Registration.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="rm-card rm-cert">
+                                    <h3 class="rm-card-title">Industrial Training Fund</h3>
+                                    <p class="rm-card-text">ITF compliance certificate.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="rm-card rm-cert">
+                                    <h3 class="rm-card-title">National Pension Commission</h3>
+                                    <p class="rm-card-text">PENCOM compliance certificate.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="rm-card rm-cert">
+                                    <h3 class="rm-card-title">Social Insurance Trust Fund</h3>
+                                    <p class="rm-card-text">NSITF compliance certificate.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="rm-card rm-cert">
+                                    <h3 class="rm-card-title">Public Procurement</h3>
+                                    <p class="rm-card-text">Bureau of Public Procurement (BPP) registration.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="rm-card rm-cert">
+                                    <h3 class="rm-card-title">Benue State</h3>
+                                    <p class="rm-card-text">Works registration with the Benue State Public Procurement Commission.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="rm-card rm-cert">
+                                    <h3 class="rm-card-title">SCUML</h3>
+                                    <p class="rm-card-text">Registered with the Special Control Unit against Money Laundering.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="rm-card rm-cert">
+                                    <h3 class="rm-card-title">Investment Promotion</h3>
+                                    <p class="rm-card-text">Registered with the Nigerian Investment Promotion Commission (NIPC).</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="rm-text text-center">Award letters, job completion certificates and copies of the documents above are available on request.</p>
+                        <p class="text-center"><a class="rm-btn" href="/contact">Request copies</a></p>
+                    </div>
+                </section>
+                <section class="rm-section ">
+                    <div class="container">
+                        <h2 class="rm-title">Key Factors</h2>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="rm-card">
+                                    <h3 class="rm-card-title">Quality Assurance</h3>
+                                    <ul class="rm-card-text">
+                                        <li><strong>Stringent Quality Control:</strong> Rigorous quality checks at every stage to guarantee the durability and safety of our constructions.</li>
+                                        <li><strong>Compliance with Standards:</strong> Adherence to international construction standards and local regulations.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="rm-card">
+                                    <h3 class="rm-card-title">Innovation and Sustainability</h3>
+                                    <ul class="rm-card-text">
+                                        <li><strong>Green Building Practices:</strong> Incorporating eco-friendly and sustainable construction practices.</li>
+                                        <li><strong>Technological Advancements:</strong> Utilizing the latest technologies for efficient project management and construction processes.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="rm-card">
+                                    <h3 class="rm-card-title">Skilled Workforce</h3>
+                                    <ul class="rm-card-text">
+                                        <li><strong>Experienced Professionals:</strong> A highly skilled and experienced team of architects, engineers, project managers, and construction workers.</li>
+                                        <li><strong>Training and Development:</strong> Continuous training to stay updated on the latest industry trends and technologies.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="rm-card">
+                                    <h3 class="rm-card-title">Safety Measures</h3>
+                                    <p class="rm-card-text">Committed to maintaining the highest safety standards, we adhere strictly to all relevant safety regulations and protocols to ensure a safe and secure environment for our employees, clients and stakeholders.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row justify-content-center">
+                            <div class="col-lg-6"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/why-rimaleen.jpg" alt="Rimaleen team member on site" loading="lazy"/></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="certifications_page" model="website.page">
+        <field name="url">/certifications</field>
+        <field name="view_id" ref="certifications_template"/>
+        <field name="is_published">True</field>
+    </record>
+</odoo>

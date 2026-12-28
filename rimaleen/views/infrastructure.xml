@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="infrastructure_template" name="Infrastructure">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure rm-page rm-infra">
+            <section class="rm-hero">
+                <div class="container">
+                    <h1 class="rm-hero-title">Roads &amp; Infrastructure</h1>
+                    <div class="rm-totals">
+                        <div><strong><span class="rm-count">6</span></strong><small>Road projects</small></div>
+                        <div><strong><span class="rm-count">14</span> km</strong><small>Of road listed</small></div>
+                        <div><strong><span class="rm-count">3</span></strong><small>Industrial and mixed sites</small></div>
+                    </div>
+                </div>
+            </section>
+            <section class="rm-section">
+                <div class="container">
+                    <h2 class="rm-title">Roads</h2>
+                    <div class="rm-road">
+                    <article class="rm-stop">
+                        <div class="rm-stop-text">
+                            <span class="rm-state rm-state-progress">In progress</span>
+                            <h3>Sokoto - Badagry Superhighway</h3>
+                            <p class="rm-stop-place">Sokoto</p>
+                            <ul>
+                                <li>Clearing, cutting and filling</li>
+                                <li>Other earthworks</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="rm-stop">
+                        <div class="rm-stop-text">
+                            <span class="rm-state rm-state-done">Completed</span>
+                            <p class="rm-km"><span class="rm-count">2</span> km</p>
+                            <h3>Benue State Government</h3>
+                            <p class="rm-stop-place">Entekpa, Otukpo, Benue State</p>
+                            <ul>
+                                <li>Maintenance of 2 km asphalt stone base road</li>
+                                <li>Reinforced concrete drains</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="rm-stop">
+                        <div class="rm-stop-text">
+                            <span class="rm-state rm-state-done">Completed</span>
+                            <p class="rm-km"><span class="rm-count">6</span> km</p>
+                            <h3>Federal Ministry of Works and Housing</h3>
+                            <p class="rm-stop-place">Biase Spur, Boki LGA, Cross River State</p>
+                            <ul>
+                                <li>6 km surface dressed road</li>
+                                <li>Culverts</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="rm-stop">
+                        <div class="rm-stop-text">
+                            <span class="rm-state rm-state-progress">In progress</span>
+                            <p class="rm-km"><span class="rm-count">3</span> km</p>
+                            <h3>Cross River Basin Development Authority</h3>
+                            <p class="rm-stop-place">Biase Spur, Boki LGA</p>
+                            <ul>
+                                <li>3 km asphalt stone base road</li>
+                                <li>Reinforced concrete drains</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="rm-stop">
+                        <div class="rm-stop-text">
+                            <span class="rm-state rm-state-progress">In progress</span>
+                            <h3>Federal Medical Centre</h3>
+                            <p class="rm-stop-place">Gusau</p>
+                            <ul>
+                                <li>Access road rehabilitation</li>
+                                <li>Culvert construction</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="rm-stop">
+                        <div class="rm-stop-text">
+                            <span class="rm-state rm-state-progress">In progress</span>
+                            <p class="rm-km"><span class="rm-count">3</span> km</p>
+                            <h3>Osun State Government</h3>
+                            <p class="rm-stop-place">Ejigbo LGA</p>
+                            <ul>
+                                <li>3 km road</li>
+                            </ul>
+                        </div>
+                    </article>
+                    </div>
+                </div>
+            </section>
+            <section class="rm-section">
+                <div class="container">
+                    <h2 class="rm-title">Industrial and Mixed</h2>
+                    <div class="row align-items-start">
+                        <div class="col-lg-4 mb-4">
+                            <details class="rm-site">
+                                <summary>
+                                    <span class="rm-state rm-state-progress">In progress</span>
+                                    <span class="rm-site-name">Country Home</span>
+                                    <span class="rm-stop-place">Alu, Kogi State</span>
+                                </summary>
+                                <ul>
+                                    <li>9 hectares of land</li>
+                                    <li>Main residence and guest chalet</li>
+                                    <li>1,200-seat auditorium</li>
+                                    <li>Villas, club house and canteen</li>
+                                    <li>Aquatic garden, orchard and botanical garden</li>
+                                    <li>Football pitch and lawn tennis court</li>
+                                    <li>Gate house, energy centre and parking</li>
+                                </ul>
+                            </details>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <details class="rm-site">
+                                <summary>
+                                    <span class="rm-state rm-state-progress">In progress</span>
+                                    <span class="rm-site-name">Ajaokuta Gas Plant</span>
+                                    <span class="rm-stop-place">Ajaokuta, Kogi State</span>
+                                </summary>
+                                <ul>
+                                    <li>2 hectares of land</li>
+                                    <li>Compressed and cartridge natural gas</li>
+                                    <li>Gas dryer, compressor, dispensers and liquid separator</li>
+                                    <li>Treated, raw and fire water tanks, reservoir and borehole</li>
+                                    <li>Water, fire, booster and jockey pumps</li>
+                                    <li>Air compressor, air receiver and gas generator</li>
+                                    <li>Septic tank, soak-away and drains</li>
+                                    <li>Boundary wall, kerbs, pathways and greenery</li>
+                                </ul>
+                            </details>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <details class="rm-site">
+                                <summary>
+                                    <span class="rm-state rm-state-progress">In progress</span>
+                                    <span class="rm-site-name">Geishiri Showroom and Civic Centre</span>
+                                    <span class="rm-stop-place">Geishiri, Abuja</span>
+                                </summary>
+                                <ul>
+                                    <li>Showroom and civic centre</li>
+                                </ul>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="infrastructure_page" model="website.page">
+        <field name="url">/infrastructure</field>
+        <field name="view_id" ref="infrastructure_template"/>
+        <field name="is_published">True</field>
+    </record>
+</odoo>

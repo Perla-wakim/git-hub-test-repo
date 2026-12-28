@@ -8,12 +8,12 @@
         header.prepend(canvas);
         const ctx = canvas.getContext("2d");
 
-        const HANG = 70; // how far the waves hang below the menu (px)
+        const HANG = 25; // how far the waves hang below the menu (px)
         // back wave first, front wave last
         const layers = [
-            { depth: 1.00, amp: 28, length: 480, speed: 0.6,  fill: "#1a4f9c", line: "77,163,230" },
-            { depth: 0.84, amp: 21, length: 360, speed: -0.8, fill: "#163f8a", line: "110,190,245" },
-            { depth: 0.68, amp: 12, length: 250, speed: 1.1,  fill: "#12296b", line: "255,255,255" },
+            { depth: 1.00, amp: 9, length: 900, speed: 0.22,  fill: "#1a4f9c" },
+            { depth: 0.90, amp: 7, length: 700, speed: -0.28, fill: "#163f8a" },
+            { depth: 0.80, amp: 5, length: 560, speed: 0.34,  fill: "#12296b" },
         ];
         const ROOM = 50;  // spare space so the mouse bulge is not cut off
         let width = 0, height = 0;
@@ -40,7 +40,7 @@
                 + Math.sin(x * k + t * layer.speed) * layer.amp
                 + Math.sin(x * k * 0.47 - t * layer.speed * 1.3) * layer.amp * 0.6;
             // the bulge that follows the mouse
-            const distance = (x - mouseX) / 130;
+            const distance = (x - mouseX) / 220;
             y += Math.exp(-distance * distance) * power * targetY;
             return y;
         }
@@ -59,24 +59,12 @@
             ctx.clearRect(0, 0, width, height + ROOM);
 
             for (const layer of layers) {
-                ctx.setLineDash([]);
                 ctx.fillStyle = layer.fill;
                 ctx.beginPath();
                 path(layer, t, 0);
                 ctx.lineTo(width, 0);
                 ctx.lineTo(0, 0);
                 ctx.fill();
-
-                // dashed lines that follow the wave
-                for (let i = 0; i < 9; i++) {
-                    ctx.strokeStyle = `rgba(${layer.line},${0.8 - i * 0.085})`;
-                    ctx.lineWidth = 1.3;
-                    ctx.setLineDash([10 + (i % 3) * 5, 4 + (i % 4) * 2]);
-                    ctx.lineDashOffset = -t * 14 * layer.speed - i * 7;
-                    ctx.beginPath();
-                    path(layer, t + i * 0.09, i * 5);
-                    ctx.stroke();
-                }
             }
         }
 
@@ -85,24 +73,25 @@
             over = event.clientY >= box.top && event.clientY <= box.top + height;
             if (over) {
                 targetX = event.clientX - box.left;
-                // the lower the mouse, the deeper the wave
-                targetY = 14 + (event.clientY - box.top) * 0.25;
+                // a gentle dip that follows the mouse
+                targetY = 4 + (event.clientY - box.top) * 0.06;
             }
         });
         document.documentElement.addEventListener("mouseleave", () => (over = false));
         new ResizeObserver(resize).observe(header);
         resize();
 
-        // smaller, fainter menu once you scroll down
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // solid menu without waves once you scroll down
         const scroller = document.querySelector("#wrapwrap");
+        let scrolled = false;
         function onScroll() {
-            const scrolled = Math.max(window.scrollY, scroller.scrollTop) > 40;
+            scrolled = Math.max(window.scrollY, scroller.scrollTop) > 40;
             header.classList.toggle("rm-scrolled", scrolled);
         }
         window.addEventListener("scroll", onScroll, { passive: true, capture: true });
         onScroll();
 
-        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         function frame(time) {
             draw(time);
             if (!still) requestAnimationFrame(frame);

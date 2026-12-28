@@ -1,8 +1,10 @@
 (function () {
     // ---------- settings you can change ----------
-    const FAINT = 0.3;          // how visible the building is behind the text (0 to 1)
+    const FAINT = 0.15;         // how visible the building is behind the text (0 to 1)
     const TURNS = 1;            // how many full turns while it gets built
     const END_ANGLE = -0.55;    // the side you see when it is finished
+    const SIZE = 2.2;          // how big the building is
+    const DOWN = 0.2;           // moves it up (bigger) or down (smaller)
 
     // ---------- colors ----------
     const WHITE = [0.95, 0.94, 0.92], DARK = [0.16, 0.17, 0.2], WOOD = [0.42, 0.25, 0.18],
@@ -78,7 +80,7 @@
     const VERTEX = `
         attribute vec3 position;
         uniform vec3 size, place, tint;
-        uniform float angle, aspect, side;
+        uniform float angle, aspect, side, size_, down;
         varying vec3 color;
         void main() {
             vec3 p = position * size + place;
@@ -88,8 +90,8 @@
             float t = 0.22;
             p = vec3(p.x, cos(t) * p.y - sin(t) * p.z, sin(t) * p.y + cos(t) * p.z);
             float depth = 22.0 - p.z;
-            float zoom = 3.2 * min(1.0, aspect * 0.9);   // smaller on narrow screens
-            gl_Position = vec4(p.x * zoom / aspect, p.y * zoom, (depth - 22.0) * depth / 14.0, depth);
+            float zoom = size_ * min(1.0, aspect * 0.9);   // smaller on narrow screens
+            gl_Position = vec4(p.x * zoom / aspect, p.y * zoom + down * depth, (depth - 22.0) * depth / 14.0, depth);
             // light: top is brightest, sides are shaded
             float light = side < 0.5 ? 1.05 : side < 1.5 ? 0.9 : 0.72;
             color = tint * light;
@@ -112,7 +114,7 @@
 
     function start() {
         const carousel = document.querySelector(".rm-home .rm-carousel");
-        const ending = document.querySelector(".rm-home .rm-shortcut");
+        const ending = document.querySelector(".rm-home .rm-finale");
         const wrapper = document.querySelector("#wrapwrap");
         if (!carousel || !ending || !wrapper) return;
 
@@ -122,11 +124,24 @@
         canvas.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100vh;z-index:0;pointer-events:none;opacity:0";
         wrapper.appendChild(canvas);
 
+        // the words and link below the finished building
+        const words = document.createElement("div");
+        words.className = "rm-together";
+        words.innerHTML = "<h2>Let's work together!</h2><a href='/contact'>Contact us</a>";
+        wrapper.appendChild(words);
+
         // keep the text and pictures above the building, and leave room at the end to admire it
         const style = document.createElement("style");
         style.textContent =
             ".rm-home > section{position:relative;z-index:1}" +
-            ".rm-home .rm-shortcut{margin-top:100vh}";
+            ".rm-home .rm-finale{height:100vh}" +
+            ".rm-together{position:fixed;left:0;bottom:3vh;width:100%;z-index:2;text-align:center;" +
+            "padding:0 16px;pointer-events:none;opacity:0;visibility:hidden}" +
+            ".rm-together h2{margin:0 0 6px;color:#f28c28;font-weight:400;font-size:clamp(1.8em,6vh,3.4em);" +
+            "}" +
+            ".rm-together a{display:inline-block;pointer-events:auto;color:#0d3f73;font-size:1.2em;" +
+            "text-decoration:underline;text-underline-offset:6px}" +
+            ".rm-together a:hover{color:#f28c28}";
         document.head.appendChild(style);
 
         const program = gl.createProgram();
@@ -147,7 +162,7 @@
         gl.enableVertexAttribArray(position);
         gl.vertexAttribPointer(position, 3, gl.FLOAT, false, 0, 0);
         const at = {};
-        ["size", "place", "tint", "angle", "aspect", "side"].forEach((n) => (at[n] = gl.getUniformLocation(program, n)));
+        ["size", "place", "tint", "angle", "aspect", "side", "size_", "down"].forEach((n) => (at[n] = gl.getUniformLocation(program, n)));
         gl.enable(gl.DEPTH_TEST);
 
         function draw(progress) {
@@ -162,6 +177,8 @@
             gl.clearColor(0, 0, 0, 0);
             gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
             gl.uniform1f(at.aspect, width / height);
+            gl.uniform1f(at.size_, SIZE);
+            gl.uniform1f(at.down, DOWN);
             gl.uniform1f(at.angle, END_ANGLE - (1 - progress) * TURNS * Math.PI * 2);
 
             parts.forEach((part) => {
@@ -183,14 +200,20 @@
         function measure() {
             const screen = window.innerHeight;
             const top = carousel.getBoundingClientRect().bottom;
-            const end = ending.getBoundingClientRect().top;
+            const last = ending.getBoundingClientRect();
+            const end = last.bottom;
             const travel = end - top - screen * 0.4;
             target = Math.min(Math.max((screen * 0.6 - top) / travel, 0), 1);
 
             const shown = top < screen * 0.6;
-            const full = Math.min(Math.max((target - 0.88) / 0.1, 0), 1);   // solid at the end
+            // solid only once the text above has moved out of the way
+            const full = Math.min(Math.max((screen * 0.6 - last.top) / (screen * 0.4), 0), 1);
             canvas.style.opacity = shown ? FAINT + (1 - FAINT) * full : 0;
-            canvas.style.transform = "translateY(" + Math.min(end - screen, 0) + "px)";
+            const move = "translateY(" + Math.min(end - screen, 0) + "px)";
+            canvas.style.transform = move;
+            words.style.transform = move;
+            words.style.opacity = shown ? full : 0;
+            words.style.visibility = shown && full > 0 ? "visible" : "hidden";
         }
 
         function loop() {

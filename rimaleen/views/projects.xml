@@ -3,180 +3,342 @@
     <template id="projects_template" name="Projects">
         <t t-call="website.layout">
             <div id="wrap" class="oe_structure rm-page rm-projects">
-            <section class="rm-hero ">
+            <section class="rm-hero">
                 <div class="container">
                     <h1 class="rm-hero-title">Our Projects</h1>
-                    <p class="rm-hero-text">Residential and commercial developments</p>
+                    <p class="rm-hero-text">Homes, embassies and commercial buildings</p>
+                    <div class="rm-totals">
+                        <div><strong><span class="rm-count">14</span></strong><small>Residential</small></div>
+                        <div><strong><span class="rm-count">10</span></strong><small>Commercial</small></div>
+                    </div>
                 </div>
             </section>
-            <section class="rm-section ">
+            <section class="rm-list">
                 <div class="container">
-            <h2 class="rm-title">Residential Projects</h2>
-            <div class="row">
-            <div class="col-md-6 col-lg-4 mb-4">
-                <article class="rm-project">
-                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-embassy-design.jpg" alt="Lebanese Embassy" loading="lazy"/>
-                    <div class="rm-project-body">
+                    <h2 class="rm-title">Residential</h2>
+                <article class="rm-item">
+                    <div class="rm-item-media"><img src="/rimaleen/static/src/img/project-embassy-design.jpg" alt="Lebanese Embassy Residence" loading="lazy"/></div>
+                    <div class="rm-item-text rm-project">
+                        <span class="rm-state rm-state-progress">In progress</span>
+                        <h3 class="rm-project-title">Lebanese Embassy Residence</h3>
+                        <p class="rm-project-place">Maitama, Abuja</p>
+                        <ul class="rm-project-list">
+                            <li><span class="rm-count">2,500</span> m2 land with <span class="rm-count">500</span> m2 of flats</li>
+                            <li>Gate house and gym house</li>
+                            <li>Swimming pool</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="rm-item">
+                    <div class="rm-item-media"><img src="/rimaleen/static/src/img/gallery-embassy-front.jpg" alt="Lebanese Embassy" loading="lazy"/></div>
+                    <div class="rm-item-text rm-project">
+                        <span class="rm-state rm-state-done">Completed</span>
                         <h3 class="rm-project-title">Lebanese Embassy</h3>
                         <p class="rm-project-place">Central Area, Abuja</p>
                         <ul class="rm-project-list">
-                        <li><span class="rm-count">2,500</span> m2 land with <span class="rm-count">500</span> m2 flat</li>
-                        <li>Gate house and gym house</li>
-                        <li>Swimming pool</li>
+                            <li><span class="rm-count">8,500</span> m2 land</li>
+                            <li>Two-storey high-end embassy building (<span class="rm-count">1,700</span> m2)</li>
+                            <li>Gate house and well-designed greenery</li>
                         </ul>
-                        <span class="rm-status rm-status-progress">In progress</span>
                     </div>
                 </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mb-4">
-                <article class="rm-project">
-                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-gwarimpa.jpg" alt="Gwarimpa 1088" loading="lazy"/>
-                    <div class="rm-project-body">
+                <article class="rm-item">
+                    <div class="rm-item-media"><img src="/rimaleen/static/src/img/project-gwarimpa.jpg" alt="Gwarimpa 1088" loading="lazy"/></div>
+                    <div class="rm-item-text rm-project">
+                        <span class="rm-state rm-state-progress">In progress</span>
                         <h3 class="rm-project-title">Gwarimpa 1088</h3>
-                        <p class="rm-project-place">Residential building</p>
+                        <p class="rm-project-place">Gwarimpa, Abuja</p>
                         <ul class="rm-project-list">
-                        <li><span class="rm-count">7</span> storeys, <span class="rm-count">23</span> apartments</li>
-                        <li>Gym area and common kitchen</li>
-                        <li>Swimming pool</li>
+                            <li><span class="rm-count">7</span>-storey residential building</li>
+                            <li><span class="rm-count">23</span> apartments</li>
+                            <li>Gym area and common kitchen</li>
+                            <li>Swimming pool</li>
                         </ul>
-                        <span class="rm-status rm-status-progress">In progress</span>
                     </div>
                 </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mb-4">
-                <article class="rm-project">
-                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-embassy-interior.jpg" alt="Lebanese Embassy" loading="lazy"/>
-                    <div class="rm-project-body">
-                        <h3 class="rm-project-title">Lebanese Embassy</h3>
-                        <p class="rm-project-place">Maitama, Abuja</p>
-                        <ul class="rm-project-list">
-                        <li><span class="rm-count">8,500</span> m2 land</li>
-                        <li>Two-storey embassy building (<span class="rm-count">1,700</span> m2)</li>
-                        <li>Gate house and greenery</li>
-                        </ul>
-                        <span class="rm-status rm-status-progress">In progress</span>
+                    <div class="rm-more">
+                        <h3 class="rm-more-title">More residential projects</h3>
+                        <div class="rm-filters">
+                            <label><input type="radio" name="rm-residential" value="all" checked="checked"/><span>All</span></label>
+                            <label><input type="radio" name="rm-residential" value="progress"/><span>In progress</span></label>
+                            <label><input type="radio" name="rm-residential" value="done"/><span>Completed</span></label>
+                        </div>
+                        <div class="rm-tiles">
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">Cameroon Embassy</span>
+                                <span class="rm-tile-place">Central Area, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>8,507 m2 land</li>
+                                <li>Chancellery building and staff quarters</li>
+                                <li>Boys quarters and guest house</li>
+                                <li>Large car park</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">Cameroon Ambassador Residence</span>
+                                <span class="rm-tile-place">Maitama, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>2,700 m2 land</li>
+                                <li>Duplex with one suspended floor</li>
+                                <li>Guest house, boys quarters and gate house</li>
+                                <li>Garden, power house and parking</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">Philippine Embassy</span>
+                                <span class="rm-tile-place">Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>7,767 m2 land</li>
+                                <li>Embassy building and hall</li>
+                                <li>Guard quarters and boys quarters</li>
+                                <li>Generator house and gate house</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">Residential Development</span>
+                                <span class="rm-tile-place">Maitama, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>1,542 m2 land</li>
+                                <li>Duplex with two suspended floors</li>
+                                <li>Gate house, power house and guest house</li>
+                                <li>Car parking</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">Residential Development</span>
+                                <span class="rm-tile-place">Maitama, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>696 m2 land</li>
+                                <li>Duplex with two suspended floors</li>
+                                <li>Gate house and power house</li>
+                                <li>Garden and car parking</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">Residential Development</span>
+                                <span class="rm-tile-place">Maitama, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>Main building: duplex with two suspended floors</li>
+                                <li>Gate house and power house</li>
+                                <li>Boys quarters and car park</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">Home Remodeling</span>
+                                <span class="rm-tile-place">Wuse Zone 2, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>New living room, kitchen and boys quarters</li>
+                                <li>Improved exterior</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">Residential Building</span>
+                                <span class="rm-tile-place">Wuse Zone 4, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>6,032 m2 land</li>
+                                <li>Basement and 2 storeys</li>
+                                <li>Gate house and power house</li>
+                                <li>Recreation area and car parking</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">Duplex Renovation</span>
+                                <span class="rm-tile-place">Guzape, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>Duplex with two suspended floors</li>
+                                <li>All toilets renovated</li>
+                                <li>Steel relaxation area</li>
+                                <li>Car park and power house</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">Fence and Car Park Canopy</span>
+                                <span class="rm-tile-place">Maitama, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>Steel railings and laser-cut gate</li>
+                                <li>Better security and appearance</li>
+                                <li>Steel car park canopy</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-done">
+                            <summary>
+                                <span class="rm-state rm-state-done">Completed</span>
+                                <span class="rm-tile-name">Private Residence</span>
+                                <span class="rm-tile-place">Wuye, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>Old slab replaced by a steel and concrete composite slab</li>
+                                <li>Full renovation of the house and surroundings</li>
+                            </ul>
+                        </details>
+                        </div>
                     </div>
-                </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mb-4">
-                <article class="rm-project">
-                    
-                    <div class="rm-project-body">
-                        <h3 class="rm-project-title">Private Residence</h3>
-                        <p class="rm-project-place">Wuye, Abuja</p>
-                        <ul class="rm-project-list">
-                        <li>New composite slab</li>
-                        <li>Full renovation of house and surroundings</li>
-                        </ul>
-                        <span class="rm-status rm-status-done">Completed</span>
-                    </div>
-                </article>
-            </div>
-            </div>
                 </div>
             </section>
-            <section class="rm-section">
+            <section class="rm-list">
                 <div class="container">
-            <h2 class="rm-title">Commercial Developments</h2>
-            <div class="row">
-            <div class="col-md-6 col-lg-4 mb-4">
-                <article class="rm-project">
-                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-mgs.jpg" alt="Mehdi Global Services" loading="lazy"/>
-                    <div class="rm-project-body">
+                    <h2 class="rm-title">Commercial</h2>
+                <article class="rm-item">
+                    <div class="rm-item-media"><img src="/rimaleen/static/src/img/project-mgs.jpg" alt="Mehdi Global Services" loading="lazy"/></div>
+                    <div class="rm-item-text rm-project">
+                        <span class="rm-state rm-state-progress">In progress</span>
                         <h3 class="rm-project-title">Mehdi Global Services</h3>
-                        <p class="rm-project-place">Aminu Kano Crescent</p>
+                        <p class="rm-project-place">Aminu Kano Crescent, Abuja</p>
                         <ul class="rm-project-list">
-                        <li><span class="rm-count">5,000</span> m2 showroom on <span class="rm-count">4</span> storeys</li>
-                        <li>One basement</li>
-                        <li>Restaurant</li>
+                            <li><span class="rm-count">5,000</span> m2 showroom</li>
+                            <li>One basement and <span class="rm-count">4</span> storeys</li>
+                            <li>Restaurant</li>
                         </ul>
-                        <span class="rm-status rm-status-progress">In progress</span>
                     </div>
                 </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mb-4">
-                <article class="rm-project">
-                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-marine.jpg" alt="Buildwell Handrail" loading="lazy"/>
-                    <div class="rm-project-body">
-                        <h3 class="rm-project-title">Buildwell Handrail</h3>
-                        <p class="rm-project-place">Marine, Lagos</p>
-                        <ul class="rm-project-list">
-                        <li>Over <span class="rm-count">8,000</span> lm of concrete handrail</li>
-                        <li>Terminal demolition and rebuild</li>
-                        </ul>
-                        <span class="rm-status rm-status-progress">In progress</span>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mb-4">
-                <article class="rm-project">
-                    
-                    <div class="rm-project-body">
-                        <h3 class="rm-project-title">Seven-Up Bottling Company</h3>
-                        <p class="rm-project-place">Idu Industrial Area</p>
-                        <ul class="rm-project-list">
-                        <li>Warehouse extension concrete works</li>
-                        </ul>
-                        <span class="rm-status rm-status-done">Completed</span>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mb-4">
-                <article class="rm-project">
-                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-abis.jpg" alt="Abis Slaughter House" loading="lazy"/>
-                    <div class="rm-project-body">
+                <article class="rm-item">
+                    <div class="rm-item-media"><img src="/rimaleen/static/src/img/project-abis.jpg" alt="Abis Slaughter House" loading="lazy"/></div>
+                    <div class="rm-item-text rm-project">
+                        <span class="rm-state rm-state-progress">In progress</span>
                         <h3 class="rm-project-title">Abis Slaughter House</h3>
-                        <p class="rm-project-place">Idu Industrial Area</p>
+                        <p class="rm-project-place">Idu Industrial Area, Abuja</p>
                         <ul class="rm-project-list">
-                        <li><span class="rm-count">40,000</span> m2 land</li>
-                        <li><span class="rm-count">4,500</span> m2 slaughter house</li>
-                        <li>Staff houses, fish ponds and biogas</li>
+                            <li><span class="rm-count">40,000</span> m2 land</li>
+                            <li><span class="rm-count">4,500</span> m2 fully automated slaughter house</li>
+                            <li><span class="rm-count">2</span>-storey staff houses and self-contained buildings</li>
+                            <li>Fish ponds and fish market</li>
+                            <li><span class="rm-count">2</span> security houses, army house and biogas</li>
+                            <li>Well-designed surroundings</li>
                         </ul>
-                        <span class="rm-status rm-status-progress">In progress</span>
                     </div>
                 </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mb-4">
-                <article class="rm-project">
-                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-topclass.jpg" alt="Top Class Power" loading="lazy"/>
-                    <div class="rm-project-body">
+                <article class="rm-item">
+                    <div class="rm-item-media"><img src="/rimaleen/static/src/img/project-marine.jpg" alt="Buildwell Handrail" loading="lazy"/></div>
+                    <div class="rm-item-text rm-project">
+                        <span class="rm-state rm-state-progress">In progress</span>
+                        <h3 class="rm-project-title">Buildwell Handrail</h3>
+                        <p class="rm-project-place">Iganmu, Marine, Lagos</p>
+                        <ul class="rm-project-list">
+                            <li>Over <span class="rm-count">8,000</span> lm of concrete handrail</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="rm-item">
+                    <div class="rm-item-media"><img src="/rimaleen/static/src/img/gallery-culvert-done.jpg" alt="Cultural Zone Infrastructure" loading="lazy"/></div>
+                    <div class="rm-item-text rm-project">
+                        <span class="rm-state rm-state-progress">In progress</span>
+                        <h3 class="rm-project-title">Cultural Zone Infrastructure</h3>
+                        <p class="rm-project-place">Abuja</p>
+                        <ul class="rm-project-list">
+                            <li>Infrastructure for the Cultural Zone</li>
+                            <li>Earthworks and box culvert</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="rm-item">
+                    <div class="rm-item-media"><img src="/rimaleen/static/src/img/project-topclass.jpg" alt="Top Class Power" loading="lazy"/></div>
+                    <div class="rm-item-text rm-project">
+                        <span class="rm-state rm-state-done">Completed</span>
                         <h3 class="rm-project-title">Top Class Power</h3>
-                        <p class="rm-project-place">Lugbe, Airport Road</p>
+                        <p class="rm-project-place">Lugbe, Airport Road, Abuja</p>
                         <ul class="rm-project-list">
-                        <li>Warehouse extension and renovation</li>
+                            <li>Warehouse extension and renovation</li>
                         </ul>
-                        <span class="rm-status rm-status-done">Completed</span>
                     </div>
                 </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mb-4">
-                <article class="rm-project">
-                    
-                    <div class="rm-project-body">
-                        <h3 class="rm-project-title">WACUB TGI</h3>
-                        <p class="rm-project-place">Shagamu</p>
-                        <ul class="rm-project-list">
-                        <li>Warehouse extension and offices</li>
-                        <li><span class="rm-count">1,500</span> m2 mezzanine</li>
-                        </ul>
-                        <span class="rm-status rm-status-done">Completed</span>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mb-4">
-                <article class="rm-project">
-                    <img class="rm-project-img img-fluid" src="/rimaleen/static/src/img/project-oma.jpg" alt="OMA" loading="lazy"/>
-                    <div class="rm-project-body">
+                <article class="rm-item">
+                    <div class="rm-item-media"><img src="/rimaleen/static/src/img/project-oma.jpg" alt="OMA" loading="lazy"/></div>
+                    <div class="rm-item-text rm-project">
+                        <span class="rm-state rm-state-done">Completed</span>
                         <h3 class="rm-project-title">OMA</h3>
                         <p class="rm-project-place">Umunya, Anambra</p>
                         <ul class="rm-project-list">
-                        <li><span class="rm-count">2,400</span> m2 warehouse concrete works</li>
+                            <li><span class="rm-count">2,400</span> m2 warehouse concrete works</li>
                         </ul>
-                        <span class="rm-status rm-status-done">Completed</span>
                     </div>
                 </article>
-            </div>
-            </div>
+                    <div class="rm-more">
+                        <h3 class="rm-more-title">More commercial projects</h3>
+                        <div class="rm-filters">
+                            <label><input type="radio" name="rm-commercial" value="all" checked="checked"/><span>All</span></label>
+                            <label><input type="radio" name="rm-commercial" value="progress"/><span>In progress</span></label>
+                            <label><input type="radio" name="rm-commercial" value="done"/><span>Completed</span></label>
+                        </div>
+                        <div class="rm-tiles">
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">Marina Alteration and Renovation</span>
+                                <span class="rm-tile-place">Marina, Lagos</span>
+                            </summary>
+                            <ul>
+                                <li>Demolition and rebuilding of:</li>
+                                <li>Hi-Impact Cruise Terminal</li>
+                                <li>JB-Jetty Terminal and bus stop</li>
+                                <li>Nigeria Port Authority car parks 1 and 2</li>
+                                <li>NIWA building</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-progress">
+                            <summary>
+                                <span class="rm-state rm-state-progress">In progress</span>
+                                <span class="rm-tile-name">ABJ Villa</span>
+                                <span class="rm-tile-place">Asokoro, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>Missing columns added</li>
+                                <li>Unwanted walls removed</li>
+                                <li>New walls on ground, first and second floors</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-done">
+                            <summary>
+                                <span class="rm-state rm-state-done">Completed</span>
+                                <span class="rm-tile-name">WACUB TGI</span>
+                                <span class="rm-tile-place">Shagamu</span>
+                            </summary>
+                            <ul>
+                                <li>Warehouse extension with offices</li>
+                                <li>1,500 m2 mezzanine</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-done">
+                            <summary>
+                                <span class="rm-state rm-state-done">Completed</span>
+                                <span class="rm-tile-name">Seven-Up Bottling Company</span>
+                                <span class="rm-tile-place">Idu Industrial Area, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>Warehouse extension concrete works</li>
+                            </ul>
+                        </details>
+                        </div>
+                    </div>
                 </div>
             </section>
             </div>
