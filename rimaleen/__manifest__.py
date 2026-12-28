@@ -22,7 +22,6 @@
             'rimaleen/static/src/js/waves.js',
             'rimaleen/static/src/js/fade.js',
             'rimaleen/static/src/js/building.js',
-            'rimaleen/static/src/js/road.js',
             'rimaleen/static/src/js/gallery.js',
         ],
     },

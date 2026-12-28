@@ -46,6 +46,7 @@
             ".rm-page .rm-hero-title, .rm-page .rm-hero-text, .rm-page .rm-title, " +
             ".rm-page .rm-subtitle, .rm-page .rm-text, .rm-page .rm-img, " +
             ".rm-page .rm-card, .rm-page .rm-project, .rm-page .rm-gallery-item, " +
+            ".rm-page .rm-row, .rm-page .rm-feature, " +
             ".rm-page .rm-logo, .rm-page .rm-contact-card, .rm-page .rm-stat",
             (item) => item.classList.add("rm-visible"),
             (item) => item.classList.remove("rm-visible")

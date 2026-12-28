@@ -751,10 +751,7 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
     @media (max-width: 40em) { .rm-tiles { grid-template-columns: 1fr; } }
 }
 
-// ---------- Infrastructure page: the road ----------
-$rm-asphalt: #565c68;
-$rm-sand: #f1ebdf;
-
+// ---------- Infrastructure page: banner ----------
 .rm-infra {
     // full screen picture banner, like the home page
     > .rm-hero {
@@ -779,128 +776,6 @@ $rm-sand: #f1ebdf;
         strong { display: block; font-size: 3em; font-weight: 300; line-height: 1; color: $rm-accent; }
         small { font-size: 0.75em; letter-spacing: 0.2em; text-transform: uppercase; }
     }
-
-    // the winding road (drawn by road.js)
-    .rm-road {
-        position: relative;
-        max-width: 80em;
-        margin: 0 auto;
-        padding: 2.5em 0;
-    }
-    .rm-road-svg {
-        position: absolute;
-        top: 0;
-        left: 0;
-        overflow: visible;
-        pointer-events: none;
-
-        path { fill: none; stroke-linecap: round; }
-        .rm-sand { stroke: $rm-sand; }
-        .rm-asphalt { stroke: $rm-asphalt; }
-        .rm-line { stroke: rgba(255, 255, 255, 0.85); stroke-linecap: butt; stroke-dasharray: 1.1em 1.3em; }
-        .rm-edge { stroke: rgba(255, 255, 255, 0.55); }
-        .rm-machine { filter: drop-shadow(0 0.2em 0.3em rgba(18, 41, 107, 0.18)); }
-        .rm-dot { fill: #fff; stroke: #cfc8ba; stroke-width: 0.2em; transition: stroke 0.8s ease, fill 0.8s ease; }
-        .rm-dot.rm-on { fill: $rm-accent; stroke: #fff; animation: rm-pulse 1.4s ease-out; }
-    }
-
-    // one stop in each bend of the road
-    .rm-stop {
-        position: relative;
-        display: flex;
-        align-items: center;
-        min-height: 14em;
-    }
-    .rm-stop-text { width: 30%; text-align: right; }
-    .rm-stop:nth-of-type(even) {
-        justify-content: flex-end;
-        .rm-stop-text { text-align: left; }
-    }
-
-    // words slide in when the roller arrives
-    // each line rises in softly, one after the other
-    .rm-live .rm-stop-text > * {
-        opacity: 0;
-        translate: 0 1.2em;
-        transition: opacity 1s ease, translate 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .rm-live .rm-reached .rm-stop-text > * { opacity: 1; translate: 0 0; }
-    @for $i from 2 through 5 {
-        .rm-live .rm-reached .rm-stop-text > *:nth-child(#{$i}) { transition-delay: #{($i - 1) * 0.12}s; }
-    }
-
-    h3 { color: $rm-main; font-size: 1.5em; font-weight: 400; margin: 0.3em 0; }
-    .rm-km { color: $rm-accent; font-size: 3em; font-weight: 300; line-height: 1; margin: 0.15em 0 0; }
-    ul { list-style: none; padding: 0; margin: 0; }
-    .rm-stop-place {
-        display: block;
-        margin: 0 0 0.6em;
-        font-size: 0.75em;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: #777;
-    }
-    .rm-state {
-        font-size: 0.75em;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: #666;
-
-        &::before {
-            content: "";
-            display: inline-block;
-            width: 0.6em;
-            height: 0.6em;
-            margin-right: 0.6em;
-            border-radius: 50%;
-        }
-    }
-    .rm-state-done::before { background: #2e7d32; }
-    .rm-state-progress::before { background: $rm-accent; }
-
-    // the three big sites: click to open
-    .rm-site {
-        padding: 1.4em;
-        border: 0.06em solid #ddd;
-        border-top: 0.25em solid $rm-main;
-        border-radius: 0.5em;
-        background: #fff;
-        transition: box-shadow 0.3s ease;
-
-        &:hover, &[open] { box-shadow: 0 0.8em 2em rgba(18, 41, 107, 0.15); }
-        summary { display: block; position: relative; list-style: none; cursor: pointer; padding-right: 1.5em; }
-        summary::-webkit-details-marker { display: none; }
-        summary::after { content: "+"; position: absolute; top: 0; right: 0; font-size: 1.5em; color: $rm-accent; }
-        &[open] summary::after { content: "\2212"; }
-        li { padding: 0.45em 0; border-top: 0.06em solid #eee; }
-        ul { margin-top: 1em; }
-    }
-    .rm-site-name { display: block; margin: 0.5em 0 0.2em; font-size: 1.25em; color: $rm-main; }
-
-    // phones: straight road on the left, every project on the right
-    @media (max-width: 48em) {
-        .rm-road { padding: 3em 0; overflow-x: clip; }
-        .rm-stop, .rm-stop:nth-of-type(even) {
-            justify-content: flex-end;
-            min-height: 0;
-            margin-bottom: 3.5em;
-            .rm-stop-text { width: calc(100% - 4.5em); text-align: left; }
-        }
-    }
-}
-
-@keyframes rm-pulse {
-    0%   { stroke: rgba(242, 140, 40, 0.8); stroke-width: 0.2em; }
-    100% { stroke: rgba(242, 140, 40, 0); stroke-width: 2.4em; }
-}
-
-// ---------- Infrastructure page: faint engineer's drawing paper behind the page ----------
-.rm-infra > section:not(.rm-hero) {
-    background-color: #fff !important;
-    background-image: url("/rimaleen/static/src/img/drawing-paper.svg") !important;
-    background-size: 37.5em 37.5em;
-    background-position: center top;
-    background-attachment: fixed;
 }
 
 // room for the see-through menu above the title
@@ -1047,28 +922,101 @@ $rm-sand: #f1ebdf;
     .rm-slider.rm-wait.rm-in { opacity: 1; translate: 0 0; }
 }
 
-// ---------- Infrastructure road: finished highway look ----------
-.rm-infra .rm-road-svg {
-    .rm-sand     { stroke: #eceef2; }                        // land still to build
-    .rm-plan     { stroke: #9aa3b5; stroke-dasharray: 0.5em 0.6em; }
-    .rm-shoulder { stroke: #c3c8d1; }                        // kerb on both sides
-    .rm-asphalt  { stroke: #343943; }
-    .rm-edge     { stroke: #fff; }
-    .rm-line     { stroke: #f5b700; stroke-dasharray: 0.9em 0.9em; }
-    g[mask]      { filter: drop-shadow(0 0.35em 0.5em rgba(18, 41, 107, 0.22)); }
-}
-
-// ---------- Infrastructure page: plain beige ----------
-.rm-infra > section:not(.rm-hero) {
-    background-color: #e8d8b9 !important;
-    background-image: none !important;
-}
-.rm-infra .rm-road-svg {
-    .rm-sand     { stroke: #d9c59d; }
-    .rm-plan     { stroke: #7d7258; }
-    .rm-shoulder { stroke: #bfaa80; }
-}
+// ---------- Infrastructure page: clean project list ----------
 .rm-infra {
-    .rm-stop-place, .rm-state { color: #5f5540; }
-    .rm-site { background: #f6eedc; }
+    background: #fff;
+
+    > .rm-section { padding: 5em 0; background: #fff; }
+    > .rm-section.rm-grey { background: #f6f7f9; }
+    > .rm-section .rm-title { margin-left: auto; margin-right: auto; margin-bottom: 2em; color: #12296b; }
+
+    h3 { color: #12296b; font-weight: 400; margin: 0 0 0.3em; }
+    .rm-place { margin: 0; color: #6b7080; font-size: 0.75em; letter-spacing: 0.16em; text-transform: uppercase; }
+    .rm-scope { list-style: none; padding: 0; margin: 0; color: #444; font-weight: 300; line-height: 1.9; }
+    .rm-state {
+        font-size: 0.72em;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #555;
+        white-space: nowrap;
+
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 0.6em;
+            height: 0.6em;
+            margin-right: 0.6em;
+            border-radius: 50%;
+        }
+    }
+    .rm-state-done::before { background: #2e7d32; }
+    .rm-state-progress::before { background: $rm-accent; }
+
+    // the main project: picture and details side by side
+    .rm-feature {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        align-items: center;
+        gap: 3.5em;
+
+        img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0.3em; }
+        h3 { font-size: 2em; font-weight: 300; margin-top: 0.6em; }
+        .rm-scope { margin-top: 1.4em; padding-top: 1.2em; border-top: 0.06em solid #dde0e8; }
+    }
+
+    // filter buttons
+    .rm-filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.6em;
+        margin-bottom: 2.5em;
+
+        input { position: absolute; opacity: 0; }
+        span {
+            display: block;
+            padding: 0.45em 1.5em;
+            border: 0.06em solid #c9cede;
+            border-radius: 0.2em;
+            color: #12296b;
+            cursor: pointer;
+        }
+        input:checked + span { background: #12296b; border-color: #12296b; color: #fff; }
+        input:focus-visible + span { outline: 0.15em solid $rm-accent; }
+    }
+    .rm-section:has(input[value="done"]:checked) .rm-is-progress { display: none; }
+    .rm-section:has(input[value="progress"]:checked) .rm-is-done { display: none; }
+
+    // one project per row, divided by thin lines
+    .rm-rows { border-bottom: 0.06em solid #dde0e8; }
+    .rm-row {
+        display: grid;
+        grid-template-columns: 7em 1.3fr 1.5fr 9em;
+        gap: 2em;
+        align-items: start;
+        padding: 2em 0.5em;
+        border-top: 0.06em solid #dde0e8;
+
+        h3 { font-size: 1.25em; }
+        .rm-state { justify-self: end; }
+    }
+    .rm-figure {
+        color: #12296b;
+        font-size: 2.6em;
+        font-weight: 300;
+        line-height: 1;
+
+        small { margin-left: 0.2em; font-size: 0.4em; color: #6b7080; }
+    }
+
+    @media (max-width: 62em) {
+        .rm-feature { grid-template-columns: 1fr; gap: 1.5em; }
+        .rm-row {
+            grid-template-columns: 1fr;
+            gap: 0.8em;
+
+            .rm-state { justify-self: start; order: -1; }
+            .rm-figure:empty { display: none; }
+        }
+    }
 }
