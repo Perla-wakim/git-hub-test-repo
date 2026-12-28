@@ -618,7 +618,7 @@ header.rm-past .rm-waves { opacity: 0; }
 $rm-blue: #12296b;                          // <-- change the blue here
 $rm-menu-opacity: 0.55;                     // <-- 0 = see through, 1 = solid
 
-#wrapwrap:has(#wrap:is(.rm-projects, .rm-infra)) > header {
+#wrapwrap:has(#wrap:is(.rm-projects, .rm-infra, .rm-gallery)) > header {
     position: absolute !important;           // lies over the picture, scrolls away with the page
     top: 0; left: 0; right: 0;
     background: rgba($rm-blue, $rm-menu-opacity) !important;
@@ -631,7 +631,7 @@ $rm-menu-opacity: 0.55;                     // <-- 0 = see through, 1 = solid
     .navbar .top_menu .nav-link.active { color: $rm-accent !important; }
 }
 
-#wrapwrap:has(#wrap:is(.rm-projects, .rm-infra)) > footer {
+#wrapwrap:has(#wrap:is(.rm-projects, .rm-infra, .rm-gallery)) > footer {
     border: 0 !important;
 
     &,
@@ -752,7 +752,7 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
 }
 
 // ---------- Infrastructure page: the road ----------
-$rm-asphalt: #2b2f36;
+$rm-asphalt: #565c68;
 $rm-sand: #f1ebdf;
 
 .rm-infra {
@@ -785,7 +785,7 @@ $rm-sand: #f1ebdf;
         position: relative;
         max-width: 80em;
         margin: 0 auto;
-        padding: 6em 0;
+        padding: 2.5em 0;
     }
     .rm-road-svg {
         position: absolute;
@@ -799,7 +799,7 @@ $rm-sand: #f1ebdf;
         .rm-asphalt { stroke: $rm-asphalt; }
         .rm-line { stroke: rgba(255, 255, 255, 0.85); stroke-linecap: butt; stroke-dasharray: 1.1em 1.3em; }
         .rm-edge { stroke: rgba(255, 255, 255, 0.55); }
-        .rm-machine { filter: drop-shadow(0 0.5em 0.6em rgba(18, 41, 107, 0.3)); }
+        .rm-machine { filter: drop-shadow(0 0.2em 0.3em rgba(18, 41, 107, 0.18)); }
         .rm-dot { fill: #fff; stroke: #cfc8ba; stroke-width: 0.2em; transition: stroke 0.8s ease, fill 0.8s ease; }
         .rm-dot.rm-on { fill: $rm-accent; stroke: #fff; animation: rm-pulse 1.4s ease-out; }
     }
@@ -809,9 +809,9 @@ $rm-sand: #f1ebdf;
         position: relative;
         display: flex;
         align-items: center;
-        min-height: 25em;
+        min-height: 14em;
     }
-    .rm-stop-text { width: 44%; text-align: right; }
+    .rm-stop-text { width: 30%; text-align: right; }
     .rm-stop:nth-of-type(even) {
         justify-content: flex-end;
         .rm-stop-text { text-align: left; }
@@ -905,3 +905,170 @@ $rm-sand: #f1ebdf;
 
 // room for the see-through menu above the title
 .rm-page.rm-projects > .rm-hero { padding-top: 7em !important; }
+
+// ---------- Gallery page ----------
+.rm-gallery {
+    background: #fff;
+
+    > .rm-hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: calc(100vh - 3.25em);
+        background:
+            linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+            url("/rimaleen/static/src/img/gallery-culvert-pour.jpg") center / cover no-repeat;
+        box-shadow: inset 0 0 8.75em 2.5em rgba(0, 0, 0, 0.6);
+    }
+    .rm-hero-title { font-weight: 300 !important; }
+
+    .rm-help {
+        margin: 0 auto 3em;
+        padding: 0 8%;
+        text-align: left;
+        color: #555;
+
+        strong { color: #12296b; font-weight: 600; }
+    }
+    .rm-group { margin-bottom: 4em; }
+    .rm-group:last-child { margin-bottom: 0; }
+    .rm-shots-section { padding-bottom: 3em !important; }
+    .rm-group .rm-title { margin-left: 8%; margin-right: auto; margin-bottom: 1.2em; color: #12296b; }
+
+    // sideways slider: one large photo in the middle, the next ones peeking in
+    .rm-shots-section { padding-left: 0; padding-right: 0; }
+    .rm-shots {
+        position: relative;
+        display: flex;
+        gap: 2em;
+        overflow-x: auto;
+        padding: 0 50% 1em 8%;        // left space | right space: bigger = smaller pictures
+        scroll-padding-left: 8%;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar { display: none; }
+    }
+    .rm-shot {
+        flex: 0 0 100%;
+        margin: 0;
+        scroll-snap-align: start;
+        opacity: 0.35;
+        transition: opacity 0.6s ease;
+
+        &.rm-current { opacity: 1; }
+        figcaption { transition: opacity 0.4s ease; }
+        .rm-jump & , .rm-jump & figcaption { transition: none; }
+        &:not(.rm-current) figcaption { opacity: 0; }   // only the centre photo shows its text
+        a { display: block; overflow: hidden; border-radius: 0.4em; cursor: pointer; user-select: none; touch-action: manipulation; }
+        img { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 65vh; object-fit: cover; transition: scale 1.2s ease; }
+        a:hover img { scale: 1.04; }
+
+        figcaption {
+            max-width: 36em;
+            margin: 1.4em 0 0;
+            text-align: left;
+
+            small { color: $rm-accent; letter-spacing: 0.25em; text-transform: uppercase; }
+            h3 { color: #12296b; font-size: 1.8em; font-weight: 300; margin: 0.4em 0; }
+            p { color: #555; font-weight: 300; line-height: 1.8; }
+        }
+    }
+    .rm-controls {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 1.2em;
+        margin: 1em 0 0;
+        padding-left: 8%;
+        color: #12296b;
+
+        button {
+            width: 2.8em;
+            height: 2.8em;
+            border: 0.06em solid #c9cede;
+            border-radius: 50%;
+            background: transparent;
+            color: #12296b;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease;
+
+            &:hover { background: #12296b; color: #fff; }
+        }
+        span { min-width: 5em; text-align: center; letter-spacing: 0.15em; }
+    }
+    @media (max-width: 48em) {
+        .rm-shots { padding: 0 16% 1em 6%; scroll-padding-left: 6%; gap: 1em; }
+        .rm-controls { padding-left: 6%; }
+            }
+}
+
+// large photo
+.rm-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 10, 30, 0.94);
+
+    &[hidden] { display: none; }
+    figure { margin: 0; text-align: center; color: #fff; }
+    img { max-width: 86vw; max-height: 80vh; border-radius: 0.4em; }
+    figcaption { margin-top: 0.8em; }
+    button {
+        position: absolute;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        font-size: 3em;
+        line-height: 1;
+        padding: 0.1em 0.3em;
+        cursor: pointer;
+
+        &:hover { color: $rm-accent; }
+    }
+    .rm-viewer-close { top: 0.2em; right: 0.2em; }
+    .rm-viewer-prev { left: 0; top: 50%; }
+    .rm-viewer-next { right: 0; top: 50%; }
+}
+
+// ---------- Gallery page: sliders glide in softly ----------
+.rm-gallery {
+    .rm-shots-section { overflow-x: clip; }
+
+    .rm-slider.rm-wait {
+        opacity: 0;
+        translate: 5em 0;
+        transition: opacity 1.2s ease, translate 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .rm-slider.rm-wait.rm-in { opacity: 1; translate: 0 0; }
+}
+
+// ---------- Infrastructure road: finished highway look ----------
+.rm-infra .rm-road-svg {
+    .rm-sand     { stroke: #eceef2; }                        // land still to build
+    .rm-plan     { stroke: #9aa3b5; stroke-dasharray: 0.5em 0.6em; }
+    .rm-shoulder { stroke: #c3c8d1; }                        // kerb on both sides
+    .rm-asphalt  { stroke: #343943; }
+    .rm-edge     { stroke: #fff; }
+    .rm-line     { stroke: #f5b700; stroke-dasharray: 0.9em 0.9em; }
+    g[mask]      { filter: drop-shadow(0 0.35em 0.5em rgba(18, 41, 107, 0.22)); }
+}
+
+// ---------- Infrastructure page: plain beige ----------
+.rm-infra > section:not(.rm-hero) {
+    background-color: #e8d8b9 !important;
+    background-image: none !important;
+}
+.rm-infra .rm-road-svg {
+    .rm-sand     { stroke: #d9c59d; }
+    .rm-plan     { stroke: #7d7258; }
+    .rm-shoulder { stroke: #bfaa80; }
+}
+.rm-infra {
+    .rm-stop-place, .rm-state { color: #5f5540; }
+    .rm-site { background: #f6eedc; }
+}
