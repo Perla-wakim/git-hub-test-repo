@@ -53,6 +53,13 @@
             (item) => item.classList.remove("rm-visible")
         ).forEach((item) => item.classList.add("rm-fade"));
 
+        // residential and commercial: each project opens up as you reach it
+        watch(
+            ".rm-residential .rm-item, .rm-commercial .rm-item",
+            (item) => item.classList.add("rm-shown"),
+            (item) => item.classList.remove("rm-shown")
+        ).forEach((item) => item.classList.add("rm-reveal"));
+
         // client circles: pop in
         watch(".rm-client", (item) => item.classList.add("rm-visible"), (item) => item.classList.remove("rm-visible"));
 

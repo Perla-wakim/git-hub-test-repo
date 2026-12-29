@@ -90,8 +90,8 @@
                     <p class="rm-hero-text">Homes and residences</p>
                     <p class="rm-hero-note">Embassies, private homes and apartment buildings, from new construction to renovation.</p>
                     <div class="rm-totals">
-                        <div><strong>12</strong><small>In progress</small></div>
-                        <div><strong>2</strong><small>Completed</small></div>
+                        <div><strong class="rm-count">12</strong><small>In progress</small></div>
+                        <div><strong class="rm-count">2</strong><small>Completed</small></div>
                     </div>
                 </div>
             </section>
@@ -310,8 +310,8 @@
                     <p class="rm-hero-text">Showrooms, warehouses and more</p>
                     <p class="rm-hero-note">Showrooms, warehouses, industrial sites and public infrastructure in Abuja, Lagos, Anambra and beyond.</p>
                     <div class="rm-totals">
-                        <div><strong>6</strong><small>In progress</small></div>
-                        <div><strong>4</strong><small>Completed</small></div>
+                        <div><strong class="rm-count">6</strong><small>In progress</small></div>
+                        <div><strong class="rm-count">4</strong><small>Completed</small></div>
                     </div>
                 </div>
             </section>
