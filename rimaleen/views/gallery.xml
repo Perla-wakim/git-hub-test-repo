@@ -2,11 +2,12 @@
 <odoo>
     <template id="gallery_template" name="Gallery">
         <t t-call="website.layout">
-            <div id="wrap" class="oe_structure rm-page rm-gallery">
-            <section class="rm-hero">
+            <div id="wrap" class="oe_structure rm-page rm-has-banner rm-gallery">
+            <section class="rm-hero rm-banner">
                 <div class="container">
                     <h1 class="rm-hero-title">Gallery</h1>
                     <p class="rm-hero-text">Photos from our sites</p>
+                    <p class="rm-hero-note">A closer look at our buildings, our roads and the equipment we work with.</p>
                 </div>
             </section>
             <section class="rm-section rm-shots-section">
@@ -88,6 +89,46 @@
                             </figcaption>
                         </figure>
                         <figure class="rm-shot">
+                            <a href="/rimaleen/static/src/img/gallery-highway-paving.jpg">
+                                <img src="/rimaleen/static/src/img/gallery-highway-paving.jpg" alt="Laying the road layers, Sokoto - Badagry Superhighway" loading="lazy"/>
+                            </a>
+                            <figcaption>
+                                <small>Sokoto - Badagry Superhighway</small>
+                                <h3>Laying the road layers</h3>
+                                <p>Road layers being placed and rolled in long, even strips.</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rm-shot">
+                            <a href="/rimaleen/static/src/img/gallery-highway-dumping.jpg">
+                                <img src="/rimaleen/static/src/img/gallery-highway-dumping.jpg" alt="Spreading material, Sokoto - Badagry Superhighway" loading="lazy"/>
+                            </a>
+                            <figcaption>
+                                <small>Sokoto - Badagry Superhighway</small>
+                                <h3>Spreading material</h3>
+                                <p>Fill material being tipped and spread across the formation.</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rm-shot">
+                            <a href="/rimaleen/static/src/img/gallery-highway-compactor.jpg">
+                                <img src="/rimaleen/static/src/img/gallery-highway-compactor.jpg" alt="Compacting the road, Sokoto - Badagry Superhighway" loading="lazy"/>
+                            </a>
+                            <figcaption>
+                                <small>Sokoto - Badagry Superhighway</small>
+                                <h3>Compacting the road</h3>
+                                <p>A roller passing over the red laterite layer to make it firm.</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rm-shot">
+                            <a href="/rimaleen/static/src/img/gallery-culvert-pour.jpg">
+                                <img src="/rimaleen/static/src/img/gallery-culvert-pour.jpg" alt="Concrete casting, Cultural Zone, Abuja" loading="lazy"/>
+                            </a>
+                            <figcaption>
+                                <small>Cultural Zone, Abuja</small>
+                                <h3>Concrete casting</h3>
+                                <p>Concrete being pumped over the steel reinforcement of the box culvert.</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rm-shot">
                             <a href="/rimaleen/static/src/img/gallery-culvert-done.jpg">
                                 <img src="/rimaleen/static/src/img/gallery-culvert-done.jpg" alt="Finished box culvert, Cultural Zone, Abuja" loading="lazy"/>
                             </a>
@@ -108,36 +149,6 @@
                             </figcaption>
                         </figure>
                         <figure class="rm-shot">
-                            <a href="/rimaleen/static/src/img/gallery-culvert-pour.jpg">
-                                <img src="/rimaleen/static/src/img/gallery-culvert-pour.jpg" alt="Concrete casting, Cultural Zone, Abuja" loading="lazy"/>
-                            </a>
-                            <figcaption>
-                                <small>Cultural Zone, Abuja</small>
-                                <h3>Concrete casting</h3>
-                                <p>Concrete being pumped over the steel reinforcement of the box culvert.</p>
-                            </figcaption>
-                        </figure>
-                        <figure class="rm-shot">
-                            <a href="/rimaleen/static/src/img/gallery-highway-paving.jpg">
-                                <img src="/rimaleen/static/src/img/gallery-highway-paving.jpg" alt="Laying the road layers, Sokoto - Badagry Superhighway" loading="lazy"/>
-                            </a>
-                            <figcaption>
-                                <small>Sokoto - Badagry Superhighway</small>
-                                <h3>Laying the road layers</h3>
-                                <p>Road layers being placed and rolled in long, even strips.</p>
-                            </figcaption>
-                        </figure>
-                        <figure class="rm-shot">
-                            <a href="/rimaleen/static/src/img/gallery-handrail-road.jpg">
-                                <img src="/rimaleen/static/src/img/gallery-handrail-road.jpg" alt="Along the expressway, Handrail Works, Lagos" loading="lazy"/>
-                            </a>
-                            <figcaption>
-                                <small>Handrail Works, Lagos</small>
-                                <h3>Along the expressway</h3>
-                                <p>The works running alongside the expressway, seen from above.</p>
-                            </figcaption>
-                        </figure>
-                        <figure class="rm-shot">
                             <a href="/rimaleen/static/src/img/gallery-handrail-drilling.jpg">
                                 <img src="/rimaleen/static/src/img/gallery-handrail-drilling.jpg" alt="Drilling, Handrail Works, Lagos" loading="lazy"/>
                             </a>
@@ -145,16 +156,6 @@
                                 <small>Handrail Works, Lagos</small>
                                 <h3>Drilling</h3>
                                 <p>Drilling into the concrete to prepare the fixings for the handrail.</p>
-                            </figcaption>
-                        </figure>
-                        <figure class="rm-shot">
-                            <a href="/rimaleen/static/src/img/gallery-highway-dumping.jpg">
-                                <img src="/rimaleen/static/src/img/gallery-highway-dumping.jpg" alt="Spreading material, Sokoto - Badagry Superhighway" loading="lazy"/>
-                            </a>
-                            <figcaption>
-                                <small>Sokoto - Badagry Superhighway</small>
-                                <h3>Spreading material</h3>
-                                <p>Fill material being tipped and spread across the formation.</p>
                             </figcaption>
                         </figure>
                         <figure class="rm-shot">
@@ -168,13 +169,13 @@
                             </figcaption>
                         </figure>
                         <figure class="rm-shot">
-                            <a href="/rimaleen/static/src/img/gallery-highway-compactor.jpg">
-                                <img src="/rimaleen/static/src/img/gallery-highway-compactor.jpg" alt="Compacting the road, Sokoto - Badagry Superhighway" loading="lazy"/>
+                            <a href="/rimaleen/static/src/img/gallery-handrail-road.jpg">
+                                <img src="/rimaleen/static/src/img/gallery-handrail-road.jpg" alt="Along the expressway, Handrail Works, Lagos" loading="lazy"/>
                             </a>
                             <figcaption>
-                                <small>Sokoto - Badagry Superhighway</small>
-                                <h3>Compacting the road</h3>
-                                <p>A roller passing over the red laterite layer to make it firm.</p>
+                                <small>Handrail Works, Lagos</small>
+                                <h3>Along the expressway</h3>
+                                <p>The works running alongside the expressway, seen from above.</p>
                             </figcaption>
                         </figure>
                         </div>
@@ -190,16 +191,6 @@
                     <div class="rm-slider">
                         <div class="rm-shots">
                         <figure class="rm-shot">
-                            <a href="/rimaleen/static/src/img/gallery-grader.jpg">
-                                <img src="/rimaleen/static/src/img/gallery-grader.jpg" alt="Motor grader, Our Equipment" loading="lazy"/>
-                            </a>
-                            <figcaption>
-                                <small>Our Equipment</small>
-                                <h3>Motor grader</h3>
-                                <p>A motor grader, used to shape and level the road surface before compaction.</p>
-                            </figcaption>
-                        </figure>
-                        <figure class="rm-shot">
                             <a href="/rimaleen/static/src/img/gallery-highway-excavator.jpg">
                                 <img src="/rimaleen/static/src/img/gallery-highway-excavator.jpg" alt="Excavator, Sokoto - Badagry Superhighway" loading="lazy"/>
                             </a>
@@ -207,26 +198,6 @@
                                 <small>Sokoto - Badagry Superhighway</small>
                                 <h3>Excavator</h3>
                                 <p>An excavator working the fill material that forms the body of the road.</p>
-                            </figcaption>
-                        </figure>
-                        <figure class="rm-shot">
-                            <a href="/rimaleen/static/src/img/gallery-highway-trucks.jpg">
-                                <img src="/rimaleen/static/src/img/gallery-highway-trucks.jpg" alt="Tipper trucks, Sokoto - Badagry Superhighway" loading="lazy"/>
-                            </a>
-                            <figcaption>
-                                <small>Sokoto - Badagry Superhighway</small>
-                                <h3>Tipper trucks</h3>
-                                <p>Tipper trucks delivering fill material while the plant spreads it.</p>
-                            </figcaption>
-                        </figure>
-                        <figure class="rm-shot">
-                            <a href="/rimaleen/static/src/img/gallery-truck.jpg">
-                                <img src="/rimaleen/static/src/img/gallery-truck.jpg" alt="Tipper truck, Our Equipment" loading="lazy"/>
-                            </a>
-                            <figcaption>
-                                <small>Our Equipment</small>
-                                <h3>Tipper truck</h3>
-                                <p>A tipper truck, used to move soil, stone and aggregate between sites.</p>
                             </figcaption>
                         </figure>
                         <figure class="rm-shot">
@@ -240,13 +211,23 @@
                             </figcaption>
                         </figure>
                         <figure class="rm-shot">
-                            <a href="/rimaleen/static/src/img/gallery-culvert-grader.jpg">
-                                <img src="/rimaleen/static/src/img/gallery-culvert-grader.jpg" alt="Grading, Cultural Zone, Abuja" loading="lazy"/>
+                            <a href="/rimaleen/static/src/img/gallery-highway-grader.jpg">
+                                <img src="/rimaleen/static/src/img/gallery-highway-grader.jpg" alt="Motor grader, Sokoto - Badagry Superhighway" loading="lazy"/>
                             </a>
                             <figcaption>
-                                <small>Cultural Zone, Abuja</small>
-                                <h3>Grading</h3>
-                                <p>A grader levelling the ground along the new road alignment.</p>
+                                <small>Sokoto - Badagry Superhighway</small>
+                                <h3>Motor grader</h3>
+                                <p>A grader trimming the surface to an even level.</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rm-shot">
+                            <a href="/rimaleen/static/src/img/gallery-highway-trucks.jpg">
+                                <img src="/rimaleen/static/src/img/gallery-highway-trucks.jpg" alt="Tipper trucks, Sokoto - Badagry Superhighway" loading="lazy"/>
+                            </a>
+                            <figcaption>
+                                <small>Sokoto - Badagry Superhighway</small>
+                                <h3>Tipper trucks</h3>
+                                <p>Tipper trucks delivering fill material while the plant spreads it.</p>
                             </figcaption>
                         </figure>
                         <figure class="rm-shot">
@@ -260,23 +241,13 @@
                             </figcaption>
                         </figure>
                         <figure class="rm-shot">
-                            <a href="/rimaleen/static/src/img/gallery-highway-grader.jpg">
-                                <img src="/rimaleen/static/src/img/gallery-highway-grader.jpg" alt="Motor grader, Sokoto - Badagry Superhighway" loading="lazy"/>
+                            <a href="/rimaleen/static/src/img/gallery-culvert-grader.jpg">
+                                <img src="/rimaleen/static/src/img/gallery-culvert-grader.jpg" alt="Grading, Cultural Zone, Abuja" loading="lazy"/>
                             </a>
                             <figcaption>
-                                <small>Sokoto - Badagry Superhighway</small>
-                                <h3>Motor grader</h3>
-                                <p>A grader trimming the surface to an even level.</p>
-                            </figcaption>
-                        </figure>
-                        <figure class="rm-shot">
-                            <a href="/rimaleen/static/src/img/gallery-roller.jpg">
-                                <img src="/rimaleen/static/src/img/gallery-roller.jpg" alt="Road roller, Our Equipment" loading="lazy"/>
-                            </a>
-                            <figcaption>
-                                <small>Our Equipment</small>
-                                <h3>Road roller</h3>
-                                <p>A road roller, used to compact each layer into a firm base.</p>
+                                <small>Cultural Zone, Abuja</small>
+                                <h3>Grading</h3>
+                                <p>A grader levelling the ground along the new road alignment.</p>
                             </figcaption>
                         </figure>
                         <figure class="rm-shot">
@@ -287,6 +258,36 @@
                                 <small>Cultural Zone, Abuja</small>
                                 <h3>Compacting</h3>
                                 <p>A padfoot roller compacting the soil while a grader works behind it.</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rm-shot">
+                            <a href="/rimaleen/static/src/img/gallery-grader.jpg">
+                                <img src="/rimaleen/static/src/img/gallery-grader.jpg" alt="Motor grader, Our Equipment" loading="lazy"/>
+                            </a>
+                            <figcaption>
+                                <small>Our Equipment</small>
+                                <h3>Motor grader</h3>
+                                <p>A motor grader, used to shape and level the road surface before compaction.</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rm-shot">
+                            <a href="/rimaleen/static/src/img/gallery-truck.jpg">
+                                <img src="/rimaleen/static/src/img/gallery-truck.jpg" alt="Tipper truck, Our Equipment" loading="lazy"/>
+                            </a>
+                            <figcaption>
+                                <small>Our Equipment</small>
+                                <h3>Tipper truck</h3>
+                                <p>A tipper truck, used to move soil, stone and aggregate between sites.</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="rm-shot">
+                            <a href="/rimaleen/static/src/img/gallery-roller.jpg">
+                                <img src="/rimaleen/static/src/img/gallery-roller.jpg" alt="Road roller, Our Equipment" loading="lazy"/>
+                            </a>
+                            <figcaption>
+                                <small>Our Equipment</small>
+                                <h3>Road roller</h3>
+                                <p>A road roller, used to compact each layer into a firm base.</p>
                             </figcaption>
                         </figure>
                         </div>

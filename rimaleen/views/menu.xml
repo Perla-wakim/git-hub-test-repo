@@ -6,6 +6,12 @@
         <field name="parent_id" ref="website.main_menu"/>
         <field name="sequence" type="int">42</field>
     </record>
+    <record id="menu_services" model="website.menu">
+        <field name="name">Services</field>
+        <field name="url">/services</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">30</field>
+    </record>
     <record id="menu_projects" model="website.menu">
         <field name="name">Projects</field>
         <field name="url">/projects</field>
@@ -18,6 +24,13 @@
         <field name="parent_id" ref="website.main_menu"/>
         <field name="sequence" type="int">37</field>
     </record>
+    <record id="menu_team" model="website.menu">
+        <field name="name">Our Team</field>
+        <field name="url">/team</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">38</field>
+    </record>
+
     <record id="menu_gallery" model="website.menu">
         <field name="name">Gallery</field>
         <field name="url">/gallery</field>
@@ -30,6 +43,9 @@
         <field name="parent_id" ref="website.main_menu"/>
         <field name="sequence" type="int">45</field>
     </record>
+
+    <!-- Projects gets a sub menu: Residential, Commercial, Infrastructure -->
+    <function model="website.menu" name="_rm_setup_menus"/>
 
     <!-- keep every menu name visible instead of hiding some under "+" -->
     <template id="rm_header" name="Rimaleen header" inherit_id="website.layout">
@@ -47,24 +63,42 @@
                         display:flex;flex-direction:column;align-items:center;justify-content:center;
                         transition:opacity .6s ease,visibility .6s ease}
                     #rm-loader.rm-done{opacity:0;visibility:hidden}
-                    .rm-loader-blocks{display:flex;align-items:flex-end;gap:6px;height:56px}
-                    .rm-loader-blocks i{width:14px;height:56px;background:#0d3f73;transform-origin:bottom;
-                        animation:rm-build 1.2s ease-in-out infinite}
-                    .rm-loader-blocks i:nth-child(2){animation-delay:.15s}
-                    .rm-loader-blocks i:nth-child(3){animation-delay:.3s;background:#395663}
-                    .rm-loader-blocks i:nth-child(4){animation-delay:.45s}
+                    .rm-loader-logo{width:7em;height:auto;aspect-ratio:411/386}
                     #rm-loader p{margin:22px 0 0;color:#0d3f73;font-size:1.1em;letter-spacing:.35em;font-weight:600}
                     #rm-loader small{margin-top:6px;color:#888;letter-spacing:.15em}
-                    @keyframes rm-build{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+                    .rm-dot{display:inline-block;font-size:2.6em;line-height:0;font-weight:700;color:#0d3f73;margin:0 .04em;animation:rm-dot 1.2s ease-in-out infinite}
+                    .rm-dot:nth-child(2){animation-delay:.15s}
+                    .rm-dot:nth-child(3){animation-delay:.3s}
+                    @keyframes rm-dot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-.2em);opacity:1}}
                 </style>
-                <div class="rm-loader-blocks"><i/><i/><i/><i/></div>
+                <img class="rm-loader-logo" src="/rimaleen/static/src/img/rimaleen-mark-animated.svg" alt=""/>
                 <p>RIMALEEN</p>
-                <small>Loading...</small>
+                <small>Loading<span class="rm-dot">.</span><span class="rm-dot">.</span><span class="rm-dot">.</span></small>
             </div>
             <script>
                 (function () {
                     var loader = document.getElementById("rm-loader");
                     function done() { loader.classList.add("rm-done"); }
+
+                    // a new page always starts at the top, behind the loading screen
+                    if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; }
+
+                    // show the loading screen as soon as a link to another page is clicked
+                    document.addEventListener("click", function (event) {
+                        var link = event.target.closest("a[href]");
+                        if (!link || event.defaultPrevented || event.button !== 0 ||
+                            event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+                            (link.target &amp;&amp; link.target !== "_self") || link.hasAttribute("download") ||
+                            link.origin !== location.origin || link.getAttribute("href").charAt(0) === "#" ||
+                            (link.pathname === location.pathname &amp;&amp; link.hash)) { return; }
+                        loader.style.transition = "none";      // at once, no fade
+                        loader.classList.remove("rm-done");
+                        setTimeout(done, 20000);
+                    });
+                    // coming back with the browser's Back button: hide it again
+                    window.addEventListener("pageshow", function (event) {
+                        if (event.persisted) { done(); }
+                    });
 
                     // every picture, including the ones further down the page
                     function pictures() {
@@ -87,7 +121,12 @@
                     }
                     window.addEventListener("load", function () {
                         Promise.all([pictures(), scripts(), document.fonts.ready])
-                            .then(function () { setTimeout(done, 900); });
+                            .then(function () {
+                                setTimeout(function () {
+                                    loader.style.transition = "";     // fade out softly
+                                    done();
+                                }, Math.max(900, 2200 - performance.now()));
+                            });
                     });
                     setTimeout(done, 20000);  // never stay stuck
                 })();
@@ -104,18 +143,34 @@
                     <div class="container">
                         <nav class="rm-footer-links">
                             <a href="/">Home</a>
+                            <a href="/services">Services</a>
                             <a href="/projects">Projects</a>
-                            <a href="/infrastructure">Infrastructure</a>
+                            <a href="/team">Our Team</a>
                             <a href="/gallery">Gallery</a>
                             <a href="/certifications">Certifications</a>
                             <a href="/contact">Contact</a>
                         </nav>
-                        <p class="rm-footer-contact">
-                            <span>Mabushi, Abuja</span>
-                            <a href="mailto:info@rimaleenng.com">info@rimaleenng.com</a>
-                            <a href="tel:09155888601">09155888601</a>
-                        </p>
-                        <p class="rm-footer-copy">© 2026 Rimaleen Nigeria Limited</p>
+                        <div class="rm-footer-info">
+                            <div>
+                                <h2 class="rm-footer-title">About Company</h2>
+                                <p>Through innovation, integrity, and excellence in construction, our vision aims to be the leading construction, engineering, and logistics firm in Africa.</p>
+                            </div>
+                            <div>
+                                <h2 class="rm-footer-title">Construction Office</h2>
+                                <p>1st Floor, Kojo Motors Building,<br/>Mabushi, Abuja.</p>
+                                <p><a href="tel:09155888601">09155888601</a></p>
+                                <p><a href="tel:07072958270">07072958270</a></p>
+                                <p><a href="mailto:info@rimaleenng.com">info@rimaleenng.com</a></p>
+                            </div>
+                            <div>
+                                <h2 class="rm-footer-title">Business Hours</h2>
+                                <p>Our support available to help you 24 hours a day, seven days a week.</p>
+                                <p class="rm-footer-hours"><span>Monday-Friday:</span> <span>9am to 5pm</span></p>
+                                <p class="rm-footer-hours"><span>Saturday:</span> <span>10am to 2pm</span></p>
+                                <p class="rm-footer-hours"><span>Sunday:</span> <span>Closed</span></p>
+                            </div>
+                        </div>
+                        <p class="rm-footer-copy"><span>© 2026 Rimaleen Nigeria Limited · Powered by</span> <img class="rm-code7" src="/rimaleen/static/src/img/code7.png" alt="Code7"/></p>
                     </div>
                 </section>
             </div>

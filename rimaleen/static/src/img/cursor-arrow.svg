@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- a slim arrow: the tip is the click point -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a74c9"/><stop offset="1" stop-color="#12296b"/></linearGradient></defs>
+  <path d="M4 3 L22.500 15.500 L14 16.800 L9.500 24.500 Z" fill="url(#g)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>

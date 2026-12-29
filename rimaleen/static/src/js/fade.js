@@ -47,10 +47,14 @@
             ".rm-page .rm-subtitle, .rm-page .rm-text, .rm-page .rm-img, " +
             ".rm-page .rm-card, .rm-page .rm-project, .rm-page .rm-gallery-item, " +
             ".rm-page .rm-row, .rm-page .rm-feature, " +
-            ".rm-page .rm-logo, .rm-page .rm-contact-card, .rm-page .rm-stat",
+            ".rm-page .rm-logo, .rm-page .rm-contact-card, .rm-page .rm-stat, .rm-page .rm-photo, " +
+            ".rm-certifications .rm-cert, .rm-page .rm-factor",
             (item) => item.classList.add("rm-visible"),
             (item) => item.classList.remove("rm-visible")
         ).forEach((item) => item.classList.add("rm-fade"));
+
+        // client circles: pop in
+        watch(".rm-client", (item) => item.classList.add("rm-visible"), (item) => item.classList.remove("rm-visible"));
 
         // title underlines: draw from left to right
         watch(
@@ -67,6 +71,63 @@
         watch(".rm-count", countUp, (element) => (element.textContent = "0"));
     }
 
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+})();
+
+// ---------- "Projects" in the menu opens the projects page ----------
+window.addEventListener("click", (event) => {
+    const link = event.target.closest && event.target.closest("header a.dropdown-toggle, header a.accordion-button");
+    if (!link || document.body.classList.contains("editor_enable") ||
+        !link.parentElement.querySelector('a[href="/projects/residential"]')) return;
+    // on phones the arrow on the right still opens the sub menu
+    if (link.classList.contains("accordion-button") && event.clientX > link.getBoundingClientRect().right - 60) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.location.href = "/projects";
+}, true);
+
+// ---------- Our Team: photos lean towards the mouse ----------
+(function () {
+    const card = (event) => event.target.closest && event.target.closest(".rm-ourteam .rm-tilt");
+    document.addEventListener("pointermove", (event) => {
+        const flip = card(event);
+        if (!flip || event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const box = flip.getBoundingClientRect();
+        flip.style.setProperty("--ry", ((event.clientX - box.left) / box.width - 0.5) * 22 + "deg");
+        flip.style.setProperty("--rx", (0.5 - (event.clientY - box.top) / box.height) * 22 + "deg");
+    });
+    document.addEventListener("pointerout", (event) => {
+        const flip = card(event);
+        if (!flip || flip.contains(event.relatedTarget)) return;
+        flip.style.removeProperty("--rx");
+        flip.style.removeProperty("--ry");
+    });
+})();
+
+// Infrastructure page: the truck follows your scrolling, and the site lists loop without a gap
+(function () {
+    function start() {
+        document.querySelectorAll(".rm-infra .rm-ticker .rm-scope").forEach((list) => {
+            [...list.children].forEach((item) => {
+                const copy = item.cloneNode(true);
+                copy.setAttribute("aria-hidden", "true");
+                list.appendChild(copy);
+            });
+        });
+        const route = document.querySelector(".rm-infra .rm-route");
+        if (!route) return;
+        const drive = () => {
+            const box = route.getBoundingClientRect();
+            const done = (window.innerHeight * 0.6 - box.top) / box.height;
+            route.style.setProperty("--rm-drive", Math.min(Math.max(done, 0), 1));
+        };
+        window.addEventListener("scroll", drive, { capture: true, passive: true });
+        drive();
+    }
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", start);
     } else {

@@ -1,19 +1,22 @@
 {
     'name': 'Rimaleen Website',
     'summary': 'Website pages for Rimaleen Nigeria Limited',
-    'version': '1.0.0',
+    'version': '1.1.0',
     'author': 'Rimaleen Nigeria Limited',
     'category': 'Website',
     'license': 'LGPL-3',
-    'depends': ['website'],
+    'depends': ['website', 'website_crm'],   # website_crm: contact messages arrive in CRM
     'data': [
         'views/home.xml',
         'views/about.xml',
         'views/certifications.xml',
         'views/projects.xml',
         'views/infrastructure.xml',
+        'views/team.xml',
+        'views/services.xml',
         'views/gallery.xml',
         'views/contact.xml',
+        'views/account.xml',
         'views/menu.xml',
     ],
     'assets': {
@@ -23,6 +26,8 @@
             'rimaleen/static/src/js/fade.js',
             'rimaleen/static/src/js/building.js',
             'rimaleen/static/src/js/gallery.js',
+            'rimaleen/static/src/js/story.js',
+            'rimaleen/static/src/js/ripple.js',
         ],
     },
     'installable': True,

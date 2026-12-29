@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="team_template" name="Our Team">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure rm-page rm-has-banner rm-ourteam">
+            <section class="rm-hero rm-banner">
+                <div class="container">
+                    <h1 class="rm-hero-title">Our Team</h1>
+                    <p class="rm-hero-text">The people behind the work</p>
+                    <p class="rm-hero-note">Architects, engineers, project managers and skilled workers, working together on every site.</p>
+                </div>
+            </section>
+            <section class="rm-section">
+                <div class="container">
+                    <h2 class="rm-title">What Our Team Handles</h2>
+                    <p class="rm-text text-center">We lead the design, engineering, procurement and logistics, and stay with your project from the first study to the final certificate.</p>
+                    <ul class="rm-handles">
+                        <li class="rm-stat">Feasibility studies</li>
+                        <li class="rm-stat">Concept design</li>
+                        <li class="rm-stat">Planning applications</li>
+                        <li class="rm-stat">Tender negotiations</li>
+                        <li class="rm-stat">Contract administration</li>
+                        <li class="rm-stat">Project management</li>
+                        <li class="rm-stat">On-site certification</li>
+                    </ul>
+                </div>
+            </section>
+            <section class="rm-section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="rm-card rm-panel">
+                                <h3 class="rm-card-title">Our Vision</h3>
+                                <p class="rm-card-text">Through innovation, integrity, and excellence in construction, our vision aims to be the leading construction, engineering, and logistics firm in Africa, renowned for our innovation, quality, and commitment to sustainable development, while setting new industry standards and exceeding client expectations.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="rm-card rm-panel">
+                                <h3 class="rm-card-title">Our Mission</h3>
+                                <p class="rm-card-text">Our mission is to deliver exceptional construction solutions, tailored to meet the diverse needs of our clients, while fostering a culture of safety, sustainability, and collaboration. We strive to exceed expectations, maintain the finest caliber of craftsmanship, and positively impact the communities we serve.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="rm-section">
+                <div class="container">
+                    <h2 class="rm-title">Meet the Team</h2>
+                    <div class="rm-people">
+                        <div class="rm-person rm-stat">
+                            <div class="rm-tilt"><img src="/rimaleen/static/src/img/team-mario-jahbour.jpg?v=2" alt="Mario Jabbour" loading="lazy"/></div>
+                            <svg class="rm-role-icon" viewBox="0 0 64 48" aria-hidden="true">
+                                <path d="M8 34 H56" pathLength="100"/>
+                                <path d="M13 34 V30 C13 19 21 13 27 12 V9 H37 V12 C43 13 51 19 51 30 V34" pathLength="100"/>
+                                <path d="M27 12 V25" pathLength="100"/>
+                                <path d="M37 12 V25" pathLength="100"/>
+                            </svg>
+                            <h3>Mario Jabbour</h3>
+                            <p>Construction Manager</p>
+                        </div>
+                        <div class="rm-person rm-stat">
+                            <div class="rm-tilt"><img src="/rimaleen/static/src/img/team-samuel-sawah.jpg?v=2" alt="Samuel Sawah" loading="lazy"/></div>
+                            <svg class="rm-role-icon" viewBox="0 0 64 48" aria-hidden="true">
+                                <path d="M12 8 H52 V40 H12 Z" pathLength="100"/>
+                                <path d="M20 32 V20 L32 14 L44 20 V32 Z" pathLength="100"/>
+                                <path d="M28 32 V24 H36 V32" pathLength="100"/>
+                            </svg>
+                            <h3>Samuel Sawah</h3>
+                            <p>Project Manager</p>
+                        </div>
+                        <div class="rm-person rm-stat">
+                            <div class="rm-tilt"><img src="/rimaleen/static/src/img/team-samuel-mario.jpg?v=2" alt="Samuel Mario" loading="lazy"/></div>
+                            <svg class="rm-role-icon" viewBox="0 0 64 48" aria-hidden="true">
+                                <path d="M24 8 H16 V42 H48 V8 H40" pathLength="100"/>
+                                <path d="M24 5 H40 V12 H24 Z" pathLength="100"/>
+                                <path d="M22 21 l3 3 l5 -6" pathLength="100"/>
+                                <path d="M34 22 H42" pathLength="100"/>
+                                <path d="M22 32 l3 3 l5 -6" pathLength="100"/>
+                                <path d="M34 33 H42" pathLength="100"/>
+                            </svg>
+                            <h3>Samuel Mario</h3>
+                            <p>Project Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="team_page" model="website.page">
+        <field name="url">/team</field>
+        <field name="view_id" ref="team_template"/>
+        <field name="is_published">True</field>
+    </record>
+</odoo>

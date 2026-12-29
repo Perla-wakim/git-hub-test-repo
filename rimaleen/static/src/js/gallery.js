@@ -1,6 +1,15 @@
 // Gallery page: three sideways sliders
 //   one click   = bring the photo to the front (left)
 //   double click = open it large
+// Gallery: facts shown beside each photo. Keep in step with the Projects and Infrastructure pages.
+const RM_FACTS = {
+    "Lebanese Embassy, Abuja": { Location: "Central Area, Abuja", Work: "Embassy building", Size: "1,700 m2 on 8,500 m2 land", Status: "Completed" },
+    "Sokoto - Badagry Superhighway": { Location: "Sokoto", Work: "Highway earthworks", Status: "In progress" },
+    "Cultural Zone, Abuja": { Location: "Abuja", Work: "Earthworks and box culvert", Status: "In progress" },
+    "Handrail Works, Lagos": { Location: "Iganmu, Marine, Lagos", Work: "Concrete handrail", Size: "Over 8,000 lm", Status: "In progress" },
+    "Our Equipment": { Work: "Plant and machinery" },
+};
+
 (function () {
     function start() {
         const sliders = document.querySelectorAll(".rm-gallery .rm-slider");
@@ -86,9 +95,56 @@
             const start = () => parseFloat(getComputedStyle(track).paddingLeft);
             const place = (i) => cards[i].offsetLeft - start();
 
+            // ---------- beside the words: project facts and small photos ----------
+            const names = originals.map((card) => card.querySelector("figcaption small").textContent.trim());
+            const side = document.createElement("aside");
+            side.className = "rm-side";
+            slider.appendChild(side);
+            let shown = -1;
+
+            function facts(i) {
+                if (i === shown) return;
+                shown = i;
+                const list = document.createElement("dl");
+                Object.entries(RM_FACTS[names[i]] || {}).forEach(([title, value]) => {
+                    const item = document.createElement("div");
+                    item.append(document.createElement("dt"), document.createElement("dd"));
+                    item.firstChild.textContent = title;
+                    item.lastChild.textContent = value;
+                    list.appendChild(item);
+                });
+                const thumbs = document.createElement("div");
+                thumbs.className = "rm-thumbs";
+                const same = names.map((name, n) => n).filter((n) => names[n] === names[i]);
+                if (same.length > 1) {
+                    same.forEach((n) => {
+                        const image = originals[n].querySelector("img");
+                        const button = document.createElement("button");
+                        button.type = "button";
+                        button.setAttribute("aria-label", image.alt);
+                        button.classList.toggle("rm-on", n === i);
+                        const small = document.createElement("img");
+                        small.src = image.getAttribute("src");
+                        small.alt = "";
+                        button.appendChild(small);
+                        // go to the nearest copy of that photo
+                        button.addEventListener("click", () => {
+                            const copies = [n, n + total, n + total * 2];
+                            go(copies.reduce((best, c) => (Math.abs(c - current) < Math.abs(best - current) ? c : best)));
+                        });
+                        thumbs.appendChild(button);
+                    });
+                }
+                side.replaceChildren(list, thumbs);
+            }
+            // the panel starts just under the photos
+            const under = () => slider.style.setProperty("--rm-photo", originals[0].querySelector("a").offsetHeight + "px");
+            new ResizeObserver(under).observe(originals[0].querySelector("a"));
+
             function mark() {
                 cards.forEach((card, i) => card.classList.toggle("rm-current", i === current));
                 count.textContent = (current % total) + 1 + " / " + total;
+                facts(current % total);
             }
             // the photo nearest the left starting place is the current one
             function update() {

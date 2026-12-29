@@ -7,25 +7,31 @@
                 <div class="container">
                     <h1 class="rm-hero-title">About Us</h1>
                     <p class="rm-hero-text">Construction, engineering and logistics, based in Abuja</p>
+                    <p class="rm-hero-note">Rimaleen Nigeria Limited is committed to quality, safety and projects delivered to international standards.</p>
                 </div>
             </section>
-            <section class="rm-section ">
+            <section class="rm-section">
                 <div class="container">
-            <p class="rm-text">Rimaleen Nigeria Ltd, based in Abuja, is a construction, engineering and logistics firm. We provide lead design, engineering, construction, procurement and logistics services, from feasibility studies, concept design and planning applications to tender negotiations, contract administration, project management and on-site certification.</p>
-            <img class="rm-img rm-img-wide img-fluid" src="/rimaleen/static/src/img/about-site.jpg" alt="Workers on a construction site" loading="lazy"/>
+                    <div class="rm-duo rm-flip">
+                    <div class="rm-photo"><img src="/rimaleen/static/src/img/about-site.jpg" alt="Workers on a construction site" loading="lazy"/></div>
+                    <div>
+                        <h2 class="rm-title">Who We Are</h2>
+                        <p class="rm-text">Rimaleen Nigeria Ltd, based in Abuja, is a construction, engineering and logistics firm. We provide lead design, engineering, construction, procurement and logistics services, from feasibility studies, concept design and planning applications to tender negotiations, contract administration, project management and on-site certification.</p>
+                    </div>
+                    </div>
                 </div>
             </section>
-            <section class="rm-section rm-section-light">
+            <section class="rm-section">
                 <div class="container">
             <div class="row">
             <div class="col-md-6 mb-4">
-                <div class="rm-card ">
+                <div class="rm-card rm-panel">
                     <h3 class="rm-card-title">Our Vision</h3>
                     <p class="rm-card-text">To be the leading construction, engineering and logistics firm in Africa, known for innovation, quality and sustainable development.</p>
                 </div>
             </div>
             <div class="col-md-6 mb-4">
-                <div class="rm-card ">
+                <div class="rm-card rm-panel">
                     <h3 class="rm-card-title">Our Mission</h3>
                     <p class="rm-card-text">To deliver construction solutions tailored to our clients, with a culture of safety, sustainability and collaboration.</p>
                 </div>

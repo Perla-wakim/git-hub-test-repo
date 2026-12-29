@@ -2,26 +2,67 @@
 <odoo>
     <template id="contact_template" name="Contact">
         <t t-call="website.layout">
-            <div id="wrap" class="oe_structure rm-page rm-contact">
-            <section class="rm-hero ">
+            <div id="wrap" class="oe_structure rm-page rm-contact rm-has-banner">
+            <section class="rm-contact-top">
                 <div class="container">
                     <h1 class="rm-hero-title">Contact Us</h1>
                     <p class="rm-hero-text">Let us help you realise your vision</p>
-                </div>
-            </section>
-            <section class="rm-section ">
-                <div class="container">
-            <div class="row align-items-center">
-            <div class="col-md-5 mb-3"><img class="rm-logo img-fluid" src="/rimaleen/static/src/img/logo.jpg" alt="Rimaleen logo" loading="lazy"/></div>
-            <div class="col-md-7">
-            <div class="rm-contact-card">
-            <p class="rm-contact-line"><strong>Address:</strong> 1st Floor, Kojo Motors Building, Mabushi, Abuja</p>
-            <p class="rm-contact-line"><strong>Phone:</strong> 09155888601, 07072958270, 07057895946</p>
-            <p class="rm-contact-line"><strong>Email:</strong> <a href="mailto:info@rimaleenng.com">info@rimaleenng.com</a></p>
-            <a class="rm-btn" href="/contactus">Send us a message</a>
-            </div>
-            </div>
-            </div>
+                    <div class="row g-4 align-items-stretch">
+                        <div class="col-lg-5">
+                            <div class="rm-contact-info">
+                                <p>Connect with us for a partnership that ensures the realisation of your vision, delivering projects that stand as a testament to quality, innovation and international standards.</p>
+                                <h2>Call us</h2>
+                                <p>
+                                    <a href="tel:+2349155888601">09155888601</a><br/>
+                                    <a href="tel:+2347072958270">07072958270</a><br/>
+                                    <a href="tel:+2347057895946">07057895946</a>
+                                </p>
+                                <h2>Email us</h2>
+                                <p><a href="mailto:info@rimaleenng.com">info@rimaleenng.com</a></p>
+                                <h2>Business hours</h2>
+                                <p>Monday - Friday: 9am to 5pm<br/>Saturday: 10am to 2pm<br/>Sunday: Closed</p>
+                                <p>Our support is available to help you 24 hours a day, seven days a week.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <section class="s_website_form rm-contact-form" data-snippet="s_website_form">
+                                <form action="/website/form/" method="post" enctype="multipart/form-data" class="o_mark_required"
+                                      data-mark="*" data-model_name="crm.lead" data-success-mode="message">
+                                    <h2>Send us a message</h2>
+                                    <div class="s_website_form_rows row">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char">
+                                            <label class="s_website_form_label" for="rm-c1"><span class="s_website_form_label_content">Your name</span><span class="s_website_form_mark"> *</span></label>
+                                            <input id="rm-c1" type="text" class="form-control s_website_form_input" name="contact_name" autocomplete="name" required="1"/>
+                                        </div>
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="email">
+                                            <label class="s_website_form_label" for="rm-c2"><span class="s_website_form_label_content">Email</span><span class="s_website_form_mark"> *</span></label>
+                                            <input id="rm-c2" type="email" class="form-control s_website_form_input" name="email_from" autocomplete="email" required="1"/>
+                                        </div>
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom" data-type="tel">
+                                            <label class="s_website_form_label" for="rm-c3"><span class="s_website_form_label_content">Phone number</span></label>
+                                            <input id="rm-c3" type="tel" class="form-control s_website_form_input" name="phone" autocomplete="tel" />
+                                        </div>
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char">
+                                            <label class="s_website_form_label" for="rm-c4"><span class="s_website_form_label_content">Subject</span><span class="s_website_form_mark"> *</span></label>
+                                            <input id="rm-c4" type="text" class="form-control s_website_form_input" name="name" autocomplete="off" required="1"/>
+                                        </div>
+                                        <div class="col-12 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="text">
+                                            <label class="s_website_form_label" for="rm-c5"><span class="s_website_form_label_content">Message</span><span class="s_website_form_mark"> *</span></label>
+                                            <textarea id="rm-c5" class="form-control s_website_form_input" name="description" rows="5" required="1"></textarea>
+                                        </div>
+                                        <div class="col-12 s_website_form_submit">
+                                            <a href="#" role="button" class="rm-btn s_website_form_send">Send message</a>
+                                            <span id="s_website_form_result"></span>
+                                        </div>
+                                    </div>
+                                </form>
+                                <div class="s_website_form_end_message d-none">
+                                    <h2>Thank you</h2>
+                                    <p>Your message has been sent. We will get back to you shortly.</p>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
                 </div>
             </section>
             </div>

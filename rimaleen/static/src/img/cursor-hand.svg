@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- a slim pointing hand: the tip of the finger is the click point -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a74c9"/><stop offset="1" stop-color="#12296b"/></linearGradient></defs>
+  <path d="M11 4 C12.100 4 13 4.900 13 6 L13 14 C13.400 12.900 16.400 12.800 16.800 14.400 C17.400 13.300 20.200 13.500 20.600 15.200 C21.400 14.300 24 14.700 24 16.800 L24 20.500 C24 25 21.200 28 17.200 28 L15.600 28 C13.200 28 11.800 26.800 10.200 24.600 L6.200 19 C5 17.200 7 15.800 8.400 17.200 L9 17.900 L9 6 C9 4.900 9.900 4 11 4 Z" fill="url(#g)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>

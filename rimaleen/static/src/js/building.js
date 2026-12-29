@@ -5,6 +5,9 @@
     const END_ANGLE = -0.55;    // the side you see when it is finished
     const SIZE = 2.2;          // how big the building is
     const DOWN = 0.2;           // moves it up (bigger) or down (smaller)
+    const WIND = 0.22;          // how much the trees move (0 = no wind)
+    const ROAD = "#c5d1e8";     // color of the two roads
+    const ROAD_WIDTH = 0.1;     // width of the roads at the sides of the screen
 
     // ---------- colors ----------
     const WHITE = [0.95, 0.94, 0.92], DARK = [0.16, 0.17, 0.2], WOOD = [0.42, 0.25, 0.18],
@@ -70,20 +73,23 @@
     // palm trees: trunk, then leaves
     [[-2.5, 2.6, 4.2], [1.0, 2.2, 3.4], [2.9, 2.1, 4.0], [4.4, -1.0, 2.8]].forEach(([x, z, h], i) => {
         const when = 0.84 + i * 0.02;
+        const first = parts.length;
         box(x, 0, z, 0.16, h, 0.16, WOOD, when, 0.06);
         box(x, h, z, 1.5, 0.1, 0.28, GREEN, when + 0.05, 0.04);
         box(x, h + 0.02, z, 0.28, 0.1, 1.5, GREEN, when + 0.05, 0.04);
         box(x, h + 0.08, z, 0.7, 0.22, 0.7, GREEN, when + 0.06, 0.04);
+        parts.slice(first).forEach((part, n) => (part.tree = { tall: h, phase: i * 1.7 + n * 0.25 }));
     });
 
     // ---------- drawing (WebGL, no library needed) ----------
     const VERTEX = `
         attribute vec3 position;
         uniform vec3 size, place, tint;
-        uniform float angle, aspect, side, size_, down;
+        uniform float angle, aspect, side, size_, down, wind, tall;
         varying vec3 color;
         void main() {
             vec3 p = position * size + place;
+            if (tall > 0.0) p.x += wind * pow(p.y / tall, 2.0);     // trees bend, more at the top
             float c = cos(angle), s = sin(angle);
             p = vec3(c * p.x + s * p.z, p.y - 4.2, c * p.z - s * p.x);
             // tilt the camera a little, to look down on the building
@@ -124,25 +130,63 @@
         canvas.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100vh;z-index:0;pointer-events:none;opacity:0";
         wrapper.appendChild(canvas);
 
-        // the words and link below the finished building
-        const words = document.createElement("div");
-        words.className = "rm-together";
-        words.innerHTML = "<h2>Let's work together!</h2><a href='/contact'>Contact us</a>";
-        wrapper.appendChild(words);
-
         // keep the text and pictures above the building, and leave room at the end to admire it
         const style = document.createElement("style");
         style.textContent =
-            ".rm-home > section{position:relative;z-index:1}" +
-            ".rm-home .rm-finale{height:100vh}" +
-            ".rm-together{position:fixed;left:0;bottom:3vh;width:100%;z-index:2;text-align:center;" +
-            "padding:0 16px;pointer-events:none;opacity:0;visibility:hidden}" +
-            ".rm-together h2{margin:0 0 6px;color:#395663;font-weight:400;font-size:clamp(1.8em,6vh,3.4em);" +
-            "}" +
-            ".rm-together a{display:inline-block;pointer-events:auto;color:#0d3f73;font-size:1.2em;" +
-            "text-decoration:underline;text-underline-offset:6px}" +
-            ".rm-together a:hover{color:#395663}";
+            ".rm-home > section{position:relative;z-index:1}";
         document.head.appendChild(style);
+
+        // the two roads, drawn behind the building
+        const NS = "http://www.w3.org/2000/svg";
+        const roads = document.createElementNS(NS, "svg");
+        roads.setAttribute("class", "rm-roads");
+        roads.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100vh;z-index:0;pointer-events:none;opacity:0";
+        const shapes = [ROAD, "none", ROAD, "none"].map((color) => {
+            const path = document.createElementNS(NS, "path");
+            path.setAttribute("fill", color);
+            if (color === "none") {                              // the white line in the middle
+                path.setAttribute("stroke", "#fff");
+                path.setAttribute("stroke-width", "2.5");
+                path.setAttribute("stroke-dasharray", "16 14");
+            }
+            roads.appendChild(path);
+            return path;
+        });
+        wrapper.insertBefore(roads, canvas);
+
+        // where a point of the model appears on the screen, once the building is finished
+        function onScreen(x, y, z) {
+            const width = canvas.clientWidth, height = canvas.clientHeight, aspect = width / height;
+            const c = Math.cos(END_ANGLE), s = Math.sin(END_ANGLE), t = 0.22;
+            const px = c * x + s * z, pz = c * z - s * x, py = y - 4.2;
+            const ty = Math.cos(t) * py - Math.sin(t) * pz;
+            const depth = 22 - (Math.sin(t) * py + Math.cos(t) * pz);
+            const zoom = SIZE * Math.min(1, aspect * 0.9);
+            return [(px * zoom / aspect / depth + 1) / 2 * width, (1 - (ty * zoom / depth + DOWN)) / 2 * height];
+        }
+
+        // a road from the side of the screen to the building: wide when near, thin when it arrives
+        function road(body, line, side, end, built) {
+            const width = canvas.clientWidth, height = canvas.clientHeight;
+            const wide = Math.min(width, height) * ROAD_WIDTH, thin = wide * 0.18;
+            const from = [side < 0 ? -30 : width + 30, Math.min(end[1] + height * 0.17, height * 0.93)];
+            const bend = [(from[0] + end[0]) / 2, from[1]];
+            const left = [], right = [], middle = [];
+            for (let i = 0; i <= 30; i++) {
+                const t = (i / 30) * built, u = 1 - t;
+                const x = u * u * from[0] + 2 * u * t * bend[0] + t * t * end[0];
+                const y = u * u * from[1] + 2 * u * t * bend[1] + t * t * end[1];
+                const dx = u * (bend[0] - from[0]) + t * (end[0] - bend[0]);
+                const dy = u * (bend[1] - from[1]) + t * (end[1] - bend[1]);
+                const length = Math.hypot(dx, dy) || 1;
+                const half = (wide + (thin - wide) * t) / 2;
+                left.push((x - dy / length * half) + " " + (y + dx / length * half));
+                right.unshift((x + dy / length * half) + " " + (y - dx / length * half));
+                middle.push(x + " " + y);
+            }
+            body.setAttribute("d", built > 0 ? "M" + left.concat(right).join("L") + "Z" : "");
+            line.setAttribute("d", built > 0 ? "M" + middle.join("L") : "");
+        }
 
         const program = gl.createProgram();
         [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]].forEach(([type, code]) => {
@@ -162,7 +206,7 @@
         gl.enableVertexAttribArray(position);
         gl.vertexAttribPointer(position, 3, gl.FLOAT, false, 0, 0);
         const at = {};
-        ["size", "place", "tint", "angle", "aspect", "side", "size_", "down"].forEach((n) => (at[n] = gl.getUniformLocation(program, n)));
+        ["size", "place", "tint", "angle", "aspect", "side", "size_", "down", "wind", "tall"].forEach((n) => (at[n] = gl.getUniformLocation(program, n)));
         gl.enable(gl.DEPTH_TEST);
 
         function draw(progress) {
@@ -188,6 +232,13 @@
                 gl.uniform3f(at.size, part.w, part.h * grow, part.d);    // grows from its bottom
                 gl.uniform3f(at.place, part.x, part.y, part.z);
                 gl.uniform3fv(at.tint, part.color);
+                if (part.tree) {
+                    const time = performance.now() / 1000 + part.tree.phase;
+                    gl.uniform1f(at.tall, part.tree.tall);
+                    gl.uniform1f(at.wind, WIND * (Math.sin(time * 1.6) * 0.7 + Math.sin(time * 3.7) * 0.3));
+                } else {
+                    gl.uniform1f(at.tall, 0);
+                }
                 FACES.forEach((face, i) => {
                     gl.uniform1f(at.side, face.side);
                     gl.drawArrays(gl.TRIANGLES, i * 6, 6);
@@ -196,13 +247,14 @@
         }
 
         // where are we between the carousel (0) and the end of the page (1)?
-        let target = 0, current = 0;
+        let target = 0, current = 0, windy = false;
         function measure() {
             const screen = window.innerHeight;
             const top = carousel.getBoundingClientRect().bottom;
             const last = ending.getBoundingClientRect();
             const end = last.bottom;
-            const travel = end - top - screen * 0.4;
+            // the building is complete when the last screen reaches the top
+            const travel = last.top - top + screen * 0.6;
             target = Math.min(Math.max((screen * 0.6 - top) / travel, 0), 1);
 
             const shown = top < screen * 0.6;
@@ -211,18 +263,25 @@
             canvas.style.opacity = shown ? FAINT + (1 - FAINT) * full : 0;
             const move = "translateY(" + Math.min(end - screen, 0) + "px)";
             canvas.style.transform = move;
-            words.style.transform = move;
-            words.style.opacity = shown ? full : 0;
-            words.style.visibility = shown && full > 0 ? "visible" : "hidden";
+
+            // the roads are built towards the building while the last screen arrives
+            const built = Math.min(Math.max((screen * 0.9 - last.top) / (screen * 0.9), 0), 1);
+            roads.style.opacity = shown ? full : 0;
+            roads.style.transform = move;
+            if (shown && full > 0) {
+                road(shapes[0], shapes[1], -1, onScreen(-3.2, -0.2, 4.4), built);
+                road(shapes[2], shapes[3], 1, onScreen(5.4, -0.2, 1.5), built);
+            }
+            // the wind only needs drawing while the finished building is on the screen
+            windy = shown && current > 0.85 && end > 0;
         }
 
         function loop() {
             measure();
             const next = current + (target - current) * 0.12;            // smooth movement
-            if (Math.abs(next - current) > 0.0001) {
-                current = next;
-                draw(current);
-            }
+            const moving = Math.abs(next - current) > 0.0001;
+            if (moving) current = next;
+            if (moving || windy) draw(current);
             requestAnimationFrame(loop);
         }
         window.addEventListener("resize", () => draw(current));

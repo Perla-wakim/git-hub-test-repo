@@ -1,30 +1,34 @@
 @import url("https://fonts.googleapis.com/css?family=Josefin+Sans:300,400,600,700&display=swap");
 
-// ---------- Settings you can change ----------
+// ================= Settings you can change =================
 $rm-main: #1565b0;
 $rm-dark: #0d3f73;
-$rm-accent: #395663;                      // accent: lines, dots, buttons
-$rm-accent-text: #395663;                 // small words on white
-$rm-text-color: #333;
+$rm-blue: #12296b;                          // deep blue
+$rm-accent: #395663;                        // lines, dots, buttons
+$rm-accent-light: #a9c9d6;                  // accent on dark places
 $rm-font: 'Josefin Sans', Arial, sans-serif;
-$rm-menu-space: 0.6em;      // space on each side of a menu name
-$rm-search-space: 2em;      // space between Contact and the search icon
+$rm-menu-space: 0.6em;                      // space on each side of a menu name
+$rm-search-space: 2em;                      // space between Contact and the search icon
+$rm-menu-height: 0.3em;                     // menu thickness
+$rm-logo-size: 1.7em;                       // logo height
 
-// ---------- Body ----------
+$rm-fade-white: linear-gradient(to bottom, rgba(232, 238, 247, 0.95) 0%, rgba(232, 238, 247, 0.85) 55%, rgba(232, 238, 247, 0) 100%);
+
+// ================= Body =================
 body {
-    color: $rm-text-color;
+    color: #333;
     font-family: $rm-font;
     font-size: 1em;
 
     h1, h2, h3, h4, h5, h6 { font-family: $rm-font; letter-spacing: 0.02em; }
 }
-
 html,
 #wrapwrap { scroll-behavior: smooth; }
+#wrapwrap { overflow-anchor: none; }
 
-// ---------- Top menu ----------
+// ================= Top menu =================
 #wrapwrap > header {
-    background: #12296b !important;          // pages that are not ours
+    background: $rm-blue !important;          // pages that are not ours
     border: 0 !important;
     box-shadow: none !important;
 
@@ -34,8 +38,8 @@ html,
         background: transparent !important;
         border: 0 !important;
         box-shadow: none !important;
-        padding-top: 1em;
-        padding-bottom: 1em;
+        padding-top: $rm-menu-height !important;
+        padding-bottom: $rm-menu-height !important;
 
         > .container {
             max-width: 100% !important;
@@ -46,6 +50,14 @@ html,
         }
     }
     .navbar-brand.logo { margin-right: 1.5em !important; }
+    .navbar-brand.logo img {
+        content: url("/rimaleen/static/src/img/rimaleen-logo-menu-all-white.svg?v=2");
+        height: $rm-logo-size !important;
+        width: $rm-logo-size * 5.19 !important;
+        margin-left: 1.5em;
+        max-width: none !important;
+        max-height: none !important;
+    }
 
     .navbar a:not(.dropdown-item),
     .navbar .nav-link {
@@ -65,17 +77,18 @@ html,
         padding-left: 0 !important;
     }
 
-    .navbar .top_menu .nav-link {
+    .navbar .top_menu:not(.o_mega_menu_is_offcanvas) .nav-link {
         position: relative;
         white-space: nowrap;
         font-size: 1.1em;
         font-weight: 500;
         padding-left: $rm-menu-space;
         padding-right: $rm-menu-space;
-        background: transparent !important;   // no square behind the names
+        background: transparent !important;
         border: 0 !important;
         box-shadow: none !important;
 
+        // the line that grows under a name
         &::after {
             content: "";
             position: absolute;
@@ -83,30 +96,69 @@ html,
             right: $rm-menu-space;
             bottom: 0.2em;
             height: 0.12em;
+            margin: 0;
+            border: 0;
             background: currentColor;
             transform: scaleX(0);
             transition: transform 0.3s ease;
         }
         &:hover { transform: scale(1.1); }
         &:hover::after { transform: scaleX(1); }
+
+        // small arrow on a name that has a sub menu
+        &.dropdown-toggle::before { content: "\25BE"; float: right; margin-left: 0.35em; font-size: 0.8em; }
+    }
+    .navbar .top_menu .nav-link.active { color: $rm-accent-light !important; }
+
+    // the sub menu
+    .top_menu .dropdown-menu {
+        padding: 0.4em 0;
+        border: 0;
+        border-radius: 0.4em;
+        background: #fff;
+        box-shadow: 0 1em 2em rgba(18, 41, 107, 0.18);
+
+        .dropdown-item {
+            padding: 0.55em 1.4em;
+            color: $rm-blue !important;
+            background: transparent;
+
+            &:hover { background: #eef2fb; }
+            &.active { color: $rm-main !important; font-weight: 600; }
+        }
     }
 
-    // current page and hovered name are baby blue
-    .navbar .top_menu .nav-link.active { color: $rm-accent !important; }
-
-    // hide the phone number, user name and Contact Us button
+    // hide the phone number and Contact Us button
     a[href^="tel:"],
     li:has(a[href^="tel:"]),
-    li.dropdown:has(.js_usermenu),
     a.btn_cta,
     li:has(a.btn_cta) { display: none !important; }
 }
 
-// past the carousel: names blue, current page dark blue
+// phones: smaller logo, and dark names inside the white side menu
+@media (max-width: 61.98em) {
+    #wrapwrap > header .navbar-brand.logo img {
+        font-size: 1rem;
+        height: 1.9em !important;
+        width: 1.9em * 5.19 !important;
+        margin-left: 0;
+    }
+}
+#wrapwrap > header .navbar .offcanvas a,
+#wrapwrap > header .navbar .offcanvas .nav-link { color: $rm-blue !important; }
+#wrapwrap > header .navbar .offcanvas .top_menu .nav-link.active { color: $rm-main !important; font-weight: 600; }
+
+// computers: the sub menu opens when the mouse is on "Projects"
+@media (min-width: 62em) {
+    #wrapwrap > header .top_menu .dropdown:hover > .dropdown-menu { display: block; top: 100%; left: 0; margin-top: 0; }
+}
+
+// past the carousel or banner: dark names and dark logo
 #wrapwrap > header.rm-past {
     .navbar a:not(.dropdown-item),
-    .navbar .nav-link { color: $rm-accent-text !important; }
+    .navbar .nav-link { color: $rm-accent !important; }
     .navbar .top_menu .nav-link.active { color: $rm-main !important; }
+    .navbar-brand.logo img { content: url("/rimaleen/static/src/img/rimaleen-logo-menu-dark.svg?v=2"); }
 }
 
 // menu names in the middle of wide screens
@@ -127,7 +179,7 @@ html,
     }
 }
 
-// on our pages the menu lies over the page
+// on our pages the menu lies over the page, with a soft white fade later
 #wrapwrap:has(#wrap.rm-page) > header { background: transparent !important; }
 #wrapwrap > header.rm-overlay {
     position: fixed !important;
@@ -138,7 +190,6 @@ html,
 }
 header.rm-overlay ~ main { padding-top: 0 !important; }
 
-// white fade behind the menu after the carousel
 header.rm-overlay::before {
     content: "";
     position: absolute;
@@ -148,16 +199,13 @@ header.rm-overlay::before {
     height: 170%;
     z-index: 0;
     pointer-events: none;
-    background: linear-gradient(to bottom,
-        rgba(232, 238, 247, 0.95) 0%,
-        rgba(232, 238, 247, 0.85) 55%,
-        rgba(232, 238, 247, 0) 100%);
+    background: $rm-fade-white;
     opacity: 0;
     transition: opacity 0.8s ease;
 }
 header.rm-overlay.rm-past::before { opacity: 1; }
 
-// ---------- Waves ----------
+// waves behind the menu
 .rm-waves {
     position: absolute;
     top: 0;
@@ -170,38 +218,59 @@ header.rm-overlay.rm-past::before { opacity: 1; }
     transition: opacity 0.8s ease;
 }
 header.rm-past .rm-waves { opacity: 0; }
+#wrapwrap > header.rm-overlay:not(.rm-past) .navbar-toggler-icon { filter: brightness(0) invert(1); }   // white menu button on blue
 
-// ---------- Fade in and out on scroll ----------
+// pages with a picture banner: see-through blue menu, no waves
+#wrapwrap:has(#wrap.rm-has-banner) > header {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba($rm-blue, 0.55) !important;      // <-- 0 = see through, 1 = solid
+    transition: background 0.6s ease;
+
+    &::before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 170%;
+        z-index: 0;
+        pointer-events: none;
+        background: $rm-fade-white;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+    }
+    .rm-waves { display: none !important; }
+    &:not(.rm-past) .navbar-toggler-icon { filter: brightness(0) invert(1); }
+    &.rm-past { background: transparent !important; }
+    &.rm-past::before { opacity: 1; }
+}
+
+// ================= Things used on many pages =================
 .rm-page .rm-fade {
     opacity: 0;
     translate: 0 1.5em;
     transition: opacity 0.9s ease, translate 0.9s ease;
 }
-.rm-page .rm-fade.rm-visible {
-    opacity: 1;
-    translate: 0 0;
-}
+.rm-page .rm-fade.rm-visible { opacity: 1; translate: 0 0; }
 
-// ---------- Page banners (not on the home page) ----------
 .rm-hero {
-    padding: 10em 0 3.75em;
+    padding: 10em 0 4em;
     text-align: center;
-    background: $rm-main;
+    background: linear-gradient(135deg, $rm-blue, $rm-main);
 }
 .rm-hero-title { color: #fff; font-weight: 700; }
 .rm-hero-text { color: #fff; font-size: 1.2em; }
 
-// ---------- Sections and easy to read text ----------
 .rm-page .rm-section {
     padding: 4.4em 0;
     background: transparent;
 
     > .container { max-width: 65em; }
-    > .container > .rm-text {
-        max-width: 62ch;
-        margin-left: auto;
-        margin-right: auto;
-    }
+    > .container > .rm-text { max-width: 62ch; margin-left: auto; margin-right: auto; }
     > .container > .rm-title { margin-left: auto; margin-right: auto; }
 }
 
@@ -216,24 +285,14 @@ header.rm-past .rm-waves { opacity: 0; }
     font-size: 1.15em;
     line-height: 1.9;
     margin-bottom: 1.3em;
-}
-.rm-page .rm-text strong,
-.rm-page .rm-card-text strong {
-    display: block;
-    color: $rm-dark;
-    font-weight: 600;
-    line-height: 1.5;
-}
 
+    strong { display: block; color: $rm-dark; font-weight: 600; line-height: 1.5; }
+}
 .rm-page ul.rm-card-text {
     list-style: none;
     padding-left: 0;
 
-    li {
-        position: relative;
-        padding-left: 1.2em;
-        margin-bottom: 1em;
-    }
+    li { position: relative; padding-left: 1.2em; margin-bottom: 1em; }
     li::before {
         content: "";
         position: absolute;
@@ -246,7 +305,7 @@ header.rm-past .rm-waves { opacity: 0; }
     }
 }
 
-// ---------- Animated underline under titles ----------
+// line that grows under the titles
 .rm-page .rm-hero-title,
 .rm-page .rm-title,
 .rm-page .rm-subtitle,
@@ -267,8 +326,15 @@ header.rm-past .rm-waves { opacity: 0; }
     &.rm-line-on::after { width: 100%; }
 }
 .rm-page .rm-hero-title { margin-left: auto; margin-right: auto; }
+.rm-page .rm-hero .rm-hero-title::after { background: $rm-accent-light; }
 
-// ---------- Pictures ----------
+// line under big numbers
+.rm-num {
+    background: linear-gradient($rm-accent-light, $rm-accent-light) left bottom / 0 0.1em no-repeat;
+    transition: background-size 1.2s ease 0.5s;
+}
+.rm-visible .rm-num { background-size: 100% 0.1em; }
+
 .rm-img {
     display: block;
     width: 100%;
@@ -278,10 +344,7 @@ header.rm-past .rm-waves { opacity: 0; }
     margin: 0 auto;
     border-radius: 0.75em;
 }
-.rm-img-wide { max-width: 30em; margin-top: 1.5em; }
-.rm-page .rm-split { margin-bottom: 3.5em; }
 
-// ---------- Buttons ----------
 .rm-btn {
     display: inline-block;
     margin-top: 0.75em;
@@ -292,40 +355,215 @@ header.rm-past .rm-waves { opacity: 0; }
 
     &:hover { background: darken($rm-accent, 10%); color: #fff; }
 }
-.rm-shortcut { text-align: center; }
-.rm-page .rm-shortcut .rm-title { margin-left: auto; margin-right: auto; }
 
-// ---------- Home carousel ----------
-.rm-carousel { position: relative; }
-.rm-slide-img {
-    height: 100vh;
-    min-height: 35em;
+// picture cards (home services and the projects page)
+.rm-service-img {
+    display: block;
+    width: 100%;
+    height: 12em;
     object-fit: cover;
+    border-radius: 0.75em;
+    transition: transform 0.4s ease;
 }
-.rm-carousel .carousel-item { overflow: hidden; }
-.rm-carousel .carousel-item.active .rm-slide-img,
-.rm-carousel .carousel-item-next .rm-slide-img {
-    animation: rm-zoom 5s linear forwards;
+a:hover > .rm-service-img { transform: translateY(-0.3em); }
+.rm-page .rm-service {
+    height: 100%;
+    text-align: center;
+
+    .rm-subtitle { margin: 1em auto 0.5em; font-size: 1.25em; }
+    .rm-text { font-size: 1.05em; line-height: 1.7; }
 }
-.rm-carousel::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: rgba(0, 0, 0, 0.25);
-    box-shadow: inset 0 0 8.75em 2.5em rgba(0, 0, 0, 0.75);
+
+// ---------- words and picture side by side ----------
+.rm-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5em;
+
+    .rm-title { margin: 0 0 0.9em; font-size: 2.4em; font-weight: 300; color: $rm-blue; }
+    .rm-title.rm-line-on::after { width: 2em; }          // short line under the title
+    .rm-text { font-weight: 300; color: #3d4354; }
 }
-.rm-carousel .rm-carousel-text {
-    position: absolute !important;
-    inset: 0;
-    z-index: 2;
+.rm-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.4em;
+}
+@media (max-width: 48em) {
+    .rm-duo { grid-template-columns: 1fr; gap: 2em; }
+}
+
+// ---------- open columns: no boxes, only a thin line on top ----------
+.rm-page .rm-panel {
+    position: relative;
+    padding: 1.8em 1.5em 0.5em 0;
+    border-top: 0.06em solid #d5dbea;
+
+    &::before {                  // blue part of the line: grows when the mouse is on it
+        content: "";
+        position: absolute;
+        left: 0;
+        top: -0.1em;
+        width: 3em;
+        height: 0.16em;
+        background: $rm-main;
+        transition: width 0.6s ease;
+    }
+    &:hover::before { width: 100%; }
+    .rm-card-title { color: $rm-blue; font-weight: 300; font-size: 1.7em; margin-bottom: 0.7em; }
+    .rm-card-title::after { display: none; }
+    .rm-card-text { font-size: 1.08em; font-weight: 300; line-height: 1.85; color: #3d4354; }
+}
+.rm-page .row > div > .rm-panel { margin-right: 1.5em; }
+
+// three cards: the left and right ones lean back in 3D
+@media (min-width: 48em) {
+    .rm-page .row:has(.rm-service-img) > div {
+        transition: transform 0.6s ease;
+
+        &:first-child { transform: perspective(60em) rotateY(-22deg); }    // <-- how much they turn
+        &:last-child { transform: perspective(60em) rotateY(22deg); }
+        &:first-child:hover, &:last-child:hover { transform: perspective(60em) rotateY(0); }
+    }
+}
+
+// ================= Picture banners =================
+#wrap > .rm-hero.rm-banner {
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    padding: 0 1.25em;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.68), rgba(0, 0, 0, 0.68)) center / cover fixed,
+        url("/rimaleen/static/src/img/banner-infrastructure.jpg") center / cover no-repeat fixed;
+
+    .rm-hero-title { color: #fff; font-weight: 300; }
+    .rm-hero-title::after { background: #fff; }
+    .rm-totals {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5em 4em;
+        margin-top: 2em;
+        color: #fff;
+
+        strong { display: block; font-size: 3em; font-weight: 300; line-height: 1; color: #fff; }
+        small { font-size: 0.75em; letter-spacing: 0.2em; text-transform: uppercase; }
+    }
+}
+.rm-projects > .rm-banner .rm-hero-text,
+.rm-overview > .rm-banner .rm-hero-text,
+.rm-infra > .rm-banner .rm-hero-text,
+.rm-certifications > .rm-banner .rm-hero-text,
+.rm-ourteam > .rm-banner .rm-hero-text,
+.rm-services > .rm-banner .rm-hero-text { margin: 0.8em 0 0; font-size: 0.85em; letter-spacing: 0.25em; text-transform: uppercase; }
+
+// the sentence under each banner heading
+#wrapwrap #wrap.rm-page .rm-hero .rm-hero-note {
+    text-shadow: 0 1px 8px rgba(8, 22, 70, 0.6);
+    max-width: 34em;
+    margin: 1.2em auto 0;
+    color: #fff;
+    font-size: 1.2em;
+    line-height: 1.7;
     text-align: center;
+}
+
+// one picture for each page
+@mixin rm-banner-photo($name, $shade) {
+    > .rm-hero.rm-banner {
+        background-image: linear-gradient($shade, $shade), url("/rimaleen/static/src/img/#{$name}.jpg");
+    }
+}
+// Gallery and Projects pages: blue and white. The second value is the blue shade over the picture
+#wrap.rm-gallery { @include rm-banner-photo("blue-gallery", rgba(8, 26, 88, 0.6)); }
+#wrap.rm-ourteam { @include rm-banner-photo("banner-team-site", rgba(8, 26, 88, 0.6)); }
+#wrap.rm-services { @include rm-banner-photo("blue-commercial", rgba(8, 26, 88, 0.6)); }
+#wrap.rm-certifications { @include rm-banner-photo("blue-certifications", rgba(8, 26, 88, 0.6)); }
+#wrap.rm-overview { @include rm-banner-photo("blue-projects", rgba(8, 26, 88, 0.6)); }
+#wrap.rm-residential { @include rm-banner-photo("blue-residential", rgba(8, 26, 88, 0.6)); }
+#wrap.rm-commercial { @include rm-banner-photo("blue-commercial", rgba(8, 26, 88, 0.6)); }
+#wrap.rm-infra { @include rm-banner-photo("blue-infrastructure", rgba(8, 26, 88, 0.6)); }
+// iPhones and iPads cannot keep a background still
+@supports (-webkit-touch-callout: none) {
+    #wrap > .rm-hero.rm-banner { background-attachment: scroll; }
+}
+
+// ================= Home =================
+// carousel: the photos stay fixed while you scroll
+.rm-home .rm-carousel {
+    position: relative;
+    height: 100vh;
+    min-height: 35em;
+    clip-path: inset(0);
+
+    .carousel, .carousel-inner { height: 100%; }
+    .carousel-item {
+        height: 100%;
+        overflow: hidden;
+        transform: none !important;
+        backface-visibility: visible;
+        transition: opacity 0.8s ease !important;
+    }
+    .carousel-item-next,
+    .carousel-item-prev { opacity: 0; z-index: 1; }
+    .carousel-item-next.carousel-item-start,
+    .carousel-item-prev.carousel-item-end { opacity: 1; }
+
+    .rm-slide-img {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        min-height: 35em;
+        object-fit: cover;
+    }
+    .carousel-item.active .rm-slide-img,
+    .carousel-item-next .rm-slide-img { animation: rm-zoom 5s linear forwards; }
+
+    // dark edges
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: rgba(0, 0, 0, 0.25);
+        box-shadow: inset 0 0 8.75em 2.5em rgba(0, 0, 0, 0.75);
+    }
+    .rm-carousel-text {
+        position: absolute !important;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 1.25em;
+        text-align: center;
+    }
+}
+#wrapwrap .rm-home .rm-carousel { height: 100vh !important; }   // full screen on phones too
+
+// the three people: small, fixed in the bottom left corner while the pictures change behind them
+.rm-home .rm-carousel .rm-team {
+    position: fixed;
+    left: 0;
+    bottom: -7vh;                                    // <-- more minus = lower
+    z-index: 2;
+    width: unquote("min(36vw, 33em, 74vh)");         // <-- size of the people
+    pointer-events: none;
+    // strong colours; only their outline is soft (done in the picture file)
+    filter: saturate(1.12) contrast(1.05);             // <-- how vivid the colours are
+    animation: rm-rise 1.2s ease 0.3s both;
+}
+.rm-home .rm-carousel .rm-carousel-text { padding-left: 28vw; }    // words move right of the people
+@media (max-width: 62em) {
+    .rm-home .rm-carousel .rm-carousel-text { justify-content: flex-start; padding: 8em 1.25em 0; }
+    .rm-home .rm-carousel .rm-team { width: unquote("min(78vw, 25em)"); }
 }
 .rm-carousel-title {
     color: #fff;
@@ -340,7 +578,7 @@ header.rm-past .rm-waves { opacity: 0; }
         width: 2.5em;
         height: 0.06em;
         margin: 0.3em auto 0;
-        background: $rm-accent;
+        background: $rm-accent-light;
         animation: rm-line 1s ease 1s both;
     }
 }
@@ -350,181 +588,310 @@ header.rm-past .rm-waves { opacity: 0; }
     letter-spacing: 0.12em;
     animation: rm-rise 1.2s ease 0.5s both;
 }
+@keyframes rm-zoom { from { transform: scale(1); } to { transform: scale(1.15); } }
+@keyframes rm-rise { from { opacity: 0; translate: 0 0.6em; } to { opacity: 1; translate: 0 0; } }
+@keyframes rm-line { from { width: 0; } to { width: 2.5em; } }
 
-@keyframes rm-zoom {
-    from { transform: scale(1); }
-    to   { transform: scale(1.15); }
-}
-@keyframes rm-rise {
-    from { opacity: 0; translate: 0 0.6em; }
-    to   { opacity: 1; translate: 0 0; }
-}
-@keyframes rm-line {
-    from { width: 0; }
-    to   { width: 2.5em; }
-}
+.rm-shortcut { text-align: center; }
+.rm-page .rm-shortcut .rm-title { margin-left: auto; margin-right: auto; }
 
-// ---------- Projects ----------
-.rm-project { height: 100%; }
-.rm-project-img {
-    width: 100%;
-    height: 10.6em;
-    object-fit: cover;
-    border-radius: 0.75em;
-}
-.rm-project-body { padding: 0.9em 0; }
-.rm-project-title { color: $rm-dark; font-size: 1.2em; }
-.rm-project-place { color: #666; }
-.rm-project-list { padding-left: 1.1em; }
-
-.rm-status {
-    display: inline-block;
-    padding: 0.3em 1em;
-    border-radius: 1.5em;
-    font-size: 0.85em;
-    color: #fff;
-}
-.rm-status-done { background: #2e7d32; }
-.rm-status-progress { background: $rm-accent; color: #fff; }
-
-// ---------- Gallery ----------
-.rm-gallery-img { width: 100%; height: 10.6em; object-fit: cover; border-radius: 0.6em; }
-
-// ---------- Contact ----------
-.rm-logo { display: block; max-width: 19em; margin: 0 auto; border-radius: 0.9em; }
-.rm-contact-line { font-size: 1.1em; }
-
-// ---------- smaller About Us on the home page ----------
-.rm-home .rm-section:has(.rm-img-wide) {
-    padding: 2.5em 0;
-
-    .rm-title { font-size: 1.5em; }
-    .rm-text { font-size: 1.05em; line-height: 1.7; max-width: 55ch; text-align: center; }
-    .rm-img-wide { max-width: 20em; margin-top: 0.5em; }
+// ---------- bigger, darker text ----------
+#wrapwrap .rm-home {
+    .rm-text,
+    .rm-card-text { font-size: 1.3em; font-weight: 400; color: #141a2b; }     // <-- size and colour
+    .rm-service .rm-text { font-size: 1.18em; }
+    .rm-story-here p { font-size: 1.15em; color: #141a2b; }
 }
 
-// ---------- certifications ----------
-.rm-page .rm-cert {
-    padding-bottom: 1.2em;
+// ---------- our clients: round pictures ----------
+.rm-home .rm-clients {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5em 1.5em;
+    margin-top: 2em;
+}
+.rm-home .rm-client {
+    width: 9em;
+    text-align: center;
+    opacity: 0;
+    scale: 0.5;
+    transition: opacity 0.6s ease, scale 0.8s cubic-bezier(0.3, 1.6, 0.5, 1);
+    transition-delay: calc(var(--i) * 0.15s);       // one after the other
+
+    &.rm-visible { opacity: 1; scale: 1; }
+
+    span {
+        position: relative;
+        display: block;
+        width: 8.5em;
+        height: 8.5em;                              // <-- size of the circles
+        margin: 0 auto 1em;
+        animation: rm-bob 4s ease-in-out infinite;
+        animation-delay: calc(var(--i) * -0.7s);
+
+        // blue ring that turns around the picture
+        &::before {
+            content: "";
+            position: absolute;
+            inset: -0.45em;
+            border: 0.15em solid rgba($rm-blue, 0.12);
+            border-top-color: $rm-main;
+            border-radius: 50%;
+            animation: rm-turn 6s linear infinite;
+        }
+    }
+    img,
+    i {                                             // a logo picture, or the sample icon
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0.8em 1.8em rgba($rm-blue, 0.2);
+        transition: scale 0.4s ease;
+    }
+    img { object-fit: contain; padding: 1em; }
+    i { color: #8a91a5; }
+    &:hover img,
+    &:hover i { scale: 1.08; }
+    text-decoration: none;
+    b { display: block; color: $rm-blue; font-weight: 600; line-height: 1.3; }
+}
+@keyframes rm-turn { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) {
+    .rm-home .rm-client span,
+    .rm-home .rm-client span::before { animation: none; }
 }
 
-// ---------- footer: elegant navy ----------
-#wrapwrap > footer {
-    position: relative;
-    z-index: 1;
-    border-top: 0.06em solid #d8d8d8 !important;
+// ---------- last screen: words around the finished building ----------
+#wrapwrap .rm-home .rm-finale { height: 260vh !important; }      // <-- longer = words stay longer
+#wrapwrap .rm-home .rm-finale.rm-passed { height: 100vh !important; }  // short when you go back up
+
+.rm-home .rm-word {
+    position: fixed;
+    top: var(--top);
+    opacity: 0;
+    visibility: hidden;
+    font-weight: 400;
+    pointer-events: none;
+
+    span {
+        display: inline-block;
+        color: $rm-blue;
+        font-size: clamp(1.05em, 2vw, 1.6em);       // <-- size of the words
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        text-shadow: 0.08em 0.1em 0 rgba(18, 41, 107, 0.15);
+        transform: perspective(30em) rotateX(14deg) rotateY(28deg) rotateZ(-7deg);   // the angle
+        animation: rm-bob 3.5s ease-in-out infinite;
+    }
+    &.rm-word-left { left: 9%; }
+    &.rm-word-right { right: 9%; }
+    &.rm-word-right span { color: $rm-main; transform: perspective(30em) rotateX(14deg) rotateY(-28deg) rotateZ(7deg); }
+
+    // where each word sits
+    &:nth-of-type(1) { --top: 28%; }
+    &:nth-of-type(2) { --top: 40%; }
+    &:nth-of-type(3) { --top: 57%; }
+    &:nth-of-type(4) { --top: 70%; }
+
+    @media (max-width: 48em) {          // phones: two above the building, two below
+        &.rm-word-left { left: 6%; }
+        &.rm-word-right { right: 6%; }
+        &:nth-of-type(1) { --top: 15%; }
+        &:nth-of-type(2) { --top: 22%; }
+        &:nth-of-type(3) { --top: 71%; }
+        &:nth-of-type(4) { --top: 79%; }
+    }
+}
+@keyframes rm-bob { 0%, 100% { translate: 0 -0.3em; } 50% { translate: 0 0.3em; } }
+
+// the sentence after the words
+// little arrow under "All you need..."
+.rm-home .rm-story-title .rm-down {
+    opacity: 0;                              // appears with the words
+    transition: opacity 0.4s ease 0.3s;
+    display: block;
+    width: 0.9em;
+    height: 0.9em;
+    margin: 0.6em auto 0;
+    border: solid $rm-blue;
+    border-width: 0 0.13em 0.13em 0;
+    rotate: 45deg;
+    font-size: 1.4em;
+    animation: rm-down 1.4s ease-in-out infinite;
+}
+.rm-home .rm-story-title.rm-go .rm-down { opacity: 1; }
+@keyframes rm-down { 0%, 100% { translate: 0 -0.2em; } 50% { translate: 0 0.3em; } }
+
+.rm-home .rm-story-title {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 7vh;                                 // <-- higher or lower
+    padding: 0 1em;
+    text-align: center;
+    pointer-events: none;
+
+    h3 { margin: 0; color: $rm-blue; font-size: clamp(1.6em, 3vw, 2.3em); font-weight: 300; line-height: 1.35; text-wrap: balance; }
+    span {
+        display: inline-block;
+        opacity: 0;
+        translate: 4em 0;
+        transition: opacity 0.25s ease, translate 0.4s cubic-bezier(0.3, 1.3, 0.5, 1);
+    }
+    &.rm-go span { opacity: 1; translate: 0 0; transition-delay: calc(var(--i) * 0.03s); }
+}
+
+// ---------- the map ----------
+.rm-story {
+    padding: 0.5em 0 5em;
+    overflow: hidden;
     text-align: center;
 
-    &,
-    #footer,
-    #footer section {
-        background: #0a1440 !important;
-        color: #fff !important;
-    }
-    .o_footer_copyright { display: none; }
+    .rm-ready { transition: opacity 0.8s ease, translate 1s ease, scale 0.8s cubic-bezier(0.3, 1.6, 0.5, 1); }
 
-    .rm-footer { padding: 0 0 1.5em; }
-    p, span, a { color: #fff !important; }
-    a { text-decoration: none; transition: opacity 0.3s ease; }
-    a:hover { opacity: 0.65; }
-
-    .rm-footer-links,
-    .rm-footer-contact {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    .rm-footer-links {
-        gap: 2.5em;
-        padding: 1.2em 0;
-        border-bottom: 0.06em solid rgba(255, 255, 255, 0.2);
-        text-transform: uppercase;
-        letter-spacing: 0.18em;
-        font-size: 0.85em;
-    }
-    .rm-footer-contact {
-        gap: 2em;
-        margin: 1.6em 0;
-        font-weight: 300;
-    }
-    .rm-footer-copy {
-        margin: 0;
-        font-size: 0.8em;
-        letter-spacing: 0.08em;
-        opacity: 0.7;
-    }
-}
-
-// ---------- Rimaleen logo in the menu ----------
-#wrapwrap > header .navbar-brand.logo img {
-    content: url("/rimaleen/static/src/img/rimaleen-logo-menu-all-white.svg?v=2");
-    height: 2em;
-    width: 10.38em;
-    margin-left: 1.5em;
-    max-width: none !important;
-    max-height: none !important;
-}
-// dark version once the menu turns white
-#wrapwrap > header.rm-past .navbar-brand.logo img {
-    content: url("/rimaleen/static/src/img/rimaleen-logo-menu-dark.svg?v=2");
-}
-
-// ---------- Projects page background picture ----------
-.rm-projects {
-    // fixed picture that fills the screen, upper part of the photo
-    &::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        background:
-            linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),   // thin black layer
-            url("/rimaleen/static/src/img/rimaleen-site-team.jpg") center 20% / cover no-repeat;
-    }
-    > section {
+    .rm-map {
         position: relative;
-        z-index: 1;
-        background: transparent !important;
-    }
-    .rm-hero-title,
-    .rm-hero-text,
-    .rm-title,
-    .rm-subtitle,
-    .rm-section > .container > .rm-text,
-    .rm-project-title,
-    .rm-project-place,
-    .rm-project-list,
-    .rm-project-list li { color: #fff !important; }
-}
+        max-width: 23em;                       // <-- size of the map
+        margin: 0 auto;
+        padding: 1.1em;                        // room for the ring
 
-// ---------- Projects: left and right layout ----------
-.rm-projects {
-    > .rm-hero { padding: 3em 0 1em; }
-    .rm-hero-text {
-        margin: 0.8em 0 0;
-        font-size: 0.85em;
-        letter-spacing: 0.25em;
-        text-transform: uppercase;
-        opacity: 0.8;
+        &.rm-ready { opacity: 0; scale: 0.4; }
+        &.rm-ready.rm-go { opacity: 1; scale: 1; }
+        text { fill: $rm-blue; font-size: 19px; paint-order: stroke; stroke: #fff; stroke-width: 6px; }
+    }
+    .rm-map-window {
+        overflow: hidden;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1.2em 2.5em rgba(18, 41, 107, 0.2);
+        isolation: isolate;
+
+        svg { display: block; width: 100%; aspect-ratio: 1; }
+    }
+    .rm-ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+
+        path { fill: none; stroke-width: 2.6; stroke-linecap: round; }
+        .rm-ring-dark { stroke: $rm-blue; }
+        .rm-ring-blue { stroke: $rm-main; }
+    }
+    .rm-road { fill: none; stroke: #b7c8ec; stroke-width: 3; stroke-linecap: round; }
+    .rm-road-mid { stroke: #7f9fdd; stroke-width: 6; }
+    .rm-road-main { stroke: #2f62c4; stroke-width: 11; }
+    .rm-car { fill: #fff; stroke: $rm-blue; stroke-width: 4; opacity: 0; transition: opacity 0.8s ease; }
+    .rm-pin {
+        opacity: 0;
+        path { fill: $rm-blue; stroke: #fff; stroke-width: 3; }
+        circle { fill: #fff; }
+    }
+    .rm-pulse { fill: none; stroke: $rm-blue; stroke-width: 3; transform-origin: 520px 490px; opacity: 0; }
+
+    // roads are drawn, cars drive, the pin drops, then a soft ring
+    .rm-map.rm-go {
+        .rm-ring path { stroke-dasharray: 1; animation: rm-draw 1.6s ease 0.4s both; }
+        .rm-road { stroke-dasharray: 1; animation: rm-draw 1.8s ease both; }
+        .rm-car { opacity: 1; transition-delay: 1.8s; }
+        .rm-pin { animation: rm-drop 1.3s cubic-bezier(0.3, 1.35, 0.5, 1) 1.2s both; }
+        .rm-map-window svg { animation: rm-zoom-out 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        .rm-pulse { animation: rm-ring 2s ease-out 2.3s infinite; }
+        .rm-pulse-2 { animation-delay: 3.3s; }
     }
 
-    // big numbers under the title
-    .rm-totals {
-        display: flex;
-        justify-content: center;
-        gap: 4em;
+    // under the map: address and link
+    .rm-story-here {
         margin-top: 2em;
 
-        strong { display: block; font-size: 3em; font-weight: 300; line-height: 1; color: $rm-accent; }
-        small { font-size: 0.75em; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; }
+        p, .rm-direct {
+            opacity: 0;
+            transition: opacity 0.6s ease, translate 0.8s cubic-bezier(0.3, 1.4, 0.5, 1);
+        }
+        p { color: #555; font-size: 0.95em; translate: -6em 0; }
+        .rm-direct {
+            display: inline-block;
+            translate: 0 2em;
+            color: $rm-blue;
+            text-decoration: underline;
+            text-underline-offset: 0.35em;
+            &::after { content: " \2192"; }
+            &:hover { color: $rm-main; }
+        }
+        &.rm-go {
+            p { opacity: 1; translate: 0 0; transition-delay: 0.3s; }
+            .rm-direct { opacity: 1; translate: 0 0; transition-delay: 0.6s; }
+        }
     }
+}
+@keyframes rm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rm-drop { from { opacity: 0; translate: 0 -420px; } 25% { opacity: 1; } to { opacity: 1; translate: 0 0; } }
+@keyframes rm-zoom-out { from { scale: 1.7; } to { scale: 1; } }
+@keyframes rm-ring { from { opacity: 0.8; scale: 1; } to { opacity: 0; scale: 4; } }
+
+// the very end
+#wrapwrap .rm-home .rm-together {
+    padding: 3em 1em 4em;
+    text-align: center;
+
+    h2 { color: $rm-accent; font-weight: 400; font-size: clamp(1.8em, 6vh, 3.4em); }
+    a {
+        display: inline-block;
+        color: $rm-dark;
+        font-size: 1.2em;
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+        &:hover { color: $rm-accent; }
+    }
+    &.rm-ready { opacity: 0; translate: 0 2em; transition: opacity 0.9s ease, translate 1s ease; }
+    &.rm-ready.rm-go { opacity: 1; translate: 0 0; }
+}
+
+// "More projects" and "More certificates"
+.rm-projects,
+.rm-certifications {
+    .rm-more {
+        text-align: center;
+
+        > summary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8em;
+            padding: 0.8em 2em;
+            border: 0.06em solid #c9cede;
+            border-radius: 3em;
+            color: $rm-blue;
+            font-size: 1.15em;
+            list-style: none;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease;
+
+            &::-webkit-details-marker { display: none; }
+            &::after { content: "+"; font-size: 1.3em; line-height: 1; }
+            &:hover { background: $rm-blue; color: #fff; }
+            small { opacity: 0.7; }
+        }
+        &[open] > summary { margin-bottom: 2em; }
+        &[open] > summary::after { content: "\2212"; }
+        &[open] > :not(summary) { animation: rm-soft 0.6s ease both; }
+    }
+}
+// ================= Residential and Commercial =================
+.rm-projects {
+    background: #fff;
 
     > .rm-list {
-        padding: 3em 0;
+        padding: 4em 0 1em;
         overflow: hidden;
         > .container { max-width: 66em; }
-        .rm-title { margin: 0 auto 2em; font-weight: 300; }
+        .rm-title { margin: 0 auto 2em; font-weight: 300; color: $rm-blue; }
     }
 
     // one project: picture on one side, words on the other
@@ -535,7 +902,6 @@ header.rm-past .rm-waves { opacity: 0; }
         gap: 3.5em;
         margin-bottom: 5em;
 
-        // every second project is the other way round
         &:nth-of-type(even) {
             .rm-item-media { order: 2; }
             .rm-item-text { text-align: right; }
@@ -546,141 +912,40 @@ header.rm-past .rm-waves { opacity: 0; }
     .rm-item-media {
         overflow: hidden;
         border-radius: 0.4em;
-        box-shadow: 0 1.5em 3em rgba(0, 0, 0, 0.35);
+        box-shadow: 0 1.5em 3em rgba($rm-blue, 0.18);
 
-        img {
-            display: block;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            transition: transform 1.2s ease;
-        }
+        img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 1.2s ease; }
         &:hover img { transform: scale(1.06); }
     }
-    // no photo: a large thin number
-    .rm-item-number {
-        box-shadow: none;
-        text-align: center;
-        font-size: 9em;
-        font-weight: 300;
-        line-height: 1;
-        color: rgba(255, 255, 255, 0.18);
-    }
-    .rm-item-text { height: auto; }
     .rm-state {
         display: inline-flex;
-        color: #fff;
         align-items: center;
         gap: 0.6em;
+        color: #555;
         font-size: 0.75em;
         letter-spacing: 0.2em;
         text-transform: uppercase;
 
         &::before { content: ""; width: 0.6em; height: 0.6em; border-radius: 50%; }
     }
-    .rm-state-done::before { background: #6fcf73; }
+    .rm-state-done::before { background: #2e7d32; }
     .rm-state-progress::before { background: $rm-accent; }
-    .rm-project-title { margin-top: 0.5em; font-size: 1.8em; font-weight: 300; }
+    .rm-project-title { margin-top: 0.5em; color: $rm-blue; font-size: 1.8em; font-weight: 300; }
     .rm-project-place {
         margin: 0.8em 0;
+        color: #6b7080;
         font-size: 0.8em;
         letter-spacing: 0.15em;
         text-transform: uppercase;
-        opacity: 0.7;
     }
     .rm-project-list {
         list-style: none;
         padding: 0;
         margin: 0;
+        color: #444;
 
-        li { padding: 0.45em 0; border-bottom: 0.06em solid rgba(255, 255, 255, 0.15); }
+        li { padding: 0.45em 0; border-bottom: 0.06em solid #dde0e8; }
     }
-
-    // phones: picture on top, words under it
-    @media (max-width: 48em) {
-        .rm-totals { gap: 2em; }
-        .rm-item {
-            grid-template-columns: 1fr;
-            gap: 1.2em;
-            margin-bottom: 3.5em;
-
-            &:nth-of-type(even) {
-                .rm-item-media { order: 0; }
-                .rm-item-text { text-align: left; }
-                .rm-project-title { margin-left: 0; }
-                .rm-state { flex-direction: row; }
-            }
-        }
-        .rm-item-number { display: none; }
-    }
-}
-
-// ---------- Projects page menu and footer: plain blue ----------
-$rm-blue: #12296b;                          // <-- change the blue here
-$rm-menu-opacity: 0.55;                     // <-- 0 = see through, 1 = solid
-
-#wrapwrap:has(#wrap:is(.rm-projects, .rm-infra, .rm-gallery)) > header {
-    position: absolute !important;           // lies over the picture, scrolls away with the page
-    top: 0; left: 0; right: 0;
-    background: rgba($rm-blue, $rm-menu-opacity) !important;
-
-    &::before,
-    .rm-waves { display: none !important; }  // no fade, no waves
-
-    .navbar a:not(.dropdown-item),
-    .navbar .nav-link { color: #fff !important; }
-    .navbar .top_menu .nav-link.active { color: $rm-accent !important; }
-}
-
-#wrapwrap:has(#wrap:is(.rm-projects, .rm-infra, .rm-gallery)) > footer {
-    border: 0 !important;
-
-    &,
-    #footer,
-    #footer section { background: $rm-blue !important; }
-}
-
-// ---------- Same menu size on every page ----------
-$rm-menu-height: 0.3em;                     // space above and below (menu thickness)
-$rm-logo-size: 1.7em;                       // logo height
-
-#wrapwrap > header {
-    .navbar {
-        padding-top: $rm-menu-height !important;
-        padding-bottom: $rm-menu-height !important;
-    }
-    .navbar-brand.logo img {
-        height: $rm-logo-size !important;
-        width: $rm-logo-size * 5.19 !important;
-    }
-}
-
-// ---------- page titles not bold ----------
-.rm-projects .rm-hero-title { font-weight: 300 !important; }
-
-// ---------- Home: service cards and project pictures ----------
-.rm-service-img {
-    display: block;
-    width: 100%;
-    height: 12em;
-    object-fit: cover;
-    border-radius: 0.75em;
-    transition: transform 0.4s ease;
-}
-a:hover > .rm-service-img { transform: translateY(-0.3em); }
-.rm-home .rm-service {
-    height: 100%;
-    text-align: center;
-
-    .rm-subtitle { margin: 1em auto 0.5em; font-size: 1.25em; }
-    .rm-text { font-size: 1.05em; line-height: 1.7; }
-}
-
-// ---------- Projects with no photo: clickable grid ----------
-.rm-projects .rm-more {
-    text-align: center;
-
-    .rm-more-title { color: #fff; font-size: 1.4em; font-weight: 300; margin-bottom: 1em; }
 
     .rm-filters {
         display: flex;
@@ -693,110 +958,305 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
         span {
             display: block;
             padding: 0.4em 1.4em;
-            border: 0.06em solid rgba(255, 255, 255, 0.4);
+            border: 0.06em solid #c9cede;
             border-radius: 2em;
-            color: #fff;
+            color: $rm-blue;
             cursor: pointer;
-            transition: background 0.3s ease, border-color 0.3s ease;
         }
-        input:checked + span { background: $rm-accent; border-color: $rm-accent; color: #fff; }
-        input:focus-visible + span { outline: 0.15em solid #fff; }
+        input:checked + span { background: $rm-blue; border-color: $rm-blue; color: #fff; }
+        input:focus-visible + span { outline: 0.15em solid $rm-accent; }
     }
-    // the filter buttons hide the other projects
-    &:has(input[value="done"]:checked) .rm-tile-progress,
-    &:has(input[value="progress"]:checked) .rm-tile-done { display: none; }
+    .rm-more:has(input[value="done"]:checked) .rm-tile-progress,
+    .rm-more:has(input[value="progress"]:checked) .rm-tile-done { display: none; }
 
     .rm-tiles {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        align-items: start;
-        gap: 1.2em;
+        max-width: 46em;
+        margin: 0 auto;
+        border-top: 0.06em solid #dde0e8;
         text-align: left;
     }
     .rm-tile {
-        padding: 1.2em 1.3em;
-        border: 0.06em solid rgba(255, 255, 255, 0.15);
-        border-radius: 0.5em;
-        background: rgba(0, 0, 0, 0.3);
-        color: #fff;
-        transition: border-color 0.3s ease;
+        padding: 0.9em 0.5em;
+        border-bottom: 0.06em solid #dde0e8;
 
-        &:hover, &[open] { border-color: $rm-accent; }
+        &:hover, &[open] { background: #f6f7f9; }
 
-        summary { display: block; position: relative; list-style: none; cursor: pointer; padding-right: 1.5em; }
+        summary {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.2em 1em;
+            position: relative;
+            padding: 0 2em 0 0.5em;
+            list-style: none;
+            cursor: pointer;
+        }
         summary::-webkit-details-marker { display: none; }
         summary::after {
             content: "+";
             position: absolute;
-            top: 0;
-            right: 0;
+            top: 50%;
+            right: 0.3em;
+            translate: 0 -50%;
             font-size: 1.4em;
-            color: $rm-accent-text;
+            color: $rm-blue;
         }
         &[open] summary::after { content: "\2212"; }
-
-        ul { list-style: none; padding: 0; margin: 1em 0 0; }
-        li { padding: 0.45em 0; border-top: 0.06em solid rgba(255, 255, 255, 0.15); }
+        ul { list-style: none; padding: 0 0.6em; margin: 1em 0 0; color: #444; }
+        li { padding: 0.45em 0; border-top: 0.06em solid #dde0e8; }
     }
-    .rm-tile-name { display: block; margin-top: 0.6em; font-size: 1.2em; }
-    .rm-tile-place {
-        display: block;
-        margin-top: 0.3em;
-        font-size: 0.75em;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        opacity: 0.7;
-    }
+    .rm-tile-name { order: 1; font-size: 1.1em; color: $rm-blue; }
+    .rm-tile-place { order: 2; font-size: 0.75em; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7080; }
+    .rm-tile summary .rm-state { order: 3; margin-left: auto; }
 
-    @media (max-width: 62em) { .rm-tiles { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 40em) { .rm-tiles { grid-template-columns: 1fr; } }
+    @media (max-width: 48em) {           // phones: picture on top, words under it
+        .rm-item {
+            grid-template-columns: 1fr;
+            gap: 1.2em;
+            margin-bottom: 3.5em;
+
+            &:nth-of-type(even) {
+                .rm-item-media { order: 0; }
+                .rm-item-text { text-align: left; }
+                .rm-project-title { margin-left: 0; }
+                .rm-state { flex-direction: row; }
+            }
+        }
+        .rm-tile summary .rm-state { width: 100%; margin: 0.3em 0 0; }
+    }
 }
+@keyframes rm-soft { from { opacity: 0; translate: 0 0.6em; } to { opacity: 1; translate: 0 0; } }
 
-// ---------- Infrastructure page: banner ----------
+// ================= Infrastructure =================
 .rm-infra {
-    // full screen picture banner, like the home page
-    > .rm-hero {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        min-height: calc(100vh - 3.25em);
-        background:
-            linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
-            url("/rimaleen/static/src/img/gallery-highway-road.jpg") center / cover no-repeat;
-        box-shadow: inset 0 0 8.75em 2.5em rgba(0, 0, 0, 0.6);
+    background: #fff;
+
+    > .rm-section { padding: 5em 0; background: #fff; }
+    > .rm-section.rm-grey { background: #f6f7f9; }
+    > .rm-section .rm-title { margin-left: auto; margin-right: auto; margin-bottom: 2em; color: $rm-blue; }
+
+    h3 { color: $rm-blue; font-weight: 400; margin: 0 0 0.3em; }
+    .rm-place { margin: 0; color: #6b7080; font-size: 0.75em; letter-spacing: 0.16em; text-transform: uppercase; }
+    .rm-scope { list-style: none; padding: 0; margin: 0; color: #444; font-weight: 300; line-height: 1.9; }
+    .rm-state {
+        font-size: 0.72em;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #555;
+        white-space: nowrap;
+
+        &::before {
+            content: "";
+            display: inline-block;
+            width: 0.6em;
+            height: 0.6em;
+            margin-right: 0.6em;
+            border-radius: 50%;
+        }
     }
-    .rm-hero-title { font-weight: 300 !important; }
-    .rm-totals {
+    .rm-state-done::before { background: #2e7d32; }
+    .rm-state-progress::before { background: $rm-accent; }
+
+    .rm-feature {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        align-items: center;
+        gap: 3.5em;
+
+        img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0.3em; }
+        h3 { font-size: 2em; font-weight: 300; margin-top: 0.6em; }
+        .rm-scope { margin-top: 1.4em; padding-top: 1.2em; border-top: 0.06em solid #dde0e8; }
+    }
+    .rm-filters {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 1.5em 4em;
-        margin-top: 2em;
-        color: #fff;
+        gap: 0.6em;
+        margin-bottom: 2.5em;
 
-        strong { display: block; font-size: 3em; font-weight: 300; line-height: 1; color: $rm-accent; }
-        small { font-size: 0.75em; letter-spacing: 0.2em; text-transform: uppercase; }
+        input { position: absolute; opacity: 0; }
+        span {
+            display: block;
+            padding: 0.45em 1.5em;
+            border: 0.06em solid #c9cede;
+            border-radius: 0.2em;
+            color: $rm-blue;
+            cursor: pointer;
+        }
+        input:checked + span { background: $rm-blue; border-color: $rm-blue; color: #fff; }
+        input:focus-visible + span { outline: 0.15em solid $rm-accent; }
+    }
+    .rm-section:has(input[value="done"]:checked) .rm-is-progress { display: none; }
+    .rm-section:has(input[value="progress"]:checked) .rm-is-done { display: none; }
+
+    .rm-rows { border-bottom: 0.06em solid #dde0e8; }
+    .rm-row {
+        display: grid;
+        grid-template-columns: 7em 1.3fr 1.5fr 9em;
+        gap: 2em;
+        align-items: start;
+        padding: 2em 0.5em;
+        border-top: 0.06em solid #dde0e8;
+
+        h3 { font-size: 1.25em; }
+        .rm-state { justify-self: end; }
+    }
+    .rm-figure {
+        color: $rm-blue;
+        font-size: 2.6em;
+        font-weight: 300;
+        line-height: 1;
+
+        small { margin-left: 0.2em; font-size: 0.4em; color: #6b7080; }
+    }
+
+    @media (max-width: 62em) {
+        .rm-feature { grid-template-columns: 1fr; gap: 1.5em; }
+        .rm-row {
+            grid-template-columns: 1fr;
+            gap: 0.8em;
+
+            .rm-state { justify-self: start; order: -1; }
+            .rm-figure:empty { display: none; }
+        }
     }
 }
 
-// room for the see-through menu above the title
-.rm-page.rm-projects > .rm-hero { padding-top: 7em !important; }
+// Infrastructure: the road jobs are stops along a road, with a truck that drives as you scroll
+.rm-infra {
+    .rm-section { overflow-x: clip; }
+    .rm-feature img { animation: rm-drift 14s ease-in-out infinite alternate; }
 
-// ---------- Gallery page ----------
+    .rm-route { position: relative; padding: 1em 0 3em; }
+    .rm-route::before {                                   // the road
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(50% - 1.1em);
+        width: 2.2em;
+        border-radius: 1.1em;
+        background: linear-gradient(#fff 55%, transparent 0) center top / 0.2em 1.6em repeat-y, #3a4256;
+    }
+    .rm-truck {
+        position: absolute;
+        z-index: 1;
+        left: calc(50% - 0.9em);
+        top: calc(var(--rm-drive, 0) * (100% - 3.2em));
+        width: 1.8em;
+        transition: top 0.25s linear;
+        filter: drop-shadow(0 0.2em 0.2em rgba(0, 0, 0, 0.35));
+    }
+    .rm-route .rm-rows { border: 0; }
+    .rm-route .rm-row {
+        position: relative;
+        display: block;
+        width: calc(50% - 3.5em);
+        padding: 1.2em 0;
+        border: 0;
+        text-align: right;
+        transition: opacity 0.8s ease, translate 0.8s ease;
+
+        &:nth-child(even) { margin-left: auto; text-align: left; }
+        &:nth-child(odd):not(.rm-visible) { translate: -3em 0; }
+        &:nth-child(even):not(.rm-visible) { translate: 3em 0; }
+
+        // the stop on the road: green when completed, pulsing while in progress
+        &::after {
+            content: "";
+            position: absolute;
+            top: 2em;
+            right: -4em;
+            width: 1em;
+            height: 1em;
+            border: 0.2em solid #fff;
+            border-radius: 50%;
+            background: #2e7d32;
+        }
+        &:nth-child(even)::after { right: auto; left: -4em; }
+        &.rm-is-progress::after { background: $rm-main; animation: rm-pulse 1.8s ease-out infinite; }
+    }
+    .rm-figure { font-size: 3.4em; }
+    .rm-figure:empty { display: none; }
+    .rm-route .rm-scope li { display: inline; }
+    .rm-route .rm-scope li + li::before { content: " \00b7  "; }
+    .rm-route .rm-state { display: inline-block; margin-top: 0.4em; }
+
+    // industrial sites: name, size, and one gliding line of what is inside
+    .rm-sites .rm-row {
+        grid-template-columns: 9em 1fr auto;
+        row-gap: 0.6em;
+    }
+    .rm-sites .rm-figure { grid-row: span 2; }
+    .rm-sites .rm-figure small { display: block; margin: 0.4em 0 0; }
+    .rm-sites .rm-main-col { grid-column: 2; }
+    .rm-sites .rm-state { grid-column: 3; grid-row: 1; }
+    .rm-ticker {
+        grid-column: 2 / -1;
+        min-width: 0;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+
+        .rm-scope { display: flex; width: max-content; animation: rm-glide 40s linear infinite; }
+        li { white-space: nowrap; }
+        li::after { content: "\2022"; margin: 0 1.2em; color: $rm-main; }
+        &:hover .rm-scope { animation-play-state: paused; }
+    }
+
+    @media (max-width: 62em) {
+        .rm-route::before { left: 0; width: 1.4em; }
+        .rm-truck { left: 0.1em; width: 1.2em; }
+        .rm-route .rm-row,
+        .rm-route .rm-row:nth-child(even) {
+            width: auto;
+            margin-left: 3em;
+            text-align: left;
+
+            &::after { right: auto; left: -2.8em; }
+            &:not(.rm-visible) { translate: 2em 0; }
+        }
+        .rm-sites .rm-row { grid-template-columns: 1fr; }
+        .rm-sites .rm-figure,
+        .rm-sites .rm-main-col,
+        .rm-sites .rm-state,
+        .rm-ticker { grid-column: 1; grid-row: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .rm-feature img, .rm-route .rm-row::after { animation: none; }
+        .rm-ticker .rm-scope { flex-wrap: wrap; width: auto; animation: none; }
+        .rm-ticker li[aria-hidden] { display: none; }
+    }
+}
+@keyframes rm-drift { from { scale: 1; } to { scale: 1.06; } }
+@keyframes rm-pulse { from { box-shadow: 0 0 0 0 rgba(21, 101, 176, 0.6); } to { box-shadow: 0 0 0 1em rgba(21, 101, 176, 0); } }
+@keyframes rm-glide { to { translate: -50% 0; } }
+
+// ================= Sign in: a blue button =================
+#wrapwrap .oe_website_login_container .btn-primary {
+    border-color: $rm-main;
+    background: $rm-main;
+    color: #fff;
+
+    &:hover,
+    &:focus,
+    &:active { border-color: $rm-blue; background: $rm-blue; color: #fff; }
+}
+
+// ================= A light blue coat over the white parts =================
+// change 0.08 to make it stronger or weaker
+$rm-coat: rgba(21, 101, 176, 0.08);
+#wrapwrap > main { background-image: linear-gradient($rm-coat, $rm-coat); }
+#wrapwrap #wrap.rm-page:not(.rm-contact) {
+    &,
+    .rm-section:not(.rm-grey):not(.rm-finale):not(.rm-shots-section) { background-color: transparent; }
+    .rm-gallery, &.rm-gallery { background: transparent; }
+    .rm-grey { background-color: rgba(21, 101, 176, 0.04); }
+}
+
+// ================= Gallery =================
 .rm-gallery {
     background: #fff;
-
-    > .rm-hero {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        min-height: calc(100vh - 3.25em);
-        background:
-            linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
-            url("/rimaleen/static/src/img/gallery-culvert-pour.jpg") center / cover no-repeat;
-        box-shadow: inset 0 0 8.75em 2.5em rgba(0, 0, 0, 0.6);
-    }
-    .rm-hero-title { font-weight: 300 !important; }
 
     .rm-help {
         margin: 0 auto 3em;
@@ -804,15 +1264,22 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
         text-align: left;
         color: #555;
 
-        strong { color: #12296b; font-weight: 600; }
+        strong { color: $rm-blue; font-weight: 600; }
     }
     .rm-group { margin-bottom: 4em; }
     .rm-group:last-child { margin-bottom: 0; }
-    .rm-shots-section { padding-bottom: 3em !important; }
-    .rm-group .rm-title { margin-left: 8%; margin-right: auto; margin-bottom: 1.2em; color: #12296b; }
+    .rm-group .rm-title { margin-left: 8%; margin-right: auto; margin-bottom: 1.2em; color: $rm-blue; }
+    .rm-shots-section { padding-left: 0; padding-right: 0; padding-bottom: 3em !important; overflow-x: clip; }
 
-    // sideways slider: one large photo in the middle, the next ones peeking in
-    .rm-shots-section { padding-left: 0; padding-right: 0; }
+    // sliders glide in softly
+    .rm-slider.rm-wait {
+        opacity: 0;
+        translate: 5em 0;
+        transition: opacity 1.2s ease, translate 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .rm-slider.rm-wait.rm-in { opacity: 1; translate: 0 0; }
+
+    // sideways slider: one large photo, the next ones peeking in
     .rm-shots {
         position: relative;
         display: flex;
@@ -835,7 +1302,7 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
         &.rm-current { opacity: 1; }
         figcaption { transition: opacity 0.4s ease; }
         .rm-jump & , .rm-jump & figcaption { transition: none; }
-        &:not(.rm-current) figcaption { opacity: 0; }   // only the centre photo shows its text
+        &:not(.rm-current) figcaption { opacity: 0; }
         a { display: block; overflow: hidden; border-radius: 0.4em; cursor: pointer; user-select: none; touch-action: manipulation; }
         img { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 65vh; object-fit: cover; transition: scale 1.2s ease; }
         a:hover img { scale: 1.04; }
@@ -845,8 +1312,8 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
             margin: 1.4em 0 0;
             text-align: left;
 
-            small { color: $rm-accent-text; letter-spacing: 0.25em; text-transform: uppercase; }
-            h3 { color: #12296b; font-size: 1.8em; font-weight: 300; margin: 0.4em 0; }
+            small { color: $rm-accent; letter-spacing: 0.25em; text-transform: uppercase; }
+            h3 { color: $rm-blue; font-size: 1.8em; font-weight: 300; margin: 0.4em 0; }
             p { color: #555; font-weight: 300; line-height: 1.8; }
         }
     }
@@ -857,7 +1324,7 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
         gap: 1.2em;
         margin: 1em 0 0;
         padding-left: 8%;
-        color: #12296b;
+        color: $rm-blue;
 
         button {
             width: 2.8em;
@@ -865,19 +1332,66 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
             border: 0.06em solid #c9cede;
             border-radius: 50%;
             background: transparent;
-            color: #12296b;
+            color: $rm-blue;
             font-size: 1.1em;
             cursor: pointer;
             transition: background 0.3s ease, color 0.3s ease;
 
-            &:hover { background: #12296b; color: #fff; }
+            &:hover { background: $rm-blue; color: #fff; }
         }
         span { min-width: 5em; text-align: center; letter-spacing: 0.15em; }
+    }
+    // facts and small photos, in the space beside the words
+    .rm-slider { position: relative; }
+    .rm-side {
+        position: absolute;
+        top: calc(var(--rm-photo, 20em) + 1.4em);
+        left: 54%;
+        right: 8%;
+        text-align: left;
+        animation: rm-soft 0.6s ease both;
+
+        dl {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.9em 2em;
+            margin: 0;
+
+            div { border-top: 0.06em solid #dde0e8; padding-top: 0.5em; animation: rm-soft 0.5s ease both; }
+            dt { color: $rm-accent; font-size: 0.75em; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; }
+            dd { margin: 0.2em 0 0; color: $rm-blue; font-size: 1.15em; }
+        }
+    }
+    .rm-thumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6em;
+        margin-top: 1.4em;
+
+        button {
+            width: 5em;
+            height: 3.8em;
+            padding: 0;
+            overflow: hidden;
+            border: 0.15em solid transparent;
+            border-radius: 0.4em;
+            background: none;
+            opacity: 0.55;
+            cursor: pointer;
+            transition: opacity 0.3s ease, border-color 0.3s ease, translate 0.3s ease;
+
+            &:hover { opacity: 1; translate: 0 -0.2em; }
+            &.rm-on { opacity: 1; border-color: $rm-main; }
+        }
+        img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    }
+    @media (max-width: 62em) {          // small screens: under the arrows
+        .rm-side { position: static; margin: 1.5em 6% 0; }
     }
     @media (max-width: 48em) {
         .rm-shots { padding: 0 16% 1em 6%; scroll-padding-left: 6%; gap: 1em; }
         .rm-controls { padding-left: 6%; }
-            }
+    }
 }
 
 // large photo
@@ -911,127 +1425,399 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
     .rm-viewer-next { right: 0; top: 50%; }
 }
 
-// ---------- Gallery page: sliders glide in softly ----------
-.rm-gallery {
-    .rm-shots-section { overflow-x: clip; }
+// ================= Certifications and Contact =================
+.rm-logo { display: block; max-width: 19em; margin: 0 auto; border-radius: 0.9em; }
+.rm-contact-line { font-size: 1.1em; }
 
-    .rm-slider.rm-wait {
-        opacity: 0;
-        translate: 5em 0;
-        transition: opacity 1.2s ease, translate 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+// Contact page: a blue and white photo collage, kept still, under a coat of blue
+#wrapwrap:has(#wrap.rm-contact) {
+    position: relative;
+    z-index: 0;
+
+    &::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(rgba(8, 26, 88, 0.8), rgba(8, 26, 88, 0.8)),     // <-- the blue coat: 0 = clear, 1 = solid
+            url("/rimaleen/static/src/img/blue-contact.jpg?v=2") center / cover no-repeat;
     }
-    .rm-slider.rm-wait.rm-in { opacity: 1; translate: 0 0; }
+    > main, #wrap { background: transparent; }
+}
+.rm-contact-top {
+    min-height: 100vh;
+    padding: 8em 0 4em;
+    color: #fff;
+
+    .rm-hero-title { font-weight: 300; text-align: center; }
+    .rm-hero-title::after { background: #fff !important; }     // white line, like the other banners
+    .rm-hero-text { margin-bottom: 3.5em; text-align: center; font-size: 0.85em; letter-spacing: 0.25em; text-transform: uppercase; }
+    h2 { color: #fff; font-size: 1.4em; font-weight: 300; }
+}
+// the words and the form sit straight on the picture, with a thin line between them
+.rm-contact-info {
+    height: 100%;
+    padding-right: 2em;
+    border-right: 1px solid rgba(255, 255, 255, 0.45);
+
+    h2 { margin-top: 1.4em; }
+    p { margin-bottom: 0.5em; }
+}
+.rm-contact-form {
+    padding-left: 2em;
+
+    h2 { margin-bottom: 1em; }
+    label { margin-bottom: 0.1em; }
+    .form-control {
+        padding-left: 0;
+        border: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 0;
+        background: transparent;
+        color: #fff;
+        box-shadow: none;
+
+        &:focus { border-bottom-color: #fff; box-shadow: 0 1px 0 #fff; }
+        &:-webkit-autofill { -webkit-text-fill-color: #fff; transition: background-color 9999s; }
+    }
+    .rm-btn {
+        display: inline-block;
+        margin-top: 0.8em;
+        border: 1px solid #fff;
+        background: #fff;
+        color: $rm-blue;
+
+        &:hover { background: transparent; color: #fff; }
+    }
+}
+// white words, over the dark text used on the other pages
+#wrapwrap #wrap.rm-contact .rm-contact-top {
+    p, label, a:not(.rm-btn), h2 { color: #fff; }
+}
+@media (max-width: 991.98px) {         // one column: the line goes across
+    .rm-contact-info {
+        height: auto;
+        padding: 0 0 2em;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    .rm-contact-form { padding: 0.5em 0 0; }
 }
 
-// ---------- Infrastructure page: clean project list ----------
-.rm-infra {
-    background: #fff;
+// ================= Thick dark text on all pages, like the home page =================
+#wrapwrap #wrap.rm-page {
+    .rm-section .rm-text,
+    .rm-card-text,
+    .rm-project-list,
+    .rm-scope,
+    .rm-tile ul,
+    .rm-shot figcaption p,
+    .rm-help,
+    .rm-contact-line { font-size: 1.3em; font-weight: 400; color: #141a2b; }     // <-- size and colour
+    .rm-project-list,
+    .rm-scope,
+    .rm-tile ul { font-size: 1.12em; }
+    .rm-service .rm-text { font-size: 1.18em; }
+    // small grey words: darker too
+    .rm-project-place,
+    .rm-place,
+    .rm-tile-place,
+    .rm-state { font-weight: 600; color: #2b3247; }
+}
 
-    > .rm-section { padding: 5em 0; background: #fff; }
-    > .rm-section.rm-grey { background: #f6f7f9; }
-    > .rm-section .rm-title { margin-left: auto; margin-right: auto; margin-bottom: 2em; color: #12296b; }
+// ================= A blue mouse arrow everywhere (typing boxes keep the text cursor) =================
+body,
+#wrapwrap,
+.rm-viewer {
+    cursor: url("/rimaleen/static/src/img/cursor-arrow.svg?v=2") 4 3, auto;
+}
 
-    h3 { color: #12296b; font-weight: 400; margin: 0 0 0.3em; }
-    .rm-place { margin: 0; color: #6b7080; font-size: 0.75em; letter-spacing: 0.16em; text-transform: uppercase; }
-    .rm-scope { list-style: none; padding: 0; margin: 0; color: #444; font-weight: 300; line-height: 1.9; }
-    .rm-state {
-        font-size: 0.72em;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: #555;
-        white-space: nowrap;
+// ================= A blue hand on things you can click =================
+#wrapwrap a,
+#wrapwrap button,
+#wrapwrap summary,
+#wrapwrap label,
+#wrapwrap .rm-shot a,
+.rm-viewer button {
+    cursor: url("/rimaleen/static/src/img/cursor-hand.svg?v=2") 11 4, pointer !important;
+}
 
-        &::before {
-            content: "";
-            display: inline-block;
-            width: 0.6em;
-            height: 0.6em;
-            margin-right: 0.6em;
-            border-radius: 50%;
-        }
+// ================= Our Team =================
+.rm-people {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3em 2em;
+    margin-top: 2.5em;
+}
+.rm-person {
+    width: 18em;
+    max-width: 100%;
+    text-align: center;
+
+    img {                                       // the whole photo, nothing cut off
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 0.6em;
+        box-shadow: 0 1em 2em rgba($rm-blue, 0.15);
+        transition: transform 0.4s ease;
     }
-    .rm-state-done::before { background: #2e7d32; }
-    .rm-state-progress::before { background: $rm-accent; }
+    &:hover img { transform: translateY(-0.4em); }
+    h3 { margin: 1em 0 0.2em; color: $rm-blue; font-size: 1.3em; font-weight: 600; }
+    p { margin: 0; color: #141a2b; }
+}
+.rm-handles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8em 2.5em;
+    max-width: 50em;
+    margin: 1.5em auto 0;
+    padding: 0;
+    list-style: none;
 
-    // the main project: picture and details side by side
-    .rm-feature {
-        display: grid;
-        grid-template-columns: 1.4fr 1fr;
-        align-items: center;
-        gap: 3.5em;
+    li { padding: 0.5em 0; border-bottom: 0.15em solid $rm-main; color: #141a2b; font-size: 1.2em; }
+}
 
-        img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0.3em; }
-        h3 { font-size: 2em; font-weight: 300; margin-top: 0.6em; }
-        .rm-scope { margin-top: 1.4em; padding-top: 1.2em; border-top: 0.06em solid #dde0e8; }
+// ---------- Our Team: a bit of fun ----------
+// the people are lowered in by a crane, one after another, swinging a little
+.rm-ourteam .rm-person {
+    position: relative;
+    transform-origin: 50% -8em;
+    transition: filter 0.4s ease, scale 0.4s ease;
+
+    &.rm-visible { animation: rm-crane 1.6s cubic-bezier(0.3, 0.7, 0.4, 1) both; }
+    &:nth-child(2), &:nth-child(2)::before { animation-delay: 0.3s; }
+    &:nth-child(3), &:nth-child(3)::before { animation-delay: 0.6s; }
+    // the cable and hook, pulled away once the card has landed
+    &::before {
+        content: "";
+        position: absolute;
+        bottom: 100%;
+        left: calc(50% - 1em);
+        width: 2em;
+        height: 8em;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 128' fill='none' stroke='%231565b0' stroke-width='2'%3E%3Cpath d='M16 0V104'/%3E%3Cpath d='M16 104c10 4 8 20-2 20-5 0-8-3-8-7'/%3E%3C/svg%3E") center / contain no-repeat;
+        opacity: 0;
+        pointer-events: none;
     }
+    &.rm-visible::before { animation: rm-cable 2.4s ease both; }
+    h3 { margin-top: 0.4em; }
+}
+// spotlight: the others fade to grey
+.rm-ourteam .rm-people:has(.rm-person:hover) .rm-person:not(:hover) { filter: grayscale(1) opacity(0.45); scale: 0.96; }
 
-    // filter buttons
-    .rm-filters {
+// the photo leans towards the mouse
+.rm-ourteam .rm-tilt {
+    perspective: 50em;
+
+    img {
+        transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+        transition: transform 0.3s ease;
+    }
+    .rm-person:hover & img { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.03); }
+}
+// the role drawing: draws itself when the card arrives, and again on hover
+.rm-ourteam .rm-role-icon {
+    display: block;
+    width: 3.6em;
+    margin: 1em auto 0;
+    fill: none;
+    stroke: $rm-main;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    path { stroke-dasharray: 100; stroke-dashoffset: 100; }
+}
+.rm-ourteam .rm-person.rm-visible .rm-role-icon path { animation: rm-pen 1.4s ease 1.2s forwards; }
+.rm-ourteam .rm-person.rm-visible:hover .rm-role-icon path { animation: rm-pen-again 1.2s ease forwards; }
+
+@keyframes rm-crane {
+    0% { translate: 0 -9em; rotate: 7deg; }
+    45% { translate: 0 0.5em; rotate: -4deg; }
+    65% { translate: 0 -0.3em; rotate: 2deg; }
+    82% { translate: 0 0; rotate: -1deg; }
+    100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes rm-cable { 0%, 55% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -6em; } }
+@keyframes rm-pen { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes rm-pen-again { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .rm-ourteam .rm-tilt img { transition: none !important; }
+    .rm-ourteam .rm-person,
+    .rm-ourteam .rm-person::before { animation: none !important; }
+    .rm-ourteam .rm-role-icon path { animation: none !important; stroke-dashoffset: 0; }
+}
+
+// ================= Footer =================
+#wrapwrap > footer {
+    position: relative;
+    z-index: 1;
+    border-top: 0.06em solid #d8d8d8 !important;
+    text-align: center;
+
+    &,
+    #footer,
+    #footer section {
+        background: #0a1440 !important;
+        color: #fff !important;
+    }
+    .o_footer_copyright { display: none; }
+
+    .rm-footer { padding: 0 0 1.5em; }
+    p, span, a { color: #fff !important; }
+    a { text-decoration: none; transition: opacity 0.3s ease; }
+    a:hover { opacity: 0.65; }
+
+    .rm-footer-links {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 0.6em;
-        margin-bottom: 2.5em;
-
-        input { position: absolute; opacity: 0; }
-        span {
-            display: block;
-            padding: 0.45em 1.5em;
-            border: 0.06em solid #c9cede;
-            border-radius: 0.2em;
-            color: #12296b;
-            cursor: pointer;
-        }
-        input:checked + span { background: #12296b; border-color: #12296b; color: #fff; }
-        input:focus-visible + span { outline: 0.15em solid $rm-accent; }
+        gap: 2.5em;
+        padding: 1.2em 0;
+        border-bottom: 0.06em solid rgba(255, 255, 255, 0.2);
+        font-size: 1.1em;               // same letters as the top menu
+        font-weight: 500;
     }
-    .rm-section:has(input[value="done"]:checked) .rm-is-progress { display: none; }
-    .rm-section:has(input[value="progress"]:checked) .rm-is-done { display: none; }
-
-    // one project per row, divided by thin lines
-    .rm-rows { border-bottom: 0.06em solid #dde0e8; }
-    .rm-row {
+    .rm-footer-info {                   // About Company, Construction Office, Business Hours
         display: grid;
-        grid-template-columns: 7em 1.3fr 1.5fr 9em;
-        gap: 2em;
-        align-items: start;
-        padding: 2em 0.5em;
-        border-top: 0.06em solid #dde0e8;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2em 3.5em;
+        margin: 2em 0;
+        font-weight: 300;
+        text-align: left;
 
-        h3 { font-size: 1.25em; }
-        .rm-state { justify-self: end; }
+        p { margin: 0 0 0.5em; }
+        .rm-footer-title {
+            margin: 0 0 0.9em;
+            color: #fff !important;
+            font-size: 1.15em;
+            font-weight: 600;
+        }
+        .rm-footer-hours {
+            display: flex;
+            justify-content: space-between;
+            gap: 1em;
+            max-width: 18em;
+        }
+
+        @media (max-width: 48em) { grid-template-columns: 1fr; }     // phones: one under the other
     }
-    .rm-figure {
-        color: #12296b;
-        font-size: 2.6em;
+    .rm-footer .rm-footer-copy {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8em;
+        margin: 0;
+        font-size: 0.8em;
+        letter-spacing: 0.08em;
+
+        span { opacity: 0.7; }
+        .rm-code7 { height: 2.4em; width: auto; }    // <-- Code7 logo size
+    }
+}
+// banner pages have a plain blue footer
+#wrapwrap:has(#wrap.rm-has-banner) > footer {
+    border: 0 !important;
+
+    &,
+    #footer,
+    #footer section { background: $rm-blue !important; }
+}
+
+// ---------- Certifications: logo cards ----------
+.rm-page .rm-cert {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6em;
+    height: 100%;
+    padding: 1.4em 0.8em;
+    border: 0.06em solid #dde0e8;
+    border-radius: 0.9em;
+    text-align: center;
+    .rm-cert-logo { display: flex; align-items: center; justify-content: center; height: 5.5em; }
+    img { max-width: 100%; max-height: 5.5em; }
+    .rm-cert-name { color: $rm-blue; font-size: 1.2em; font-weight: 600; }
+    .rm-cert-text { color: #2b3247; font-size: 0.95em; }
+}
+// each card slides up in turn; on hover a line draws across the top and the logo lifts
+.rm-certifications .rm-cert {
+    position: relative;
+    overflow: hidden;
+    transition: opacity 0.7s ease calc(var(--i) * 0.12s), translate 0.7s ease calc(var(--i) * 0.12s),
+                transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 0.2em;
+        background: $rm-main;
+        scale: 0 1;
+        transform-origin: left;
+        transition: scale 0.4s ease;
+    }
+    &:hover::before { scale: 1 1; }
+    img { transition: scale 0.4s ease; }
+    &:hover img { scale: 1.08; }
+}
+// Key Factors: the photo opens like a curtain, then the words follow
+.rm-page .rm-factor {
+    margin-bottom: 4em;
+    row-gap: 1.2em;
+
+    .rm-factor-frame,
+    .rm-factor-img { border-radius: 0.9em; }
+    .rm-factor-img {
+        display: block;
+        width: 100%;
+        height: 22em;
+        object-fit: cover;
+    }
+    .rm-factor-frame {
+        overflow: hidden;
+        box-shadow: 0 1.2em 2.5em rgba(18, 41, 107, 0.16);
+        clip-path: inset(0 100% 0 0 round 0.9em);
+        transition: clip-path 1.1s cubic-bezier(0.7, 0, 0.2, 1);
+    }
+    .rm-factor-img { scale: 1.2; transition: scale 1.8s ease; }
+    .rm-factor-words { padding-left: 2.5em; padding-right: 2.5em; }
+    .rm-factor-words > * { opacity: 0; translate: 0 1em; transition: opacity 0.7s ease, translate 0.7s ease; }
+    .rm-factor-num {
+        display: block;
+        color: transparent;
+        -webkit-text-stroke: 0.02em $rm-main;
+        font-size: 4.5em;
         font-weight: 300;
         line-height: 1;
-
-        small { margin-left: 0.2em; font-size: 0.4em; color: #6b7080; }
     }
 
-    @media (max-width: 62em) {
-        .rm-feature { grid-template-columns: 1fr; gap: 1.5em; }
-        .rm-row {
-            grid-template-columns: 1fr;
-            gap: 0.8em;
-
-            .rm-state { justify-self: start; order: -1; }
-            .rm-figure:empty { display: none; }
-        }
+    // the clip opens from the side the photo is on
+    &.flex-md-row-reverse .rm-factor-frame { clip-path: inset(0 0 0 100% round 0.9em); }
+    &.rm-visible {
+        .rm-factor-frame { clip-path: inset(0 0 0 0 round 0.9em); }
+        .rm-factor-img { scale: 1; }
+        .rm-factor-words > * { opacity: 1; translate: 0 0; }
+        .rm-factor-words > :nth-child(1) { transition-delay: 0.4s; }
+        .rm-factor-words > :nth-child(2) { transition-delay: 0.55s; }
+        .rm-factor-words > :nth-child(3) { transition-delay: 0.7s; }
     }
+    .rm-factor-img:hover { scale: 1.06; }
+
+    @media (max-width: 48em) { .rm-factor-words { padding-left: 0.75em; padding-right: 0.75em; } }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rm-certifications .rm-cert,
+    .rm-page .rm-factor * { transition: none !important; }
+    .rm-page .rm-factor .rm-factor-frame { clip-path: none !important; }
+    .rm-page .rm-factor .rm-factor-img { scale: 1; }
+    .rm-page .rm-factor .rm-factor-words > * { opacity: 1; translate: 0 0; }
 }
 
-// ---------- on dark places: a lighter shade of the accent, so it can be seen ----------
-$rm-accent-light: #a9c9d6;                  // <-- write $rm-accent here to use one color only
-
-#wrapwrap > header:not(.rm-past) .navbar .top_menu .nav-link.active,
-#wrapwrap:has(#wrap:is(.rm-projects, .rm-infra, .rm-gallery)) > header .navbar .top_menu .nav-link.active {
-    color: $rm-accent-light !important;
-}
-.rm-page .rm-hero .rm-totals strong { color: $rm-accent-light !important; }
-.rm-page .rm-hero .rm-hero-title::after,
-.rm-carousel .rm-carousel-title::after { background: $rm-accent-light !important; }
-.rm-projects .rm-item .rm-state-progress::before,
-.rm-projects .rm-tile .rm-state-progress::before { background: $rm-accent-light; }
-.rm-projects .rm-title::after { background: $rm-accent-light !important; }

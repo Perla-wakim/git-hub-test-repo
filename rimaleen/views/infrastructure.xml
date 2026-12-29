@@ -2,10 +2,11 @@
 <odoo>
     <template id="infrastructure_template" name="Infrastructure">
         <t t-call="website.layout">
-            <div id="wrap" class="oe_structure rm-page rm-infra">
-            <section class="rm-hero">
+            <div id="wrap" class="oe_structure rm-page rm-has-banner rm-infra">
+            <section class="rm-hero rm-banner">
                 <div class="container">
                     <h1 class="rm-hero-title">Roads &amp; Infrastructure</h1>
+                    <p class="rm-hero-note">Road construction, rehabilitation, drains and culverts, for federal, state and private clients.</p>
                     <div class="rm-totals">
                         <div><strong>6</strong><small>Road projects</small></div>
                         <div><strong>14 km</strong><small>Of road listed</small></div>
@@ -38,41 +39,39 @@
                         <label><input type="radio" name="rm-road-show" value="progress"/><span>In progress</span></label>
                         <label><input type="radio" name="rm-road-show" value="done"/><span>Completed</span></label>
                     </div>
+                    <div class="rm-route">
+                    <svg class="rm-truck" viewBox="0 0 30 52" aria-hidden="true">
+                        <rect x="3" y="2" width="24" height="30" rx="3" fill="#1565b0"/>
+                        <rect x="6" y="5" width="18" height="24" rx="2" fill="#0d3f73"/>
+                        <rect x="5" y="35" width="20" height="15" rx="5" fill="#1565b0"/>
+                        <rect x="8" y="42" width="14" height="4" rx="1" fill="#cfe0ff"/>
+                    </svg>
                     <div class="rm-rows">
                     <article class="rm-row rm-is-done">
-                        <div class="rm-figure">2<small>km</small></div>
+                        <div class="rm-figure"><span class="rm-count">2</span><small>km</small></div>
                         <div class="rm-main-col">
                             <h3>Benue State Government</h3>
                             <p class="rm-place">Entekpa, Otukpo, Benue State</p>
                         </div>
-                        <ul class="rm-scope">
-                            <li>Maintenance of 2 km asphalt stone base road</li>
-                            <li>Reinforced concrete drains</li>
-                        </ul>
+                        <ul class="rm-scope"><li>Asphalt road maintenance</li><li>Concrete drains</li></ul>
                         <span class="rm-state rm-state-done">Completed</span>
                     </article>
                     <article class="rm-row rm-is-done">
-                        <div class="rm-figure">6<small>km</small></div>
+                        <div class="rm-figure"><span class="rm-count">6</span><small>km</small></div>
                         <div class="rm-main-col">
                             <h3>Federal Ministry of Works and Housing</h3>
                             <p class="rm-place">Biase Spur, Boki LGA, Cross River State</p>
                         </div>
-                        <ul class="rm-scope">
-                            <li>6 km surface dressed road</li>
-                            <li>Culverts</li>
-                        </ul>
+                        <ul class="rm-scope"><li>Surface dressed road</li><li>Culverts</li></ul>
                         <span class="rm-state rm-state-done">Completed</span>
                     </article>
                     <article class="rm-row rm-is-progress">
-                        <div class="rm-figure">3<small>km</small></div>
+                        <div class="rm-figure"><span class="rm-count">3</span><small>km</small></div>
                         <div class="rm-main-col">
                             <h3>Cross River Basin Development Authority</h3>
                             <p class="rm-place">Biase Spur, Boki LGA</p>
                         </div>
-                        <ul class="rm-scope">
-                            <li>3 km asphalt stone base road</li>
-                            <li>Reinforced concrete drains</li>
-                        </ul>
+                        <ul class="rm-scope"><li>Asphalt road</li><li>Concrete drains</li></ul>
                         <span class="rm-state rm-state-progress">In progress</span>
                     </article>
                     <article class="rm-row rm-is-progress">
@@ -81,55 +80,49 @@
                             <h3>Federal Medical Centre</h3>
                             <p class="rm-place">Gusau</p>
                         </div>
-                        <ul class="rm-scope">
-                            <li>Access road rehabilitation</li>
-                            <li>Culvert construction</li>
-                        </ul>
+                        <ul class="rm-scope"><li>Access road rehabilitation</li><li>Culvert</li></ul>
                         <span class="rm-state rm-state-progress">In progress</span>
                     </article>
                     <article class="rm-row rm-is-progress">
-                        <div class="rm-figure">3<small>km</small></div>
+                        <div class="rm-figure"><span class="rm-count">3</span><small>km</small></div>
                         <div class="rm-main-col">
                             <h3>Osun State Government</h3>
                             <p class="rm-place">Ejigbo LGA</p>
                         </div>
-                        <ul class="rm-scope">
-                            <li>3 km road</li>
-                        </ul>
+                        <ul class="rm-scope"><li>Road construction</li></ul>
                         <span class="rm-state rm-state-progress">In progress</span>
                     </article>
+                    </div>
                     </div>
                 </div>
             </section>
             <section class="rm-section">
                 <div class="container">
                     <h2 class="rm-title">Industrial and Mixed</h2>
-                    <div class="rm-rows">
+                    <div class="rm-rows rm-sites">
                     <article class="rm-row rm-is-progress">
-                        <div class="rm-figure"><small>01</small></div>
+                        <div class="rm-figure">9<small>hectares</small></div>
                         <div class="rm-main-col">
                             <h3>Country Home</h3>
                             <p class="rm-place">Alu, Kogi State</p>
                         </div>
-                        <ul class="rm-scope">
-                            <li>9 hectares of land</li>
+                        <div class="rm-ticker"><ul class="rm-scope">
                             <li>Main residence and guest chalet</li>
                             <li>1,200-seat auditorium</li>
                             <li>Villas, club house and canteen</li>
                             <li>Aquatic garden, orchard and botanical garden</li>
                             <li>Football pitch and lawn tennis court</li>
                             <li>Gate house, energy centre and parking</li>
-                        </ul>
+                        </ul></div>
                         <span class="rm-state rm-state-progress">In progress</span>
                     </article>
                     <article class="rm-row rm-is-progress">
-                        <div class="rm-figure"><small>02</small></div>
+                        <div class="rm-figure">2<small>hectares</small></div>
                         <div class="rm-main-col">
                             <h3>Ajaokuta Gas Plant</h3>
                             <p class="rm-place">Ajaokuta, Kogi State</p>
                         </div>
-                        <ul class="rm-scope">
-                            <li>2 hectares of land</li>
+                        <div class="rm-ticker"><ul class="rm-scope">
                             <li>Compressed and cartridge natural gas</li>
                             <li>Gas dryer, compressor, dispensers and liquid separator</li>
                             <li>Treated, raw and fire water tanks, reservoir and borehole</li>
@@ -137,18 +130,15 @@
                             <li>Air compressor, air receiver and gas generator</li>
                             <li>Septic tank, soak-away and drains</li>
                             <li>Boundary wall, kerbs, pathways and greenery</li>
-                        </ul>
+                        </ul></div>
                         <span class="rm-state rm-state-progress">In progress</span>
                     </article>
                     <article class="rm-row rm-is-progress">
-                        <div class="rm-figure"><small>03</small></div>
+                        <div class="rm-figure"></div>
                         <div class="rm-main-col">
                             <h3>Geishiri Showroom and Civic Centre</h3>
                             <p class="rm-place">Geishiri, Abuja</p>
                         </div>
-                        <ul class="rm-scope">
-                            <li>Showroom and civic centre</li>
-                        </ul>
                         <span class="rm-state rm-state-progress">In progress</span>
                     </article>
                     </div>

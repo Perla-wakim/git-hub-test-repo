@@ -2,36 +2,43 @@
 <odoo>
     <template id="services_template" name="Services">
         <t t-call="website.layout">
-            <div id="wrap" class="oe_structure rm-page rm-services">
-            <section class="rm-hero ">
+            <div id="wrap" class="oe_structure rm-page rm-has-banner rm-services">
+            <section class="rm-hero rm-banner">
                 <div class="container">
                     <h1 class="rm-hero-title">Our Services</h1>
                     <p class="rm-hero-text">Design, build and deliver</p>
+                    <p class="rm-hero-note">High-end buildings, road construction and turnkey solutions, handled with care from the first drawing to handover.</p>
                 </div>
             </section>
             <section class="rm-section ">
                 <div class="container">
-            <div class="rm-split row align-items-center">
-            <div class="col-lg-6 mb-3"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/service-building.jpg" alt="High-end building design" loading="lazy"/></div>
-            <div class="col-lg-6 mb-3">
-            <h3 class="rm-subtitle">High-End Building Construction</h3>
-            <p class="rm-text">Our architects and engineers create modern designs to your specifications and build them with quality materials and current technology.</p>
-            </div>
-            </div>
-            <div class="rm-split row align-items-center">
-            <div class="col-lg-6 mb-3">
-            <h3 class="rm-subtitle">Road Construction</h3>
-            <p class="rm-text">Planning with feasibility and environmental impact studies, then precise and timely execution by a skilled workforce with modern equipment.</p>
-            </div>
-            <div class="col-lg-6 mb-3"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/service-road.jpg" alt="Road works seen from above" loading="lazy"/></div>
-            </div>
-            <div class="rm-split row align-items-center">
-            <div class="col-lg-6 mb-3"><img class="rm-img img-fluid" src="/rimaleen/static/src/img/service-turnkey.jpg" alt="Engineers on site" loading="lazy"/></div>
-            <div class="col-lg-6 mb-3">
-            <h3 class="rm-subtitle">Turnkey Solutions</h3>
-            <p class="rm-text">We handle the whole project lifecycle, from initial design to final execution, to international standards.</p>
-            </div>
-            </div>
+                    <div class="row align-items-center rm-factor">
+                        <div class="col-md-7"><div class="rm-factor-frame"><img class="rm-factor-img" src="/rimaleen/static/src/img/service-building.jpg" alt="High-end building design" loading="lazy"/></div></div>
+                        <div class="col-md-5 rm-factor-words">
+                            <span class="rm-factor-num" aria-hidden="true">01</span>
+                            <h3 class="rm-card-title">High-End Building Construction</h3>
+                            <p class="rm-card-text">Our architects and engineers create modern designs to your specifications and build them with quality materials and current technology.</p>
+                            <a class="rm-btn" href="/projects">See our projects</a>
+                        </div>
+                    </div>
+                    <div class="row align-items-center rm-factor flex-md-row-reverse">
+                        <div class="col-md-7"><div class="rm-factor-frame"><img class="rm-factor-img" src="/rimaleen/static/src/img/service-road.jpg" alt="Road works seen from above" loading="lazy"/></div></div>
+                        <div class="col-md-5 rm-factor-words">
+                            <span class="rm-factor-num" aria-hidden="true">02</span>
+                            <h3 class="rm-card-title">Road Construction</h3>
+                            <p class="rm-card-text">Planning with feasibility and environmental impact studies, then precise and timely execution by a skilled workforce with modern equipment.</p>
+                            <a class="rm-btn" href="/infrastructure">See our roads</a>
+                        </div>
+                    </div>
+                    <div class="row align-items-center rm-factor">
+                        <div class="col-md-7"><div class="rm-factor-frame"><img class="rm-factor-img" src="/rimaleen/static/src/img/service-turnkey.jpg" alt="Engineers on site" loading="lazy"/></div></div>
+                        <div class="col-md-5 rm-factor-words">
+                            <span class="rm-factor-num" aria-hidden="true">03</span>
+                            <h3 class="rm-card-title">Turnkey Solutions</h3>
+                            <p class="rm-card-text">We handle the whole project lifecycle, from initial design to final execution, to international standards.</p>
+                            <a class="rm-btn" href="/contact">Talk to us</a>
+                        </div>
+                    </div>
                 </div>
             </section>
             </div>

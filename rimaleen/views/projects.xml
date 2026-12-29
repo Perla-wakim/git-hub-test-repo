@@ -2,20 +2,102 @@
 <odoo>
     <template id="projects_template" name="Projects">
         <t t-call="website.layout">
-            <div id="wrap" class="oe_structure rm-page rm-projects">
-            <section class="rm-hero">
+            <div id="wrap" class="oe_structure rm-page rm-has-banner rm-overview">
+            <section class="rm-hero rm-banner">
                 <div class="container">
                     <h1 class="rm-hero-title">Our Projects</h1>
                     <p class="rm-hero-text">Homes, embassies and commercial buildings</p>
+                    <p class="rm-hero-note">From embassy buildings in Abuja to warehouses and roads, see what we have completed and what we are building now.</p>
                     <div class="rm-totals">
                         <div><strong>14</strong><small>Residential</small></div>
                         <div><strong>10</strong><small>Commercial</small></div>
+                        <div><strong>6</strong><small>Road projects</small></div>
+                    </div>
+                </div>
+            </section>
+            <section class="rm-section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="rm-service">
+                                <a href="/projects/residential"><img class="rm-service-img" src="/rimaleen/static/src/img/project-gwarimpa.jpg" alt="Residential"/></a>
+                                <h3 class="rm-subtitle">Residential</h3>
+                                <p class="rm-text">Homes and residences</p>
+                                <a class="rm-btn" href="/projects/residential">View</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="rm-service">
+                                <a href="/projects/commercial"><img class="rm-service-img" src="/rimaleen/static/src/img/project-mgs.jpg" alt="Commercial"/></a>
+                                <h3 class="rm-subtitle">Commercial</h3>
+                                <p class="rm-text">Showrooms, warehouses and more</p>
+                                <a class="rm-btn" href="/projects/commercial">View</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="rm-service">
+                                <a href="/infrastructure"><img class="rm-service-img" src="/rimaleen/static/src/img/gallery-highway-road.jpg" alt="Infrastructure"/></a>
+                                <h3 class="rm-subtitle">Infrastructure</h3>
+                                <p class="rm-text">Roads and earthworks</p>
+                                <a class="rm-btn" href="/infrastructure">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="rm-section">
+                <div class="container">
+                    <h2 class="rm-title">Why Rimaleen</h2>
+                    <p class="rm-text text-center">Every project is different, but the way we look after it stays the same.</p>
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="rm-card rm-panel">
+                                <h3 class="rm-card-title">Quality</h3>
+                                <p class="rm-card-text">We check the work at every stage, so your building is strong, safe and made to last. We follow international standards and local rules.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="rm-card rm-panel">
+                                <h3 class="rm-card-title">Safety</h3>
+                                <p class="rm-card-text">Our workers, clients and neighbours matter. We follow safety rules and procedures on every site.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="rm-card rm-panel">
+                                <h3 class="rm-card-title">People</h3>
+                                <p class="rm-card-text">Architects, engineers, project managers and skilled workers, who keep learning new methods and technology.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="projects_page" model="website.page">
+        <field name="url">/projects</field>
+        <field name="view_id" ref="projects_template"/>
+        <field name="is_published">True</field>
+    </record>
+
+    <template id="residential_template" name="Residential">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure rm-page rm-has-banner rm-projects rm-residential">
+            <section class="rm-hero rm-banner">
+                <div class="container">
+                    <h1 class="rm-hero-title">Residential</h1>
+                    <p class="rm-hero-text">Homes and residences</p>
+                    <p class="rm-hero-note">Embassies, private homes and apartment buildings, from new construction to renovation.</p>
+                    <div class="rm-totals">
+                        <div><strong>12</strong><small>In progress</small></div>
+                        <div><strong>2</strong><small>Completed</small></div>
                     </div>
                 </div>
             </section>
             <section class="rm-list">
                 <div class="container">
-                    <h2 class="rm-title">Residential</h2>
+                    <h2 class="rm-title">Residential Projects</h2>
                 <article class="rm-item">
                     <div class="rm-item-media"><img src="/rimaleen/static/src/img/project-embassy-design.jpg" alt="Lebanese Embassy Residence" loading="lazy"/></div>
                     <div class="rm-item-text rm-project">
@@ -23,7 +105,7 @@
                         <h3 class="rm-project-title">Lebanese Embassy Residence</h3>
                         <p class="rm-project-place">Maitama, Abuja</p>
                         <ul class="rm-project-list">
-                            <li><span class="rm-count">2,500</span> m2 land with <span class="rm-count">500</span> m2 of flats</li>
+                            <li><span class="rm-num">2,500</span> m2 land with <span class="rm-num">500</span> m2 of flats</li>
                             <li>Gate house and gym house</li>
                             <li>Swimming pool</li>
                         </ul>
@@ -36,8 +118,8 @@
                         <h3 class="rm-project-title">Lebanese Embassy</h3>
                         <p class="rm-project-place">Central Area, Abuja</p>
                         <ul class="rm-project-list">
-                            <li><span class="rm-count">8,500</span> m2 land</li>
-                            <li>Two-storey high-end embassy building (<span class="rm-count">1,700</span> m2)</li>
+                            <li><span class="rm-num">8,500</span> m2 land</li>
+                            <li>Two-storey high-end embassy building (<span class="rm-num">1,700</span> m2)</li>
                             <li>Gate house and well-designed greenery</li>
                         </ul>
                     </div>
@@ -50,18 +132,22 @@
                         <p class="rm-project-place">Gwarimpa, Abuja</p>
                         <ul class="rm-project-list">
                             <li><span class="rm-count">7</span>-storey residential building</li>
-                            <li><span class="rm-count">23</span> apartments</li>
+                            <li><span class="rm-num">23</span> apartments</li>
                             <li>Gym area and common kitchen</li>
                             <li>Swimming pool</li>
                         </ul>
                     </div>
                 </article>
-                    <div class="rm-more">
-                        <h3 class="rm-more-title">More residential projects</h3>
+                </div>
+            </section>
+            <section class="rm-list">
+                <div class="container">
+                    <details class="rm-more">
+                        <summary><span>More projects</span><small>11</small></summary>
                         <div class="rm-filters">
-                            <label><input type="radio" name="rm-residential" value="all" checked="checked"/><span>All</span></label>
-                            <label><input type="radio" name="rm-residential" value="progress"/><span>In progress</span></label>
-                            <label><input type="radio" name="rm-residential" value="done"/><span>Completed</span></label>
+                            <label><input type="radio" name="rm-more-residential" value="all" checked="checked"/><span>All</span></label>
+                            <label><input type="radio" name="rm-more-residential" value="progress"/><span>In progress</span></label>
+                            <label><input type="radio" name="rm-more-residential" value="done"/><span>Completed</span></label>
                         </div>
                         <div class="rm-tiles">
                         <details class="rm-tile rm-tile-progress">
@@ -110,7 +196,7 @@
                                 <span class="rm-tile-place">Maitama, Abuja</span>
                             </summary>
                             <ul>
-                                <li>1,542 m2 land</li>
+                                <li>1,543 m2 land</li>
                                 <li>Duplex with two suspended floors</li>
                                 <li>Gate house, power house and guest house</li>
                                 <li>Car parking</li>
@@ -123,7 +209,7 @@
                                 <span class="rm-tile-place">Maitama, Abuja</span>
                             </summary>
                             <ul>
-                                <li>696 m2 land</li>
+                                <li>696.8 m2 land</li>
                                 <li>Duplex with two suspended floors</li>
                                 <li>Gate house and power house</li>
                                 <li>Garden and car parking</li>
@@ -202,12 +288,36 @@
                             </ul>
                         </details>
                         </div>
+                    </details>
+                </div>
+            </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="residential_page" model="website.page">
+        <field name="url">/projects/residential</field>
+        <field name="view_id" ref="residential_template"/>
+        <field name="is_published">True</field>
+    </record>
+
+    <template id="commercial_template" name="Commercial">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure rm-page rm-has-banner rm-projects rm-commercial">
+            <section class="rm-hero rm-banner">
+                <div class="container">
+                    <h1 class="rm-hero-title">Commercial</h1>
+                    <p class="rm-hero-text">Showrooms, warehouses and more</p>
+                    <p class="rm-hero-note">Showrooms, warehouses, industrial sites and public infrastructure in Abuja, Lagos, Anambra and beyond.</p>
+                    <div class="rm-totals">
+                        <div><strong>6</strong><small>In progress</small></div>
+                        <div><strong>4</strong><small>Completed</small></div>
                     </div>
                 </div>
             </section>
             <section class="rm-list">
                 <div class="container">
-                    <h2 class="rm-title">Commercial</h2>
+                    <h2 class="rm-title">Commercial Projects</h2>
                 <article class="rm-item">
                     <div class="rm-item-media"><img src="/rimaleen/static/src/img/project-mgs.jpg" alt="Mehdi Global Services" loading="lazy"/></div>
                     <div class="rm-item-text rm-project">
@@ -215,7 +325,7 @@
                         <h3 class="rm-project-title">Mehdi Global Services</h3>
                         <p class="rm-project-place">Aminu Kano Crescent, Abuja</p>
                         <ul class="rm-project-list">
-                            <li><span class="rm-count">5,000</span> m2 showroom</li>
+                            <li><span class="rm-num">5,000</span> m2 showroom</li>
                             <li>One basement and <span class="rm-count">4</span> storeys</li>
                             <li>Restaurant</li>
                         </ul>
@@ -228,8 +338,8 @@
                         <h3 class="rm-project-title">Abis Slaughter House</h3>
                         <p class="rm-project-place">Idu Industrial Area, Abuja</p>
                         <ul class="rm-project-list">
-                            <li><span class="rm-count">40,000</span> m2 land</li>
-                            <li><span class="rm-count">4,500</span> m2 fully automated slaughter house</li>
+                            <li><span class="rm-num">40,000</span> m2 land</li>
+                            <li><span class="rm-num">4,500</span> m2 fully automated slaughter house</li>
                             <li><span class="rm-count">2</span>-storey staff houses and self-contained buildings</li>
                             <li>Fish ponds and fish market</li>
                             <li><span class="rm-count">2</span> security houses, army house and biogas</li>
@@ -244,7 +354,7 @@
                         <h3 class="rm-project-title">Buildwell Handrail</h3>
                         <p class="rm-project-place">Iganmu, Marine, Lagos</p>
                         <ul class="rm-project-list">
-                            <li>Over <span class="rm-count">8,000</span> lm of concrete handrail</li>
+                            <li>Over <span class="rm-num">8,000</span> lm of concrete handrail</li>
                         </ul>
                     </div>
                 </article>
@@ -260,34 +370,16 @@
                         </ul>
                     </div>
                 </article>
-                <article class="rm-item">
-                    <div class="rm-item-media"><img src="/rimaleen/static/src/img/project-topclass.jpg" alt="Top Class Power" loading="lazy"/></div>
-                    <div class="rm-item-text rm-project">
-                        <span class="rm-state rm-state-done">Completed</span>
-                        <h3 class="rm-project-title">Top Class Power</h3>
-                        <p class="rm-project-place">Lugbe, Airport Road, Abuja</p>
-                        <ul class="rm-project-list">
-                            <li>Warehouse extension and renovation</li>
-                        </ul>
-                    </div>
-                </article>
-                <article class="rm-item">
-                    <div class="rm-item-media"><img src="/rimaleen/static/src/img/project-oma.jpg" alt="OMA" loading="lazy"/></div>
-                    <div class="rm-item-text rm-project">
-                        <span class="rm-state rm-state-done">Completed</span>
-                        <h3 class="rm-project-title">OMA</h3>
-                        <p class="rm-project-place">Umunya, Anambra</p>
-                        <ul class="rm-project-list">
-                            <li><span class="rm-count">2,400</span> m2 warehouse concrete works</li>
-                        </ul>
-                    </div>
-                </article>
-                    <div class="rm-more">
-                        <h3 class="rm-more-title">More commercial projects</h3>
+                </div>
+            </section>
+            <section class="rm-list">
+                <div class="container">
+                    <details class="rm-more">
+                        <summary><span>More projects</span><small>6</small></summary>
                         <div class="rm-filters">
-                            <label><input type="radio" name="rm-commercial" value="all" checked="checked"/><span>All</span></label>
-                            <label><input type="radio" name="rm-commercial" value="progress"/><span>In progress</span></label>
-                            <label><input type="radio" name="rm-commercial" value="done"/><span>Completed</span></label>
+                            <label><input type="radio" name="rm-more-commercial" value="all" checked="checked"/><span>All</span></label>
+                            <label><input type="radio" name="rm-more-commercial" value="progress"/><span>In progress</span></label>
+                            <label><input type="radio" name="rm-more-commercial" value="done"/><span>Completed</span></label>
                         </div>
                         <div class="rm-tiles">
                         <details class="rm-tile rm-tile-progress">
@@ -337,17 +429,37 @@
                                 <li>Warehouse extension concrete works</li>
                             </ul>
                         </details>
+                        <details class="rm-tile rm-tile-done">
+                            <summary>
+                                <span class="rm-state rm-state-done">Completed</span>
+                                <span class="rm-tile-name">Top Class Power</span>
+                                <span class="rm-tile-place">Lugbe, Airport Road, Abuja</span>
+                            </summary>
+                            <ul>
+                                <li>Warehouse extension and renovation</li>
+                            </ul>
+                        </details>
+                        <details class="rm-tile rm-tile-done">
+                            <summary>
+                                <span class="rm-state rm-state-done">Completed</span>
+                                <span class="rm-tile-name">OMA</span>
+                                <span class="rm-tile-place">Umunya, Anambra</span>
+                            </summary>
+                            <ul>
+                                <li>2,400 m2 warehouse concrete works</li>
+                            </ul>
+                        </details>
                         </div>
-                    </div>
+                    </details>
                 </div>
             </section>
             </div>
         </t>
     </template>
 
-    <record id="projects_page" model="website.page">
-        <field name="url">/projects</field>
-        <field name="view_id" ref="projects_template"/>
+    <record id="commercial_page" model="website.page">
+        <field name="url">/projects/commercial</field>
+        <field name="view_id" ref="commercial_template"/>
         <field name="is_published">True</field>
     </record>
 </odoo>

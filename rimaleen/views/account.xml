@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- after sign in, the menu says who you are instead of your name -->
+    <template id="user_role" inherit_id="portal.user_dropdown">
+        <xpath expr="//span[@t-out]" position="attributes">
+            <attribute name="t-out">'Admin' if user_id.has_group('base.group_system') else ('Staff' if not user_id.share else 'Customer')</attribute>
+        </xpath>
+    </template>
+</odoo>
