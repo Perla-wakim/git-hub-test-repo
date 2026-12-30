@@ -23,9 +23,9 @@
                                             <label class="s_website_form_label" for="rm-q2"><span class="s_website_form_label_content">Email</span><span class="s_website_form_mark"> *</span></label>
                                             <input id="rm-q2" type="email" class="form-control s_website_form_input" name="email_from" maxlength="120" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="An email like name@example.com" autocomplete="email" required="1"/>
                                         </div>
-                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="tel" style="--i:2" data-hint="At least 7 digits">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="tel" style="--i:2" data-hint="Start with your country code, for example +234">
                                             <label class="s_website_form_label" for="rm-q3"><span class="s_website_form_label_content">Phone number</span><span class="s_website_form_mark"> *</span></label>
-                                            <input id="rm-q3" type="tel" class="form-control s_website_form_input" name="phone" maxlength="20" pattern="\+?[0-9 \(\)\-]{7,20}" title="A phone number, at least 7 digits" autocomplete="tel" required="1"/>
+                                            <input id="rm-q3" type="tel" class="form-control s_website_form_input" name="phone" maxlength="20" placeholder="+234 ..." pattern="\+(1|7|2[07]|2[1-689][0-9]|3[0-469]|3[578][0-9]|4[013-9]|42[0-9]|5[1-8]|5[09][0-9]|6[0-6]|6[7-9][0-9]|8[1246]|8[0578][0-9]|9[0-58]|9[67][0-9]|99[1-8])[0-9 \(\)\-]{6,17}" title="Start with your country code, for example +234" autocomplete="tel" required="1"/>
                                         </div>
                                         <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="selection" style="--i:3" data-hint="Please choose one">
                                             <label class="s_website_form_label" for="rm-q4"><span class="s_website_form_label_content">Project type</span><span class="s_website_form_mark"> *</span></label>

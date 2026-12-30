@@ -4,11 +4,14 @@ from odoo.exceptions import ValidationError
 
 from odoo.addons.website.controllers.form import WebsiteForm
 
+# every country calling code (+1, +20, +211 ... +998)
+COUNTRY_CODE = r'(1|7|2[07]|2[1-689][0-9]|3[0-469]|3[578][0-9]|4[013-9]|42[0-9]|5[1-8]|5[09][0-9]|6[0-6]|6[7-9][0-9]|8[1246]|8[0578][0-9]|9[0-58]|9[67][0-9]|99[1-8])'
+
 # field name in the form: (shortest, longest, pattern or None).  0 = may be left empty.
 RULES = {
     'contact_name': (2, 100, r'[^0-9@]+'),
     'email_from': (5, 120, r'[^@\s]+@[^@\s]+\.[^@\s]{2,}'),
-    'phone': (7, 20, r'\+?[0-9 ()\-]+'),
+    'phone': (8, 20, r'\+' + COUNTRY_CODE + r'[0-9 ()\-]+'),
     'Project type': (1, 20, r'Building|Road|Renovation|Other'),
     'Location': (2, 100, None),
     'Approximate size': (1, 60, None),
@@ -44,6 +47,6 @@ class QuoteForm(WebsiteForm):
             return shortest == 0
         if not shortest <= len(value) <= longest:
             return False
-        if pattern == RULES['phone'][2] and sum(c.isdigit() for c in value) < 7:
+        if pattern == RULES['phone'][2] and sum(c.isdigit() for c in value) < 8:
             return False
         return not pattern or bool(re.fullmatch(pattern, value))
