@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="quote_template" name="Request a Quote">
+        <t t-call="website.layout">
+            <!-- same picture, blue coat and line fields as the Contact page -->
+            <div id="wrap" class="oe_structure rm-page rm-contact rm-quote rm-has-banner">
+            <section class="rm-contact-top">
+                <div class="container">
+                    <h1 class="rm-hero-title">Request a Quote</h1>
+                    <p class="rm-hero-text">Tell us about your project</p>
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <section class="s_website_form rm-contact-form" data-snippet="s_website_form">
+                                <form action="/website/form/" method="post" enctype="multipart/form-data" class="o_mark_required"
+                                      data-mark="*" data-model_name="crm.lead" data-success-mode="message">
+                                    <div class="s_website_form_rows row">
+                                        <input type="hidden" class="form-control s_website_form_input" name="name" value="Quote request"/>
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" style="--i:0">
+                                            <label class="s_website_form_label" for="rm-q1"><span class="s_website_form_label_content">Your name</span><span class="s_website_form_mark"> *</span></label>
+                                            <input id="rm-q1" type="text" class="form-control s_website_form_input" name="contact_name" autocomplete="name" required="1"/>
+                                        </div>
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="email" style="--i:1">
+                                            <label class="s_website_form_label" for="rm-q2"><span class="s_website_form_label_content">Email</span><span class="s_website_form_mark"> *</span></label>
+                                            <input id="rm-q2" type="email" class="form-control s_website_form_input" name="email_from" autocomplete="email" required="1"/>
+                                        </div>
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="tel" style="--i:2">
+                                            <label class="s_website_form_label" for="rm-q3"><span class="s_website_form_label_content">Phone number</span><span class="s_website_form_mark"> *</span></label>
+                                            <input id="rm-q3" type="tel" class="form-control s_website_form_input" name="phone" autocomplete="tel" required="1"/>
+                                        </div>
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="selection" style="--i:3">
+                                            <label class="s_website_form_label" for="rm-q4"><span class="s_website_form_label_content">Project type</span><span class="s_website_form_mark"> *</span></label>
+                                            <select id="rm-q4" class="form-select form-control s_website_form_input" name="Project type" required="1">
+                                                <option value="">Choose one</option>
+                                                <option value="Building">Building</option>
+                                                <option value="Road">Road</option>
+                                                <option value="Renovation">Renovation</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" style="--i:4">
+                                            <label class="s_website_form_label" for="rm-q5"><span class="s_website_form_label_content">Location</span><span class="s_website_form_mark"> *</span></label>
+                                            <input id="rm-q5" type="text" class="form-control s_website_form_input" name="Location" required="1"/>
+                                        </div>
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" style="--i:5">
+                                            <label class="s_website_form_label" for="rm-q6"><span class="s_website_form_label_content">Approximate size</span><span class="s_website_form_mark"> *</span></label>
+                                            <input id="rm-q6" type="text" class="form-control s_website_form_input" name="Approximate size" required="1"/>
+                                        </div>
+                                        <div class="col-12 mb-3 s_website_form_field s_website_form_custom" data-type="char" style="--i:6">
+                                            <label class="s_website_form_label" for="rm-q7"><span class="s_website_form_label_content">Budget (optional)</span></label>
+                                            <input id="rm-q7" type="text" class="form-control s_website_form_input" name="Budget"/>
+                                        </div>
+                                        <div class="col-12 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="text" style="--i:7">
+                                            <label class="s_website_form_label" for="rm-q8"><span class="s_website_form_label_content">Message</span><span class="s_website_form_mark"> *</span></label>
+                                            <textarea id="rm-q8" class="form-control s_website_form_input" name="description" rows="4" required="1"></textarea>
+                                        </div>
+                                        <div class="col-12 s_website_form_submit" style="--i:8">
+                                            <a href="#" role="button" class="rm-btn s_website_form_send">Send request</a>
+                                            <span id="s_website_form_result"></span>
+                                        </div>
+                                    </div>
+                                </form>
+                                <div class="s_website_form_end_message d-none">
+                                    <h2>Thank you</h2>
+                                    <p>Your request has been sent. We will get back to you.</p>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="quote_page" model="website.page">
+        <field name="url">/quote</field>
+        <field name="view_id" ref="quote_template"/>
+        <field name="is_published">True</field>
+    </record>
+</odoo>

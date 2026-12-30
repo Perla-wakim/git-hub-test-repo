@@ -41,6 +41,18 @@
                     </div>
                 </div>
             </section>
+            <section class="rm-section rm-process-section">
+                <div class="container">
+                    <h2 class="rm-title">How We Work</h2>
+                    <ol class="rm-process">
+                        <li><h3>Site visit</h3><p>We see the site and hear what you need.</p></li>
+                        <li><h3>Design</h3><p>We draw the plan with you.</p></li>
+                        <li><h3>Quote</h3><p>We set out the work and its cost.</p></li>
+                        <li><h3>Construction</h3><p>We build to the agreed design.</p></li>
+                        <li><h3>Handover</h3><p>We hand the finished project to you.</p></li>
+                    </ol>
+                </div>
+            </section>
             </div>
         </t>
     </template>
