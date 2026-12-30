@@ -27,7 +27,7 @@
                         <div class="col-lg-7">
                             <section class="s_website_form rm-contact-form" data-snippet="s_website_form">
                                 <form action="/website/form/" method="post" enctype="multipart/form-data" class="o_mark_required"
-                                      data-mark="*" data-model_name="crm.lead" data-success-mode="message">
+                                      data-mark="*" data-model_name="mail.mail" data-success-mode="message">
                                     <h2>Send us a message</h2>
                                     <div class="s_website_form_rows row">
                                         <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char">
@@ -44,11 +44,14 @@
                                         </div>
                                         <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char">
                                             <label class="s_website_form_label" for="rm-c4"><span class="s_website_form_label_content">Subject</span><span class="s_website_form_mark"> *</span></label>
-                                            <input id="rm-c4" type="text" class="form-control s_website_form_input" name="name" autocomplete="off" required="1"/>
+                                            <input id="rm-c4" type="text" class="form-control s_website_form_input" name="subject" autocomplete="off" required="1"/>
                                         </div>
                                         <div class="col-12 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="text">
                                             <label class="s_website_form_label" for="rm-c5"><span class="s_website_form_label_content">Message</span><span class="s_website_form_mark"> *</span></label>
                                             <textarea id="rm-c5" class="form-control s_website_form_input" name="description" rows="5" required="1"></textarea>
+                                        </div>
+                                        <div class="s_website_form_field s_website_form_dnone">
+                                            <input type="hidden" class="s_website_form_input" name="email_to" value="info@rimaleenng.com"/>
                                         </div>
                                         <div class="col-12 s_website_form_submit">
                                             <a href="#" role="button" class="rm-btn s_website_form_send">Send message</a>
