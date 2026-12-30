@@ -17,12 +17,23 @@ RULES = {
 }
 
 
+# the Contact form: phone may be left empty, and there is a subject
+CONTACT_RULES = {
+    'contact_name': RULES['contact_name'],
+    'email_from': RULES['email_from'],
+    'phone': (0,) + RULES['phone'][1:],
+    'name': (2, 150, None),
+    'description': RULES['description'],
+}
+
+
 class QuoteForm(WebsiteForm):
-    """The same checks as in the browser, repeated on the server for Request a Quote."""
+    """The same checks as in the browser, repeated on the server for both forms."""
 
     def extract_data(self, model_sudo, values):
-        if model_sudo.model == 'crm.lead' and values.get('name') == 'Quote request':
-            wrong = [name for name, rule in RULES.items() if not self._quote_ok(values.get(name), *rule)]
+        if model_sudo.model == 'crm.lead':
+            rules = RULES if values.get('name') == 'Quote request' else CONTACT_RULES
+            wrong = [name for name, rule in rules.items() if not self._quote_ok(values.get(name), *rule)]
             if wrong:
                 raise ValidationError(wrong)
         return super().extract_data(model_sudo, values)

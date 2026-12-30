@@ -590,7 +590,7 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
 }
 @keyframes rm-zoom { from { transform: scale(1); } to { transform: scale(1.15); } }
 // a wrong entry: red line and a short hint under it
-#wrapwrap #wrap.rm-quote .s_website_form_field.o_has_error {
+#wrapwrap #wrap.rm-contact .s_website_form_field.o_has_error {
     .form-control, .form-select { border-bottom: 2px solid #ff9d9d; }
     &::after {
         content: attr(data-hint);

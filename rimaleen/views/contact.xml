@@ -31,25 +31,25 @@
                                       data-mark="*" data-model_name="crm.lead" data-success-mode="message">
                                     <h2>Send us a message</h2>
                                     <div class="s_website_form_rows row">
-                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" data-hint="Your name, without numbers">
                                             <label class="s_website_form_label" for="rm-c1"><span class="s_website_form_label_content">Your name</span><span class="s_website_form_mark"> *</span></label>
-                                            <input id="rm-c1" type="text" class="form-control s_website_form_input" name="contact_name" autocomplete="name" required="1"/>
+                                            <input id="rm-c1" type="text" class="form-control s_website_form_input" name="contact_name" minlength="2" maxlength="100" pattern="[^0-9@]+" autocomplete="name" required="1"/>
                                         </div>
-                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="email">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="email" data-hint="An email like name@example.com">
                                             <label class="s_website_form_label" for="rm-c2"><span class="s_website_form_label_content">Email</span><span class="s_website_form_mark"> *</span></label>
-                                            <input id="rm-c2" type="email" class="form-control s_website_form_input" name="email_from" autocomplete="email" required="1"/>
+                                            <input id="rm-c2" type="email" class="form-control s_website_form_input" name="email_from" maxlength="120" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" autocomplete="email" required="1"/>
                                         </div>
-                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom" data-type="tel">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom" data-type="tel" data-hint="At least 7 digits, or leave it empty">
                                             <label class="s_website_form_label" for="rm-c3"><span class="s_website_form_label_content">Phone number</span></label>
-                                            <input id="rm-c3" type="tel" class="form-control s_website_form_input" name="phone" autocomplete="tel" />
+                                            <input id="rm-c3" type="tel" class="form-control s_website_form_input" name="phone" maxlength="20" pattern="\+?[0-9 \(\)\-]{7,20}" autocomplete="tel" />
                                         </div>
-                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" data-hint="At least 2 characters">
                                             <label class="s_website_form_label" for="rm-c4"><span class="s_website_form_label_content">Subject</span><span class="s_website_form_mark"> *</span></label>
-                                            <input id="rm-c4" type="text" class="form-control s_website_form_input" name="name" autocomplete="off" required="1"/>
+                                            <input id="rm-c4" type="text" class="form-control s_website_form_input" name="name" minlength="2" maxlength="150" autocomplete="off" required="1"/>
                                         </div>
-                                        <div class="col-12 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="text">
+                                        <div class="col-12 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="text" data-hint="At least 10 characters">
                                             <label class="s_website_form_label" for="rm-c5"><span class="s_website_form_label_content">Message</span><span class="s_website_form_mark"> *</span></label>
-                                            <textarea id="rm-c5" class="form-control s_website_form_input" name="description" rows="5" required="1"></textarea>
+                                            <textarea id="rm-c5" class="form-control s_website_form_input" name="description" minlength="10" maxlength="2000" placeholder="At least 10 characters" rows="5" required="1"></textarea>
                                         </div>
                                         <div class="col-12 s_website_form_submit">
                                             <a href="#" role="button" class="rm-btn s_website_form_send">Send message</a>
