@@ -15,19 +15,19 @@
                                       data-mark="*" data-model_name="crm.lead" data-success-mode="message">
                                     <div class="s_website_form_rows row">
                                         <input type="hidden" class="form-control s_website_form_input" name="name" value="Quote request"/>
-                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" style="--i:0">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" style="--i:0" data-hint="Your name, without numbers">
                                             <label class="s_website_form_label" for="rm-q1"><span class="s_website_form_label_content">Your name</span><span class="s_website_form_mark"> *</span></label>
-                                            <input id="rm-q1" type="text" class="form-control s_website_form_input" name="contact_name" autocomplete="name" required="1"/>
+                                            <input id="rm-q1" type="text" class="form-control s_website_form_input" name="contact_name" minlength="2" maxlength="100" pattern="[^0-9@]+" title="Your name, without numbers" autocomplete="name" required="1"/>
                                         </div>
-                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="email" style="--i:1">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="email" style="--i:1" data-hint="An email like name@example.com">
                                             <label class="s_website_form_label" for="rm-q2"><span class="s_website_form_label_content">Email</span><span class="s_website_form_mark"> *</span></label>
-                                            <input id="rm-q2" type="email" class="form-control s_website_form_input" name="email_from" autocomplete="email" required="1"/>
+                                            <input id="rm-q2" type="email" class="form-control s_website_form_input" name="email_from" maxlength="120" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="An email like name@example.com" autocomplete="email" required="1"/>
                                         </div>
-                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="tel" style="--i:2">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="tel" style="--i:2" data-hint="At least 7 digits">
                                             <label class="s_website_form_label" for="rm-q3"><span class="s_website_form_label_content">Phone number</span><span class="s_website_form_mark"> *</span></label>
-                                            <input id="rm-q3" type="tel" class="form-control s_website_form_input" name="phone" autocomplete="tel" required="1"/>
+                                            <input id="rm-q3" type="tel" class="form-control s_website_form_input" name="phone" maxlength="20" pattern="\+?[0-9 \(\)\-]{7,20}" title="A phone number, at least 7 digits" autocomplete="tel" required="1"/>
                                         </div>
-                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="selection" style="--i:3">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="selection" style="--i:3" data-hint="Please choose one">
                                             <label class="s_website_form_label" for="rm-q4"><span class="s_website_form_label_content">Project type</span><span class="s_website_form_mark"> *</span></label>
                                             <select id="rm-q4" class="form-select form-control s_website_form_input" name="Project type" required="1">
                                                 <option value="">Choose one</option>
@@ -37,21 +37,21 @@
                                                 <option value="Other">Other</option>
                                             </select>
                                         </div>
-                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" style="--i:4">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" style="--i:4" data-hint="At least 2 letters">
                                             <label class="s_website_form_label" for="rm-q5"><span class="s_website_form_label_content">Location</span><span class="s_website_form_mark"> *</span></label>
-                                            <input id="rm-q5" type="text" class="form-control s_website_form_input" name="Location" required="1"/>
+                                            <input id="rm-q5" type="text" class="form-control s_website_form_input" name="Location" minlength="2" maxlength="100" required="1"/>
                                         </div>
-                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" style="--i:5">
+                                        <div class="col-sm-6 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" style="--i:5" data-hint="Please enter a size">
                                             <label class="s_website_form_label" for="rm-q6"><span class="s_website_form_label_content">Approximate size</span><span class="s_website_form_mark"> *</span></label>
-                                            <input id="rm-q6" type="text" class="form-control s_website_form_input" name="Approximate size" required="1"/>
+                                            <input id="rm-q6" type="text" class="form-control s_website_form_input" name="Approximate size" minlength="1" maxlength="60" required="1"/>
                                         </div>
-                                        <div class="col-12 mb-3 s_website_form_field s_website_form_custom" data-type="char" style="--i:6">
+                                        <div class="col-12 mb-3 s_website_form_field s_website_form_custom" data-type="char" style="--i:6" data-hint="At most 60 characters">
                                             <label class="s_website_form_label" for="rm-q7"><span class="s_website_form_label_content">Budget (optional)</span></label>
-                                            <input id="rm-q7" type="text" class="form-control s_website_form_input" name="Budget"/>
+                                            <input id="rm-q7" type="text" class="form-control s_website_form_input" name="Budget" maxlength="60"/>
                                         </div>
-                                        <div class="col-12 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="text" style="--i:7">
+                                        <div class="col-12 mb-3 s_website_form_field s_website_form_custom s_website_form_required" data-type="text" style="--i:7" data-hint="At least 10 characters">
                                             <label class="s_website_form_label" for="rm-q8"><span class="s_website_form_label_content">Message</span><span class="s_website_form_mark"> *</span></label>
-                                            <textarea id="rm-q8" class="form-control s_website_form_input" name="description" rows="4" required="1"></textarea>
+                                            <textarea id="rm-q8" class="form-control s_website_form_input" name="description" minlength="10" maxlength="2000" placeholder="At least 10 characters" rows="4" required="1"></textarea>
                                         </div>
                                         <div class="col-12 s_website_form_submit" style="--i:8">
                                             <a href="#" role="button" class="rm-btn s_website_form_send">Send request</a>
