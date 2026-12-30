@@ -546,24 +546,36 @@ a:hover > .rm-service-img { transform: translateY(-0.3em); }
         text-align: center;
     }
 }
-#wrapwrap .rm-home .rm-carousel { height: 100vh !important; }   // full screen on phones too
+#wrapwrap .rm-home .rm-carousel { height: 100vh !important; }   // full screen on tablets and computers
+@media (max-width: 48em) {   // phones: shorter, the man sits at its bottom edge
+    #wrapwrap .rm-home .rm-carousel { height: 70vh !important; min-height: 30em; }
+    #wrapwrap #wrap > .rm-hero.rm-banner {      // the other banners, same height
+        min-height: unquote("max(70vh, 30em)");
+        padding-top: 6em !important;
+        padding-bottom: 1.5em !important;
+        .rm-totals { gap: 0.6em 2.5em; margin-top: 1em; strong { font-size: 2.2em; } }
+    }
+    #wrapwrap .rm-home .rm-carousel .rm-slide-img { height: 70vh; min-height: 30em; }
+    #wrapwrap .rm-home .rm-carousel .rm-carousel-text { padding-top: 6em; }
+    #wrapwrap .rm-home .rm-carousel .rm-team { position: absolute; bottom: -1em; width: unquote("min(44vw, 24vh)"); }
+}
 
-// the three people: small, fixed in the bottom left corner while the pictures change behind them
+// the man with the plans: large, fixed in the bottom left corner while the pictures change behind them
 .rm-home .rm-carousel .rm-team {
     position: fixed;
     left: 0;
     bottom: -7vh;                                    // <-- more minus = lower
     z-index: 2;
-    width: unquote("min(36vw, 33em, 74vh)");         // <-- size of the people
+    width: unquote("min(42vw, 40em, 56vh)");         // <-- size of the man
     pointer-events: none;
     // strong colours; only their outline is soft (done in the picture file)
-    filter: saturate(1.12) contrast(1.05);             // <-- how vivid the colours are
+    filter: saturate(1.08) contrast(1.04) drop-shadow(0 0 24px rgba(5, 15, 50, 0.55));   // soft shadow lifts him off the photos
     animation: rm-rise 1.2s ease 0.3s both;
 }
 .rm-home .rm-carousel .rm-carousel-text { padding-left: 28vw; }    // words move right of the people
 @media (max-width: 62em) {
     .rm-home .rm-carousel .rm-carousel-text { justify-content: flex-start; padding: 8em 1.25em 0; }
-    .rm-home .rm-carousel .rm-team { width: unquote("min(78vw, 25em)"); }
+    .rm-home .rm-carousel .rm-team { width: unquote("min(70vw, 22em, 40vh)"); }
 }
 .rm-carousel-title {
     color: #fff;
