@@ -1604,62 +1604,115 @@ body,
         height: auto;
         border-radius: 0.6em;
         box-shadow: 0 1em 2em rgba($rm-blue, 0.15);
-        transition: transform 0.4s ease;
     }
-    &:hover img { transform: translateY(-0.4em); }
     h3 { margin: 1em 0 0.2em; color: $rm-blue; font-size: 1.3em; font-weight: 600; }
     p { margin: 0; color: #141a2b; }
 }
-.rm-handles {
+// ---------- Our Team ----------
+// the photos stay still: no fading in with the card
+.rm-ourteam .rm-person.rm-fade { opacity: 1; translate: none; transition: none; }
+.rm-ourteam .rm-person h3 { margin-top: 0.4em; }
+
+// what we handle: numbered stops joined by a line that fills in
+.rm-ourteam .rm-steps {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.8em 2.5em;
-    max-width: 50em;
-    margin: 1.5em auto 0;
+    margin: 2.5em 0 0;
     padding: 0;
     list-style: none;
+    counter-reset: step;
 
-    li { padding: 0.5em 0; border-bottom: 0.15em solid $rm-main; color: #141a2b; font-size: 1.2em; }
-}
+    li {
+        position: relative;
+        flex: 1;
+        padding: 0 0.4em;
+        text-align: center;
+        color: #141a2b;
+        counter-increment: step;
 
-// ---------- Our Team: a bit of fun ----------
-// the people are lowered in by a crane, one after another, swinging a little
-.rm-ourteam .rm-person {
-    position: relative;
-    transform-origin: 50% -8em;
-    transition: filter 0.4s ease, scale 0.4s ease;
-
-    &.rm-visible { animation: rm-crane 1.6s cubic-bezier(0.3, 0.7, 0.4, 1) both; }
-    &:nth-child(2), &:nth-child(2)::before { animation-delay: 0.3s; }
-    &:nth-child(3), &:nth-child(3)::before { animation-delay: 0.6s; }
-    // the cable and hook, pulled away once the card has landed
-    &::before {
-        content: "";
-        position: absolute;
-        bottom: 100%;
-        left: calc(50% - 1em);
-        width: 2em;
-        height: 8em;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 128' fill='none' stroke='%231565b0' stroke-width='2'%3E%3Cpath d='M16 0V104'/%3E%3Cpath d='M16 104c10 4 8 20-2 20-5 0-8-3-8-7'/%3E%3C/svg%3E") center / contain no-repeat;
+        &::before {                                // the numbered circle
+            content: counter(step);
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 2.6em;
+            height: 2.6em;
+            margin: 0 auto 0.8em;
+            border-radius: 50%;
+            background: $rm-main;
+            color: #fff;
+            line-height: 2.6em;
+        }
+        &:not(:first-child)::after {               // the line from the stop before
+            content: "";
+            position: absolute;
+            top: 1.25em;
+            right: 50%;
+            width: 100%;
+            height: 0.12em;
+            background: $rm-main;
+            transform-origin: left;
+        }
+    }
+    &.rm-reveal li {
+        transition: opacity 0.4s ease, translate 0.4s ease;
+        &::before { transition: scale 0.5s cubic-bezier(0.3, 1.8, 0.5, 1); }
+        &::after { transition: scale 0.3s linear; }
+        @for $i from 1 through 7 {
+            &:nth-child(#{$i}), &:nth-child(#{$i})::before { transition-delay: $i * 0.25s; }
+            &:nth-child(#{$i})::after { transition-delay: $i * 0.25s - 0.2s; }
+        }
+    }
+    &.rm-reveal:not(.rm-shown) li {
         opacity: 0;
-        pointer-events: none;
+        translate: 0 0.8em;
+        transition-delay: 0s;
+        &::before { scale: 0; transition-delay: 0s; }
+        &::after { scale: 0 1; transition-delay: 0s; }
     }
-    &.rm-visible::before { animation: rm-cable 2.4s ease both; }
-    h3 { margin-top: 0.4em; }
+    @media (max-width: 62em) {
+        flex-wrap: wrap;
+        row-gap: 1.5em;
+        li { flex: 0 0 33.333%; &::after { display: none; } }
+    }
 }
-// spotlight: the others fade to grey
-.rm-ourteam .rm-people:has(.rm-person:hover) .rm-person:not(:hover) { filter: grayscale(1) opacity(0.45); scale: 0.96; }
+// vision and mission: photo on one side, words on the other
+.rm-ourteam .rm-aim {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3.5em;
 
-// the photo leans towards the mouse
-.rm-ourteam .rm-tilt {
-    perspective: 50em;
-
-    img {
-        transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-        transition: transform 0.3s ease;
+    & + .rm-aim { margin-top: 4em; }
+    &:nth-child(even) .rm-aim-photo { order: 2; }
+    .rm-aim-photo {
+        overflow: hidden;
+        border-radius: 0.6em;
+        img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
     }
-    .rm-person:hover & img { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.03); }
+    h2 { color: $rm-blue; font-weight: 300; }
+    p { margin: 0; color: #141a2b; font-size: 1.15em; line-height: 1.8; }
+
+    &.rm-reveal {
+        .rm-aim-photo { clip-path: inset(0 0 0 0); transition: clip-path 1.1s cubic-bezier(0.7, 0, 0.2, 1); }
+        img { transition: scale 1.8s ease; }
+        .rm-aim-text { transition: opacity 0.8s ease 0.4s, translate 0.8s ease 0.4s; }
+    }
+    &.rm-reveal:not(.rm-shown) {
+        .rm-aim-photo { clip-path: inset(0 100% 0 0); }
+        img { scale: 1.3; }
+        .rm-aim-text { opacity: 0; translate: 0 2em; }
+    }
+    @media (max-width: 48em) {
+        grid-template-columns: 1fr;
+        gap: 1.2em;
+        &:nth-child(even) .rm-aim-photo { order: 0; }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rm-ourteam .rm-steps li, .rm-ourteam .rm-steps li::before, .rm-ourteam .rm-steps li::after,
+    .rm-ourteam .rm-aim-photo, .rm-ourteam .rm-aim img, .rm-ourteam .rm-aim-text {
+        opacity: 1 !important; translate: none !important; scale: none !important; clip-path: none !important; transition: none !important;
+    }
 }
 // the role drawing: draws itself when the card arrives, and again on hover
 .rm-ourteam .rm-role-icon {
@@ -1677,21 +1730,10 @@ body,
 .rm-ourteam .rm-person.rm-visible .rm-role-icon path { animation: rm-pen 1.4s ease 1.2s forwards; }
 .rm-ourteam .rm-person.rm-visible:hover .rm-role-icon path { animation: rm-pen-again 1.2s ease forwards; }
 
-@keyframes rm-crane {
-    0% { translate: 0 -9em; rotate: 7deg; }
-    45% { translate: 0 0.5em; rotate: -4deg; }
-    65% { translate: 0 -0.3em; rotate: 2deg; }
-    82% { translate: 0 0; rotate: -1deg; }
-    100% { translate: 0 0; rotate: 0deg; }
-}
-@keyframes rm-cable { 0%, 55% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -6em; } }
 @keyframes rm-pen { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes rm-pen-again { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-    .rm-ourteam .rm-tilt img { transition: none !important; }
-    .rm-ourteam .rm-person,
-    .rm-ourteam .rm-person::before { animation: none !important; }
     .rm-ourteam .rm-role-icon path { animation: none !important; stroke-dashoffset: 0; }
 }
 
@@ -1715,16 +1757,6 @@ body,
     a { text-decoration: none; transition: opacity 0.3s ease; }
     a:hover { opacity: 0.65; }
 
-    .rm-footer-links {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 2.5em;
-        padding: 1.2em 0;
-        border-bottom: 0.06em solid rgba(255, 255, 255, 0.2);
-        font-size: 1.1em;               // same letters as the top menu
-        font-weight: 500;
-    }
     .rm-footer-info {                   // About Company, Construction Office, Business Hours
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -1760,7 +1792,6 @@ body,
         letter-spacing: 0.08em;
 
         span { opacity: 0.7; }
-        .rm-code7 { height: 2.4em; width: auto; }    // <-- Code7 logo size
     }
 }
 // banner pages have a plain blue footer
@@ -1864,3 +1895,21 @@ body,
     .rm-page .rm-factor .rm-factor-words > * { opacity: 1; translate: 0 0; }
 }
 
+
+// ================= Phones and iPads: easier to read and to tap =================
+@media (max-width: 1199px) {
+    // a little bigger text, balanced headlines
+    #wrapwrap > main, #wrapwrap > footer { font-size: 16px; }
+    #wrapwrap h1, #wrapwrap h2, #wrapwrap h3 { text-wrap: balance; }
+    // finger sized things to tap
+    #wrapwrap .s_website_form_input { min-height: 46px; font-size: 16px; }   // 16px stops iPhones zooming in
+    #wrapwrap .rm-btn,
+    #wrapwrap .s_website_form_send,
+    #wrapwrap .rm-filters label span,
+    #wrapwrap .rm-more > summary { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    #wrapwrap > footer a { display: inline-block; padding: 0.6em 0; }
+    #wrapwrap > footer p:has(> a) { margin: 0; }
+}
+@media (max-width: 48em) {
+    #wrapwrap .rm-state, #wrapwrap .rm-project-place, #wrapwrap .rm-place, #wrapwrap .rm-tile-place { font-size: unquote("max(0.8em, 12.5px)"); }
+}

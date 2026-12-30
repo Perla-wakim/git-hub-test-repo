@@ -60,6 +60,13 @@
             (item) => item.classList.remove("rm-shown")
         ).forEach((item) => item.classList.add("rm-reveal"));
 
+        // our team: the steps light up and the photos open when you reach them
+        watch(
+            ".rm-ourteam .rm-steps, .rm-ourteam .rm-aim",
+            (item) => item.classList.add("rm-shown"),
+            (item) => item.classList.remove("rm-shown")
+        ).forEach((item) => item.classList.add("rm-reveal"));
+
         // client circles: pop in
         watch(".rm-client", (item) => item.classList.add("rm-visible"), (item) => item.classList.remove("rm-visible"));
 
@@ -75,7 +82,12 @@
         document.querySelectorAll(".rm-count").forEach((element) => {
             element.dataset.target = element.textContent.replace(/,/g, "").trim();
         });
-        watch(".rm-count", countUp, (element) => (element.textContent = "0"));
+        // each number counts once, and never drops back to 0
+        watch(".rm-count", (element) => {
+            if (element.dataset.counted) return;
+            element.dataset.counted = "1";
+            countUp(element);
+        });
     }
 
     if (document.readyState === "loading") {
@@ -96,24 +108,6 @@ window.addEventListener("click", (event) => {
     event.stopImmediatePropagation();
     window.location.href = "/projects";
 }, true);
-
-// ---------- Our Team: photos lean towards the mouse ----------
-(function () {
-    const card = (event) => event.target.closest && event.target.closest(".rm-ourteam .rm-tilt");
-    document.addEventListener("pointermove", (event) => {
-        const flip = card(event);
-        if (!flip || event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const box = flip.getBoundingClientRect();
-        flip.style.setProperty("--ry", ((event.clientX - box.left) / box.width - 0.5) * 22 + "deg");
-        flip.style.setProperty("--rx", (0.5 - (event.clientY - box.top) / box.height) * 22 + "deg");
-    });
-    document.addEventListener("pointerout", (event) => {
-        const flip = card(event);
-        if (!flip || flip.contains(event.relatedTarget)) return;
-        flip.style.removeProperty("--rx");
-        flip.style.removeProperty("--ry");
-    });
-})();
 
 // Infrastructure page: the truck follows your scrolling, and the site lists loop without a gap
 (function () {
